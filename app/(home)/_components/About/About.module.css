@@ -94,10 +94,26 @@
   margin: 0;
 }
 
-/* the heading stays on one line */
-/* one line where it fits; on narrow phones it breaks only after the comma (each half is .nowrap) */
+/* from tablet up the heading stays on one line: it keeps the title size where that fits, and shrinks with the column where it does not */
+.right :global(.section-title) {
+  container-type: inline-size;
+}
+
 .right :global(.section-title__title) .titleLine {
   display: block;
+  white-space: nowrap;
+  font-size: min(1em, 4.5cqi);
+}
+
+/* on a phone: two lines at the full title size, one half on each */
+@media (max-width: 767px) {
+  .right :global(.section-title__title) .titleLine {
+    font-size: 1em;
+  }
+
+  .right :global(.section-title__title) .half {
+    display: block;
+  }
 }
 
 /* ---- Mission / vision tabs: flat pills, white outline, a gold fill sweeping up on hover and when open ---- */

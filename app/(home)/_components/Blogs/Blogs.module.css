@@ -158,7 +158,25 @@ section.blogs .desc {
   }
 }
 
-/* the heading's two halves never break inside themselves */
-.phrase {
+/* from tablet up the heading stays on one line: it keeps the title size where that fits, and shrinks with the section's width where it does not */
+.blogs :global(.section-title) {
+  width: 100%;
+  container-type: inline-size;
+}
+
+.blogs :global(.section-title__title) .oneLine {
+  display: block;
   white-space: nowrap;
+  font-size: min(1em, 4.2cqi);
+}
+
+/* on a phone: two lines at the full title size, one half on each */
+@media (max-width: 767px) {
+  .blogs :global(.section-title__title) .oneLine {
+    font-size: 1em;
+  }
+
+  .blogs :global(.section-title__title) .half {
+    display: block;
+  }
 }

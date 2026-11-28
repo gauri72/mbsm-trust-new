@@ -83,7 +83,7 @@ export default function About() {
                                     <span className="section-title__tagline" lang="mr">आमचा परिचय</span>
                                 </div>
                                 <h2 className="section-title__title title-animation" lang="mr">
-                                    <span className={styles.titleLine}><span className={styles.nowrap}>ज्यांची लीला न्यारी,</span> <span className={styles.nowrap}>आम्ही त्या शिवशंकराचे पुजारी.</span></span>
+                                    <span className={styles.titleLine}><span className={styles.half}>ज्यांची लीला न्यारी,</span> <span className={styles.half}>आम्ही त्या शंकर महाराजांचे पुजारी.</span></span>
                                 </h2>
                             </div>
 

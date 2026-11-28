@@ -26,7 +26,7 @@ import styles from "./Cta.module.css"
 // the small line above the heading
 const LABEL = "आमचा संकल्प"
 
-// the tagline in its two lines ("जिथे कमी," / "तिथे कुवतीनुसार आम्ही"): the heading breaks after the comma
+// the tagline in its two lines ("जिथे कमी," / "तिथे कुवतीनुसार आम्ही."): the heading breaks after the comma
 const [TAGLINE_FIRST, TAGLINE_SECOND] = SITE_TAGLINE.split(", ")
 
 // Names from siteContent.js: the gold button is the header's CTA, the white one the Sampark page

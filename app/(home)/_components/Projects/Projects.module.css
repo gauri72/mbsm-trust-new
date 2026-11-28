@@ -4,49 +4,25 @@
    see _shared/_components/CauseCard.
    ========================================================================== */
 
-/* the heading: one line per half; its phrases never break inside themselves */
-.line {
+/* from tablet up the heading stays on one line: it keeps the title size where that fits, and shrinks with the section's width where it does not */
+.projects :global(.section-title) {
+  width: 100%;
+  container-type: inline-size;
+}
+
+.projects :global(.section-title__title) .oneLine {
   display: block;
-}
-
-.phrase {
   white-space: nowrap;
+  font-size: min(1em, 4.2cqi);
 }
 
-/* ---- The two badges: gold, left and right of the heading line (SectionHead's before / after: no row of their own) ---- */
-.badge {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  padding: var(--space-3) var(--space-5);
-  border-radius: 20px;
-  background-color: var(--c-gold);
-  color: var(--c-black);
-  font-family: var(--font);
-  font-size: var(--text-md);
-  font-weight: 400;
-  line-height: 1.2;
-}
-
-.badge i {
-  font-size: var(--text-lg);
-}
-
-.count {
-  font-size: var(--text-lg);
-}
-
-/* tablets and phones: the word goes under the icon and number, so the badge is narrow enough to sit beside the line (or two to a row on phones) */
-@media (max-width: 991px) {
-  .badge {
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: var(--space-1) var(--space-2);
-    padding: var(--space-2) var(--space-4);
+/* on a phone: two lines at the full title size, one half on each */
+@media (max-width: 767px) {
+  .projects :global(.section-title__title) .oneLine {
+    font-size: 1em;
   }
 
-  .badge [lang] {
-    flex-basis: 100%;
-    text-align: center;
+  .projects :global(.section-title__title) .half {
+    display: block;
   }
 }

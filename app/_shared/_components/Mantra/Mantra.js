@@ -21,11 +21,11 @@ import styles from "./Mantra.module.css"
 
 // ---- Verses -----------------------------------------------------------------
 const TOP_MANTRAS = [
-    "दिगंबरा दिगंबरा श्रीपाद वल्लभ दिगंबरा",
+    "ना चिंता ना भय शंकर बाबा की जय",
 ]
 
 const CLOSING_MANTRAS = [
-    "अवलिया अवलिया शंकर बाबा अवलिया",
+    "दिगंबरा दिगंबरा श्रीपाद वल्लभ दिगंबरा",
 ]
 
 // ---- Seamless loop ------------------------------------------------------------
@@ -69,18 +69,21 @@ export default function Mantra({ closing = false }) {
         toggle()
     }
 
+    // the verses as one sentence each for screen readers: a full stop is added only where a verse has no ending mark
+    const spoken = mantras.map((verse) => (/[.!?।]$/.test(verse) ? verse : `${verse}.`)).join(" ")
+
     return (
         // One toggle button for the whole band. Screen readers get the verses once, as its label, plus what it does
         // (pressed = paused); the moving copies are hidden. With reduced motion it is just a labelled image.
         <div
             className={cx(styles.root, paused && styles.paused)}
             {...(still
-                ? { role: "img", "aria-label": mantras.join(". ") }
+                ? { role: "img", "aria-label": spoken }
                 : {
                     role: "button",
                     tabIndex: 0,
                     "aria-pressed": paused,
-                    "aria-label": `${mantras.join(". ")}. स्क्रोलिंग थांबवा`,
+                    "aria-label": `${spoken} स्क्रोलिंग थांबवा`,
                     onClick: toggle,
                     onKeyDown,
                 })}

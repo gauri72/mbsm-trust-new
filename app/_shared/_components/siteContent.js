@@ -17,7 +17,7 @@ export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://example.org
 export const SITE_NAME_DISPLAY = "मंगल भक्\u200Dत सेवा मंडळ"
 export const SITE_LOGO_SRC = "/assets/media/shared/logo.webp"
 // the trust's tagline: the closing section's heading and the site description
-export const SITE_TAGLINE = "जिथे कमी, तिथे कुवतीनुसार आम्ही"
+export const SITE_TAGLINE = "जिथे कमी, तिथे कुवतीनुसार आम्ही."
 
 // ---- Address: one copy (English digits), used by the header strip, the footer and the home page ----
 export const SITE_ADDRESS_PLACE = "श्री शंकरदत्त महाराज मठ,"

@@ -5,8 +5,7 @@ import styles from "./Events.module.css"
 
 /* =============================================================================
    Home: the upcoming festivals, three cards, then one button to the Utsav page.
-   Each card: a photo, a date badge (day large, month and year below), the festival's round icon on the photo's
-   bottom edge (shared: Field.module.css, .medal) and the name.
+   Each card: a framed photo, on the frame's bottom edge a badge (the day | the month with the year below) with the festival's round icon on its top edge and the name.
    The dates are typed by hand: update them (and the heading, "आगामी") as they pass.
    Styles: see Events.module.css.
    ========================================================================== */
@@ -17,7 +16,8 @@ const EVENTS = [
         iso: "2026-12-23",
         icon: "fas fa-om",
         day: "23",
-        month: "Dec 2026",
+        month: "Dec",
+        year: "2026",
         title: "श्री दत्त प्रभू जयंती",
         animation: "fadeInLeft",
     },
@@ -26,7 +26,8 @@ const EVENTS = [
         iso: "2027-02-06",
         icon: "fas fa-praying-hands",
         day: "06",
-        month: "Feb 2027",
+        month: "Feb",
+        year: "2027",
         // "‍" keeps the second श्व as half-श + व (श्‍व), matching the hero name plaque
         title: "श्री विश्वेश्‍वर स्वामी महाराज जन्मदिन",
         animation: "fadeInUp",
@@ -36,17 +37,18 @@ const EVENTS = [
         iso: "2027-05-13",
         icon: "fas fa-landmark",
         day: "13",
-        month: "May 2027",
+        month: "May",
+        year: "2027",
         title: "श्री शंकर महाराज समाधी सोहळा",
         animation: "fadeInRight",
     },
 ]
 
-/* संत तुकाराम's abhang, its opening: one line; on a screen too narrow for it, it breaks only at the comma */
+/* one line from tablet up; two lines on a phone, broken at the comma */
 const TITLE = (
-    <>
-        <span className={styles.phrase}>आनंदाचे डोही आनंद तरंग,</span> <span className={styles.phrase}>आनंदचि अंग आनंदाचे.</span>
-    </>
+    <span className={styles.oneLine}>
+        <span className={styles.half}>जिथे शंकर महाराजांचा वास,</span> <span className={styles.half}>तिथे प्रत्येक उत्सव खास.</span>
+    </span>
 )
 
 export default function Events() {
@@ -55,11 +57,11 @@ export default function Events() {
             <div className="container">
                 <SectionHead label="आगामी उत्सव" title={TITLE} />
 
-                <div className={`row ${shared.cards}`}>
+                <div className={`row ${shared.cards} ${styles.cardsRow}`}>
                     {EVENTS.map((event, index) => (
                         <div
                             key={event.title}
-                            className={`col-xl-4 col-lg-4 wow ${event.animation}`}
+                            className={`col-xl-4 col-md-6 wow ${event.animation}`}
                             data-wow-delay={`${(index + 1) * 100}ms`}
                         >
                             <div className={`${shared.card} ${styles.single}`}>
@@ -68,13 +70,15 @@ export default function Events() {
                                         {/* decorative: the name below says what the festival is, so empty alt */}
                                         <img src={event.img} alt="" width="1000" height="750" loading="lazy" />
                                     </div>
-                                    {/* date badge: the day large, the month and year below */}
+                                    {/* a badge on the frame's bottom edge: the day large | the month, the year below it; the festival's round icon on its top edge */}
                                     <time className={styles.badge} dateTime={event.iso}>
+                                        <span className={styles.badgeIcon} aria-hidden="true"><i className={event.icon}></i></span>
                                         <span className={styles.badgeDay}>{event.day}</span>
-                                        <span className={styles.badgeMonth}>{event.month}</span>
+                                        <span className={styles.badgeMonth}>
+                                            <span>{event.month}</span>
+                                            <span>{event.year}</span>
+                                        </span>
                                     </time>
-                                    {/* the festival's icon, on the picture's bottom edge */}
-                                    <span className={shared.medal} aria-hidden="true"><i className={event.icon}></i></span>
                                 </div>
                                 <div className={styles.content}>
                                     <h3 className={styles.title} lang="mr">{event.title}</h3>

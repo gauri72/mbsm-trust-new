@@ -56,11 +56,11 @@ const CATEGORIES = [
 const COUNTS = themeCounts()
 const TILES = CATEGORIES.map((cat, index) => ({ ...cat, count: COUNTS[THEMES[index].key] }))
 
-/* समर्थ रामदास's line: one line; on a screen too narrow for it, it breaks only at the comma */
+/* one line from tablet up; two lines on a phone, broken at the comma */
 const TITLE = (
-    <>
-        <span className={styles.phrase}>जे जे आपणासी ठावे,</span> <span className={styles.phrase}>ते ते इतरांसी शिकवावे.</span>
-    </>
+    <span className={styles.oneLine}>
+        <span className={styles.half}>शंकर महाराजांचे अमृत विचार,</span> <span className={styles.half}>जीवनाला देती खरा आधार.</span>
+    </span>
 )
 
 export default function Blogs() {

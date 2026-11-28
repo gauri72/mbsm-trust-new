@@ -11,7 +11,6 @@ import styles from "./Projects.module.css"
    (prakalpa/_data/projects.js: the 30 projects of https://mbsmtrust.org/our-causes), so this section can never
    disagree with that page. Only the picture of each cause is chosen here.
    Each card (CauseCard): a photo, the cause's round icon, the project count and the cause.
-   Two gold badges sit in the empty space either side of the heading line: the total number of projects and the number of causes.
    One button below the cards links to the Prakalpa page.
    Styles: see Projects.module.css.
    ========================================================================== */
@@ -31,35 +30,18 @@ const CAUSES = CATEGORIES.map(({ key, label, icon }) => ({
     number: String(PROJECTS.filter((project) => project.category === key).length),
 }))
 
-/* the heading: two lines; on a screen too narrow for a line it breaks only at its comma */
+/* one line from tablet up; two lines on a phone, broken at the comma */
 const TITLE = (
-    <>
-        <span className={styles.line}><span className={styles.phrase}>तहानलेल्याला पाणी,</span> <span className={styles.phrase}>भुकेल्याला अन्न;</span></span>
-        <span className={styles.line}><span className={styles.phrase}>जनगणांची सेवा,</span> <span className={styles.phrase}>हेच आमचे पुण्य.</span></span>
-    </>
+    <span className={styles.oneLine}>
+        <span className={styles.half}>शंकर महाराजांच्या कृपेची शक्ती,</span> <span className={styles.half}>सेवेतून घडते समाजाची प्रगती.</span>
+    </span>
 )
-
-/* the two badges either side of the heading line: total projects on the left, number of causes on the right */
-const BADGES = [
-    { number: PROJECTS.length, label: "प्रकल्प", icon: "fas fa-hands-helping" },
-    { number: CATEGORIES.length, label: "सेवाक्षेत्रे", icon: "fas fa-hand-holding-heart" },
-]
-
-function Badge({ number, label, icon }) {
-    return (
-        <div className={styles.badge}>
-            <i className={icon} aria-hidden="true"></i>
-            <span className={styles.count}>{number}</span>
-            <span lang="mr">{label}</span>
-        </div>
-    )
-}
 
 export default function Projects() {
     return (
-        <section className={shared.field}>
+        <section className={`${shared.field} ${styles.projects}`}>
             <div className="container">
-                <SectionHead label="आमचे प्रकल्प" title={TITLE} before={<Badge {...BADGES[0]} />} after={<Badge {...BADGES[1]} />} />
+                <SectionHead label="आमचे प्रकल्प" title={TITLE} />
 
                 <div className={`row ${shared.cards}`}>
                     {CAUSES.map((cause, index) => (
