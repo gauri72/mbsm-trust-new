@@ -1,0 +1,294 @@
+/* =============================================================================
+   Chitrasangraha — the gallery: a filter, square gold-matted pictures on the maroon field, and a full-screen viewer.
+   The maroon field, heading and button row are shared: see _shared/_components/Field/Field.module.css.
+   The filter is the Prakalpa page's (prakalpa/_components/ProjectList). Type here: the filter's icons large, its names
+   medium, the viewer's caption small.
+   ========================================================================== */
+section.gallery {
+  --home-gap: var(--space-5);             /* the one gap of the section: under the heading and the filter, above the button */
+  --home-head-gap: var(--home-gap);
+  --tab-gap: var(--space-4);              /* between two tabs, with the line in the middle */
+  --tile-gap: var(--space-3);             /* between the pictures */
+  --mark: 48px;                           /* the round mark on a video or a clipping */
+}
+
+/* ---- Filter: as the Prakalpa page's — a gold icon and a white name, a thin gold line between two tabs;
+   the chosen one is a gold plate ---- */
+section.gallery .filters {
+  display: flex;
+  justify-content: center;
+  gap: var(--tab-gap);
+  margin-bottom: var(--home-gap);
+}
+
+section.gallery .filter {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-3) var(--space-4) var(--space-2);
+  border: 0;
+  border-radius: 12px;
+  background-color: transparent;
+  color: var(--c-white);
+  font-family: var(--font);
+  cursor: pointer;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+section.gallery .filter + .filter::before {
+  content: "";
+  position: absolute;
+  top: var(--space-2);
+  bottom: var(--space-2);
+  left: calc((var(--tab-gap) + var(--line-width)) / -2);
+  width: var(--line-width);
+  background-color: var(--c-gold);
+}
+
+section.gallery .filterIcon {
+  color: var(--c-gold);
+  font-size: var(--text-lg);
+  line-height: 1;
+}
+
+section.gallery .filterLabel {
+  position: relative;
+  top: 0.15em;                            /* the font sits high in its line: even space above and below */
+  margin-top: var(--space-2);
+  font-size: var(--text-md);
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+section.gallery .filter.active {
+  background-color: var(--c-gold);
+  color: var(--c-black);
+}
+
+section.gallery .filter.active .filterIcon {
+  color: var(--c-maroon);
+}
+
+/* a phone: the four tabs two by two, all the same height */
+@media (max-width: 767px) {
+  section.gallery .filters {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: 1fr;
+    gap: var(--space-2);
+  }
+
+  section.gallery .filter {
+    padding: var(--space-2) var(--space-2) var(--space-1);
+    border: var(--line-width) solid var(--c-gold);
+  }
+
+  section.gallery .filter + .filter::before {
+    content: none;
+  }
+}
+
+/* ---- Grid: square pictures, two to a row on a phone, three on a tablet, four from a laptop ---- */
+section.gallery .grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--tile-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 768px) {
+  section.gallery .grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 992px) {
+  section.gallery .grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* a picture: a gold mat round a square crop; the whole tile is the button that opens the viewer */
+section.gallery .tile {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  padding: var(--space-1);
+  border: 0;
+  border-radius: 12px;
+  background-color: var(--c-gold);
+  overflow: hidden;
+  cursor: pointer;
+}
+
+section.gallery .tile img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 400ms ease;
+}
+
+/* on a video or a clipping: a maroon circle with a gold ring and a gold icon, in the middle */
+section.gallery .mark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--mark);
+  height: var(--mark);
+  transform: translate(-50%, -50%);
+  border: var(--line-width) solid var(--c-gold);
+  border-radius: 50%;
+  background-color: var(--c-maroon);
+  color: var(--c-gold);
+  font-size: var(--text-md);
+}
+
+/* the "show more" button is a <button> wearing the global .pill-btn */
+section.gallery .more {
+  border: 0;
+  cursor: pointer;
+}
+
+section.gallery .filter:focus-visible,
+section.gallery .tile:focus-visible,
+section.gallery .more:focus-visible,
+section.gallery .control:focus-visible {
+  outline: var(--line-width) solid var(--c-white);
+  outline-offset: 2px;
+}
+
+/* ---- Viewer: the whole screen in black; the picture or video as large as fits, its caption under it,
+   round gold buttons to close (top right) and to step (left and right) ---- */
+section.gallery .viewer {
+  width: 100vw;
+  max-width: 100vw;
+  height: 100dvh;
+  max-height: 100dvh;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background-color: var(--c-black);
+}
+
+section.gallery .viewer::backdrop {
+  background-color: var(--c-black);
+}
+
+section.gallery .stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  width: 100%;
+  height: 100%;
+  padding: var(--space-7) var(--space-8);
+  box-sizing: border-box;
+}
+
+section.gallery .media {
+  display: block;
+  max-width: 100%;
+  max-height: calc(100% - var(--text-sm) * 2 - var(--space-3));
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+section.gallery .caption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2) var(--space-4);
+  margin: 0;
+  color: var(--c-white);
+  font-family: var(--font);
+  font-size: var(--text-sm);
+  line-height: 1.4;
+  text-align: center;
+}
+
+section.gallery .count {
+  color: var(--c-gold);
+}
+
+section.gallery .control {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: 50%;
+  background-color: var(--c-gold);
+  color: var(--c-black);
+  font-size: var(--text-md);
+  cursor: pointer;
+}
+
+section.gallery .close {
+  top: var(--space-3);
+  right: var(--space-3);
+}
+
+section.gallery .prev,
+section.gallery .next {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+section.gallery .prev {
+  left: var(--space-3);
+}
+
+section.gallery .next {
+  right: var(--space-3);
+}
+
+/* a phone: the picture uses the whole width; the step buttons sit at the bottom corners, clear of it */
+@media (max-width: 767px) {
+  section.gallery .stage {
+    padding: var(--space-8) var(--space-2) calc(48px + var(--space-5));
+  }
+
+  section.gallery .prev,
+  section.gallery .next {
+    top: auto;
+    bottom: var(--space-3);
+    transform: none;
+  }
+}
+
+/* ---- Hover: mouse / trackpad only ---- */
+@media (hover: hover) {
+  section.gallery .filter:hover {
+    background-color: var(--c-gold);
+    color: var(--c-black);
+  }
+
+  section.gallery .filter:hover .filterIcon {
+    color: var(--c-maroon);
+  }
+
+  section.gallery .tile:hover img {
+    transform: scale(1.06);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  section.gallery .filter,
+  section.gallery .tile img {
+    transition: none;
+  }
+}

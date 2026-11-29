@@ -21,11 +21,17 @@
 .fa-bars:before {
   content:"\f0c9"
 }
+.fa-book-open:before {
+  content:"\f518"
+}
 .fa-calendar-alt:before {
   content:"\f073"
 }
 .fa-chevron-down:before {
   content:"\f078"
+}
+.fa-chevron-left:before {
+  content:"\f053"
 }
 .fa-chevron-right:before {
   content:"\f054"
@@ -36,14 +42,23 @@
 .fa-envelope:before {
   content:"\f0e0"
 }
+.fa-fire:before {
+  content:"\f06d"
+}
 .fa-hand-holding-heart:before {
   content:"\f4be"
 }
 .fa-hands-helping:before {
   content:"\f4c4"
 }
+.fa-heartbeat:before {
+  content:"\f21e"
+}
 .fa-home:before {
   content:"\f015"
+}
+.fa-image:before {
+  content:"\f03e"
 }
 .fa-images:before {
   content:"\f302"
@@ -51,35 +66,26 @@
 .fa-instagram:before {
   content:"\f16d"
 }
+.fa-landmark:before {
+  content:"\f66f"
+}
 .fa-map-marker-alt:before {
   content:"\f3c5"
 }
 .fa-microphone-alt:before {
   content:"\f3c9"
 }
+.fa-newspaper:before {
+  content:"\f1ea"
+}
 .fa-om:before {
   content:"\f679"
 }
-.fa-landmark:before {
-  content:"\f66f"
-}
-.fa-fire:before {
-  content:"\f06d"
-}
-.fa-book-open:before {
-  content:"\f518"
-}
-.fa-utensils:before {
-  content:"\f2e7"
-}
-.fa-heartbeat:before {
-  content:"\f21e"
-}
-.fa-spa:before {
-  content:"\f5bb"
-}
 .fa-phone-alt:before {
   content:"\f879"
+}
+.fa-play:before {
+  content:"\f04b"
 }
 .fa-play-circle:before {
   content:"\f144"
@@ -87,11 +93,23 @@
 .fa-praying-hands:before {
   content:"\f684"
 }
+.fa-spa:before {
+  content:"\f5bb"
+}
+.fa-th-large:before {
+  content:"\f009"
+}
 .fa-times:before {
   content:"\f00d"
 }
 .fa-user:before {
   content:"\f007"
+}
+.fa-utensils:before {
+  content:"\f2e7"
+}
+.fa-video:before {
+  content:"\f03d"
 }
 .fa-whatsapp:before {
   content:"\f232"
@@ -117,7 +135,7 @@
   font-style:normal;
   font-weight:900;
   font-display:block;
-  src:url("/assets/fonts/fa-solid-900-v2.woff2") format("woff2")
+  src:url("/assets/fonts/fa-solid-900-v3.woff2") format("woff2")
 }
 .fa,.far,.fas {
   font-family:"Font Awesome 5 Free"

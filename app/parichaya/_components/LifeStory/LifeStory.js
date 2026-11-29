@@ -104,6 +104,8 @@ export default function LifeStory() {
     const open = useCallback(() => requestAnimationFrame(() => flipRef.current?.pageFlip()?.flipNext()), [])
 
     const onFlip = ({ data }) => {
+        // a turn that ends after the reader has left the page has no book to report to
+        if (!bookRef.current || !layout) return
         // a book whose box has another width by now rearranges itself before it is laid out again: not a turn of the page
         const width = Math.floor(bookRef.current.clientWidth / (layout.spread ? 2 : 1))
         if (width === layout.width) setPage(data === 0 ? -1 : data - 1 + skipped)
