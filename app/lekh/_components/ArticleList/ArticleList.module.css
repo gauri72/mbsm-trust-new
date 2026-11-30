@@ -25,17 +25,6 @@ section.articles {
   section.articles { --articles-icon-size: 19px; }
 }
 
-/* ---- Heading: on a phone the title breaks in two lines, after "विचारांतून" (on a wide screen the break is off) ---- */
-section.articles .phoneBreak {
-  display: none;
-}
-
-@media (max-width: 767px) {
-  section.articles .phoneBreak {
-    display: inline;
-  }
-}
-
 /* ---- Filter: white pills with maroon text, as the header's nav; the chosen one is gold with black text.
    Centred, wrapping to a second line where the screen is narrow ---- */
 section.articles .filters {
@@ -81,7 +70,8 @@ section.articles .filter.active {
   color: var(--c-black);
 }
 
-section.articles .filter:focus-visible {
+section.articles .filter:focus-visible,
+section.articles .more:focus-visible {
   outline: var(--line-width) solid var(--c-white);
   outline-offset: 2px;
 }
@@ -335,6 +325,13 @@ section.articles .read i {
     gap: var(--space-3);
   }
 }
+
+/* ---- "आणखी लेख": the site's gold pill (.pill-btn); a <button> also needs the browser's grey border taken off ---- */
+section.articles .more {
+  border: 0;
+  cursor: pointer;
+}
+
 
 /* ---- Hover: mouse / trackpad only ---- */
 @media (hover: hover) {

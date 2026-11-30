@@ -19,7 +19,7 @@ section.annual {
   --annual-ring: var(--line-width);      /* the medallion's gold ring */
   --annual-plaque: 88px;                 /* the nameplate's height: two lines of 22px; the same for every card (the widths that need three lines, and phones, below) */
   --annual-medal: 48px;                  /* the medallion: the same size as the regular programmes' */
-  --annual-name-gap: calc(var(--annual-edge) + var(--space-2));   /* the space between the poster's frame and the nameplate below it: the surround, and a little gold-free space */
+  --annual-name-gap: var(--annual-edge);   /* the name starts where the poster's gold surround ends: one gold card, as the home page's festival cards */
   --annual-control: 48px;                /* the arrow buttons */
 }
 
@@ -103,7 +103,7 @@ section.annual .card[data-place="hidden"] {
   position: absolute;
   inset: calc((var(--annual-edge) + var(--annual-frame)) * -1);   /* measured from inside the maroon border, so the border's width is added */
   z-index: -1;
-  border-radius: var(--annual-surround-radius);
+  border-radius: var(--annual-surround-radius) var(--annual-surround-radius) 0 0;   /* the card's top: it runs on into the name below */
   background-color: var(--c-gold);
 }
 
@@ -114,14 +114,14 @@ section.annual .card[data-place="hidden"] {
   border-radius: var(--annual-photo-radius);
 }
 
-/* ---- Title: a nameplate, a compact solid gold plate with the title in black (no border), just below the poster's gold surround (the
-   two do not touch) and as wide as it. All plates are the same height and end on the same line, whatever the length
+/* ---- Title: the card's foot, solid gold with the title in black, straight on from the poster's gold surround (one card, as
+   the home page's festival cards) and as wide as it. All plates are the same height and end on the same line, whatever the length
    of the titles. ---- */
 .title {
   position: relative;
   height: var(--annual-plaque);
   margin: var(--annual-name-gap) calc(var(--annual-edge) * -1) 0;   /* as wide as the gold surround above it */
-  border-radius: var(--annual-radius);
+  border-radius: 0 0 var(--annual-surround-radius) var(--annual-surround-radius);   /* the card's foot */
   background-color: var(--c-gold);
 }
 
@@ -152,7 +152,7 @@ section.annual .card[data-place="hidden"] {
   height: 100%;
   /* the font sits high in its line, and the medallion reaches a few px into the plate: a little more space above */
   padding: calc(var(--space-1) + 0.3em) var(--space-3) var(--space-1);
-  border-radius: var(--annual-radius);
+  border-radius: 0 0 var(--annual-surround-radius) var(--annual-surround-radius);
   background-color: var(--c-gold);
   color: var(--c-black);
   font-family: var(--font);
@@ -192,7 +192,7 @@ section.annual .card[data-place="hidden"] {
   border: var(--line-width) solid var(--c-gold);
   border-radius: 50%;
   background-color: var(--c-gold);
-  color: var(--c-maroon);
+  color: var(--c-black);                 /* the site's buttons: black on gold */
   font-size: var(--text-sm);
   cursor: pointer;
   transition: transform 200ms ease, box-shadow 200ms ease;

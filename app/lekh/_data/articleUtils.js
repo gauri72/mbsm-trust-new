@@ -84,10 +84,13 @@ export function neighbours(id) {
     }
 }
 
-// other articles of the same theme, newest first
-export const related = (id, limit = 4) =>
-    [...ARTICLES]
+// other articles of the same theme, newest first — leaving out the previous / next article, already linked beside it
+export function related(id, limit = 4) {
+    const { newer, older } = neighbours(id)
+    const skip = new Set([id, newer?.id, older?.id])
+    return [...ARTICLES]
         .sort(newestFirst)
-        .filter((article) => article.id !== id && THEME_OF[article.id] === THEME_OF[id])
+        .filter((article) => !skip.has(article.id) && THEME_OF[article.id] === THEME_OF[id])
         .slice(0, limit)
         .map(asLink)
+}

@@ -182,7 +182,10 @@ export default function LifeStory() {
 
                 {arrow(1, "पुढील पान", styles.next)}
 
-                <p className={styles.progress} role="status" lang="mr">{counter}</p>
+                <p className={styles.progress} role="status" lang="mr">
+                    <i className="fas fa-book-open" aria-hidden="true"></i>
+                    <span>{counter}</span>
+                </p>
             </div>
 
             {/* the hidden page the lines are measured in */}

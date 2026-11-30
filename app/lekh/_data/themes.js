@@ -1,6 +1,6 @@
 /* =============================================================================
    Lekh: the six themes the articles are sorted into (the same six, with the same one-word names, as the tiles
-   of the home page's blogs section), and which theme each of the 68 articles belongs to.
+   of the home page's blogs section), and which theme each article belongs to.
    THEME_OF: article id -> theme key. One primary theme per article; the assignment was read from each article's
    title and text and approved. The counts shown on the list page are worked out from it, never typed in.
    Server code only (articleUtils.js uses it).
@@ -22,4 +22,5 @@ export const THEME_OF = {
     31: "shanti", 32: "shankar", 33: "shankar", 34: "karma", 35: "karma", 36: "karma", 37: "karma", 38: "shankar", 39: "ahankar", 40: "shanti",
     41: "karma", 42: "karma", 43: "shanti", 44: "guru", 45: "ahankar", 46: "shankar", 47: "shanti", 48: "ahankar", 49: "shanti", 50: "shanti",
     51: "shanti", 52: "shanti", 53: "karma", 54: "karma", 55: "karma", 56: "karma", 57: "shankar", 58: "shankar", 59: "shankar", 68: "guru",
+    69: "guru", 70: "guru", 71: "ahankar", 72: "shanti", 73: "shanti", 74: "shanti", 75: "ahankar",
 }

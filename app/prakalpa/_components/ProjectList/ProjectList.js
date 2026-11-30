@@ -39,7 +39,7 @@ export default function ProjectList() {
     return (
         <section className={cx(field.field, styles.projects)}>
             <div className="container">
-                <SectionHead label="आमचे प्रकल्प" title="समाजासाठी आमची सेवा" />
+                <SectionHead label="सेवाकार्य" title="गरजूंच्या मदतीसाठी आमचे उपक्रम" />
 
                 <div className={styles.filters} role="group" aria-label="प्रकल्पांचे प्रकार" lang="mr">
                     {FILTERS.map((item) => (

@@ -1,5 +1,5 @@
 import { forwardRef } from "react"
-import { SITE_NAME_DISPLAY, SITE_TAGLINE } from "../../../_shared/_components/siteContent"
+import { SITE_LOGO_SRC, SITE_NAME_DISPLAY, SITE_TAGLINE } from "../../../_shared/_components/siteContent"
 import { cx, toMarathiDigits } from "../../../_shared/_components/utils"
 import { LIFE_STORY_TITLE } from "../../_data/lifeStory"
 import styles from "./LifeStory.module.css"
@@ -71,11 +71,14 @@ export const CoverPage = forwardRef(function CoverPage({ onOpen }, ref) {
     )
 })
 
-// The back cover: the trust's name and tagline, a line for each half of the tagline.
+// The back cover: the trust's logo (the header's medal), name and tagline, a line for each half of the tagline.
 export const BackCoverPage = forwardRef(function BackCoverPage(props, ref) {
     const [need, help] = SITE_TAGLINE.split(", ")
     return (
         <Page ref={ref} className={styles.cover}>
+            <span className={styles.logo}>
+                <img src={SITE_LOGO_SRC} alt="" width="792" height="711" decoding="async" />
+            </span>
             <p className={styles.coverTitle} lang="mr">{SITE_NAME_DISPLAY}</p>
             <p className={styles.tagline} lang="mr">
                 <span>{need}, </span>

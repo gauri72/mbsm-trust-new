@@ -30,14 +30,14 @@ const PROJECT_LIST = [
 
     // अन्‍नदान (10)
     { id: "sankashti-khichdi", category: "food", title: "संकष्टी चतुर्थी खिचडी वाटप" },
-    { id: "shankar-gita", category: "food", title: "शंकर गीता पठण" },
+    { id: "shankar-gita", category: "food", title: "श्री शंकर गीता पठण" },
     { id: "gaushala", category: "food", title: "गोशाळा सहाय्य" },
     { id: "grocery", category: "food", title: "किराणा वाटप" },
     { id: "mahaprasad", category: "food", title: "साप्‍ताहिक महाप्रसाद" },
     { id: "food-donation", category: "food", title: "अन्‍नदान प्रकल्प" },
     { id: "snehalaya", category: "food", title: "स्‍नेहालय सहाय्य" },
     { id: "police", category: "food", title: "पोलीस विभाग सहाय्य" },
-    { id: "ganesh-festival", category: "food", title: "गणेशोत्सव सेवा" },
+    { id: "ganesh-festival", category: "food", title: "श्री गणेशोत्सव सेवा" },
     { id: "kushtdham-sweets", category: "food", title: "कुष्ठधाम गोड भोजन" },
 
     // आरोग्यसेवा (6)
@@ -49,13 +49,13 @@ const PROJECT_LIST = [
     { id: "medical-guidance", category: "medical", title: "वैद्यकीय मार्गदर्शन" },
 
     // उत्सव (11)
-    { id: "rajabhau-janmdin", category: "events", title: "श्री राजाभाऊ कोठारी जन्मदिन" },
+    { id: "swami-janmdin", category: "events", title: "श्री विश्वेश्वर स्वामी महाराज जन्मदिन" },
     { id: "kavad-yatra", category: "events", title: "महाशिवरात्री कावड यात्रा" },
-    { id: "hanuman-chalisa", category: "events", title: "हनुमान चालीसा पठण" },
-    { id: "hanuman-jayanti", category: "events", title: "हनुमान जयंती" },
+    { id: "hanuman-chalisa", category: "events", title: "श्री हनुमान चालीसा पठण" },
+    { id: "hanuman-jayanti", category: "events", title: "श्री हनुमान जयंती" },
     { id: "samadhi-sohala", category: "events", title: "श्री शंकर महाराज समाधी सोहळा" },
     { id: "guru-purnima", category: "events", title: "गुरुपौर्णिमा" },
-    { id: "gauri-ganapati", category: "events", title: "गौरी-गणपती उत्सव" },
+    { id: "gauri-ganapati", category: "events", title: "श्री गौरी-गणपती उत्सव" },
     { id: "prakat-din", category: "events", title: "श्री शंकर महाराज प्रकट दिन" },
     { id: "datta-jayanti", category: "events", title: "श्री दत्त जयंती" },
     { id: "dattak-gaav", category: "events", title: "दत्तक गाव योजना" },

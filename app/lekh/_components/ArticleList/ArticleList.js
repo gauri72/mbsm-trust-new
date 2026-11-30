@@ -40,7 +40,7 @@ export default function ArticleList({ articles, filters }) {
     return (
         <section className={cx(field.field, styles.articles)}>
             <div className="container">
-                <SectionHead label="आमचे लेख" title={<>सद्गुरूंच्या विचारांतून <br className={styles.phoneBreak} />भक्ती, ज्ञान आणि जीवनमार्ग</>} />
+                <SectionHead label="मार्गदर्शन" title="मनाला दिशा देणारे विचार" />
 
                 <div className={styles.filters} role="group" aria-label="लेखांचे विषय" lang="mr">
                     {filters.map((item) => (
@@ -61,7 +61,7 @@ export default function ArticleList({ articles, filters }) {
                         type="search"
                         value={query}
                         onChange={(event) => search(event.target.value)}
-                        placeholder="लेख शोधा.."
+                        placeholder="लेख शोधा..."
                         aria-label="लेख शोधा"
                         lang="mr"
                         autoComplete="off"
@@ -106,7 +106,7 @@ export default function ArticleList({ articles, filters }) {
 
                 {matching.length > shown && (
                     <div className={field.cta}>
-                        <button type="button" className="pill-btn" lang="mr" onClick={() => setShown(shown + PAGE_SIZE)}>
+                        <button type="button" className={cx("pill-btn", styles.more)} lang="mr" onClick={() => setShown(shown + PAGE_SIZE)}>
                             <span>आणखी लेख</span>
                             <i className="fas fa-chevron-down" aria-hidden="true"></i>
                         </button>

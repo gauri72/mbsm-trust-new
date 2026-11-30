@@ -8,13 +8,11 @@
 
 .story {
   --arrow-size: 46px;
-  --frame: 3px;                                    /* the thick line round every page */
-  --thin: 1px;                                     /* the thin line inside it */
-  --thin-gap: 4px;                                 /* the paper between the two */
-  --frame-gap: 4px;                                /* from the page's edge to the line */
-  --frame-in: calc(var(--frame-gap) + var(--frame));   /* from the page's edge to the thick line's inner side, */
-  --thin-in: calc(var(--frame-in) + var(--thin-gap) + var(--thin));   /* and to the thin line's */
-  --frame-shadow: 2px 3px 5px rgba(0, 0, 0, 0.45);   /* the thick line and the photos stand raised */
+  --frame: 6px;                                    /* the thick black border round every page and cover */
+  --frame-gap: 4px;                                /* from the page's edge to the border */
+  --frame-in: calc(var(--frame-gap) + var(--frame));   /* from the page's edge to the border's inner side */
+  --frame-shadow: 2px 3px 5px rgba(0, 0, 0, 0.45);   /* the cover photo stands raised */
+  --number: 32px;                                  /* the page number's black circle */
   --page-pad: 18px;                                /* the paper's margins inside the line: at the sides and above, */
   --page-foot: 44px;                               /* and at the foot, with the page's number */
   --book-text: 15px;                               /* a phone: pages of a readable height */
@@ -22,10 +20,9 @@
 
 @media (min-width: 600px) {
   .story {
-    --frame: 4px;
+    --frame: 8px;
     --frame-gap: var(--space-3);
-    --thin: 2px;
-    --thin-gap: 5px;
+    --number: 38px;
     --page-pad: 28px;
     --page-foot: 52px;
     --book-text: var(--text-sm);
@@ -259,7 +256,7 @@
   visibility: hidden;
 }
 
-/* ---- Pages: white paper in a thick and a thin black line, a photo or text, the page's number at the foot ---- */
+/* ---- Pages: white paper in a thick black border, a photo or text, the page's number at the foot ---- */
 .page {
   width: 100%;
   height: 100%;
@@ -288,17 +285,13 @@
   height: 100%;
 }
 
-/* the lines inside the page's edge: a thick one, raised as a frame lit from the top left (its shadow falls on the paper
-   outside it), and a thin one inside it */
+/* the thick black border inside the page's edge, as on the covers */
 .paper .sheet::before {
   content: "";
   position: absolute;
   inset: var(--frame-gap);
   border: var(--frame) solid var(--c-black);
-  outline: var(--thin) solid var(--c-black);
-  outline-offset: calc(-1 * (var(--frame) + var(--thin-gap) + var(--thin)));
-  border-radius: 4px;
-  box-shadow: var(--frame-shadow);
+  border-radius: 12px;                             /* as the home cards' photo frames */
   pointer-events: none;
 }
 
@@ -335,14 +328,13 @@
   font-size: var(--book-text);
 }
 
-/* a photo fills the page inside its margins, raised as the frame is */
+/* a photo fills the page inside its margins, flat as the home cards' photos */
 .photo {
   display: block;
   flex: 1;
   width: 100%;
   min-height: 0;
   border-radius: 4px;
-  box-shadow: var(--frame-shadow);
   object-fit: cover;
 }
 
@@ -371,35 +363,43 @@
   display: inline-block;
 }
 
+/* the page's number: white in a black circle, to go with the black border; centred in the page's foot */
 .number {
   position: absolute;
-  right: 0;
-  bottom: var(--thin-in);
-  left: 0;
+  bottom: calc(var(--frame-in) + (var(--page-foot) - var(--number)) / 2);
+  left: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  height: calc(var(--frame-in) + var(--page-foot) - var(--thin-in));
+  width: var(--number);
+  height: var(--number);
   padding-top: 0.2em;                              /* the font sits high in its line */
-  color: var(--c-black);
-  font-size: 16px;
+  border-radius: 50%;
+  background-color: var(--c-black);
+  color: var(--c-white);
+  font-size: var(--text-sm);
   line-height: 1;
+  transform: translateX(-50%);
 }
 
-/* ---- Covers: the carved gold frame, what the cover says inside its panel ---- */
+/* ---- Covers: the theme's gold in a thick black border, what the cover says centred inside it ---- */
 .cover {
-  background: var(--c-gold) url("/assets/media/parichaya/book-bg.webp") center / 100% 100% no-repeat;
+  background-color: var(--c-gold);
 }
 
-@media (min-width: 1200px) {
-  .cover {
-    background-image: url("/assets/media/parichaya/book-bg-wide.webp");   /* the pages are nearly square */
-  }
+/* the thick black border, set in from the cover's edge (as on the pages) */
+.cover::before {
+  content: "";
+  position: absolute;
+  inset: var(--frame-gap);
+  border: var(--frame) solid var(--c-black);
+  border-radius: 12px;                             /* as the home cards' photo frames */
+  pointer-events: none;
 }
 
 .cover .sheet {
   position: absolute;
-  inset: 13% 19.5% 14%;                            /* the panel of the image */
+  inset: 10% 7%;                                   /* inside the border: wide enough for the titles on one line */
   align-items: center;
   justify-content: center;
   gap: var(--space-5);
@@ -408,18 +408,33 @@
   text-align: center;
 }
 
-@media (min-width: 1200px) {
-  .cover .sheet {
-    right: 14%;
-    left: 14%;
-  }
+/* the back cover's logo: the header's medal, in black to go with the book's borders (a black disc in a gold line and a
+   black ring), sized to the panel */
+.logo {
+  --size: min(36cqw, 26cqh);
+  flex: none;
+  width: var(--size);
+  height: var(--size);
+  padding: calc(var(--size) * 0.06);
+  border: var(--line-width) solid var(--c-gold);
+  border-radius: 50%;
+  background-color: var(--c-black);
+  box-shadow: 0 0 0 3px var(--c-black);
+}
+
+.logo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
 }
 
 /* the photo, under a round arch; as tall as the panel allows */
 .arch {
   flex: none;
-  width: min(86cqw, 35.2cqh);
-  height: min(130cqw, 44cqh);
+  width: min(86cqw, 40cqh);
+  height: min(130cqw, 50cqh);
   margin-block: clamp(0px, 25cqh - 60cqw, 40px);   /* more space round it in the tall, narrow panel of a small phone */
   border-radius: 999px 999px 0 0;
   box-shadow: var(--frame-shadow);
@@ -431,30 +446,29 @@
   -webkit-text-stroke: 0.035em;
 }
 
+/* the covers' titles (the front's title, the back's name): the site's section-label size, on one line; only a panel too
+   narrow for that (a small phone) takes them a little smaller */
 .coverTitle {
   margin: 0;
   color: var(--c-black);
-  font-size: 11cqw;                                /* of the panel: the trust's name just fits on one line */
+  font-size: min(var(--head-label), 10cqw);
   line-height: 1.25;
-  text-wrap: balance;
+  white-space: nowrap;
 }
 
-/* a desktop's wide panel: both titles on one line, the photo as tall as that allows */
+/* a desktop's wide panel: the photo as tall as that allows */
 @media (min-width: 1200px) {
-  .coverTitle {
-    font-size: 9cqw;
-  }
-
   .arch {
-    width: 45.6cqh;
-    height: 57cqh;
+    width: 50cqh;
+    height: 62cqh;
   }
 }
 
+/* the back cover's tagline: the site's section-title size, under the name as a section's title is under its label */
 .tagline {
   margin: 0;
   color: var(--c-black);
-  font-size: min(9cqw, 6cqh);
+  font-size: var(--head-title);
   line-height: 1.4;
 }
 
@@ -467,6 +481,7 @@
    that can swallow the click: whatever is inside the button lets the press through to it */
 .cover .start {
   position: relative;
+  flex: none;                                      /* keeps its full height in a full panel */
   gap: var(--space-2);
   padding: 0 var(--space-4);                       /* inside the panel on the narrowest phone */
   border: 0;
@@ -492,16 +507,23 @@
 }
 
 /* ---- The page the book is on, under it ---- */
+/* an open book (the site's Font Awesome), then where the reader is */
 .progress {
+  display: flex;
   grid-row: 2;
   grid-column: 2;
-  min-width: 8em;                                  /* the arrows beside it stay where they are */
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-width: 9.5em;                                /* the arrows beside it stay where they are */
   margin: 0;
-  padding-top: 0.25em;                             /* the font sits high in its line */
   color: var(--c-gold);
   font-size: var(--text-sm);
   line-height: 1.6;
-  text-align: center;
+}
+
+.progress span {
+  padding-top: 0.25em;                             /* the font sits high in its line */
 }
 
 @media (prefers-reduced-motion: reduce) {

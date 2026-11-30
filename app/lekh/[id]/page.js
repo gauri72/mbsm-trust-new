@@ -47,7 +47,6 @@ export default async function ArticlePage({ params }) {
                 article={article}
                 neighbours={neighbours(article.id)}
                 related={related(article.id)}
-                shareUrl={`${SITE_URL}/lekh/${article.id}`}
             />
         </>
     )

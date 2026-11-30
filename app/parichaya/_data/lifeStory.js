@@ -4,8 +4,8 @@
 // about other institutions or money, his family's private details). Do not put it back from that page.
 
 // The section's heading: the gold label above, the white title below (the cover carries LIFE_STORY_TITLE).
-export const LIFE_STORY_LABEL = "आमच्याविषयी"
-export const LIFE_STORY_HEADING = "श्री विश्वेश्वर स्वामी महाराज आणि त्यांचे सेवाकार्य"
+export const LIFE_STORY_LABEL = "जीवनकथा"
+export const LIFE_STORY_HEADING = "श्री विश्वेश्वर स्वामी महाराज"
 
 export const LIFE_STORY_TITLE = "भक्\u200Dती आणि सेवेचा प्रवास"     // (the half क: see PARAGRAPHS)
 

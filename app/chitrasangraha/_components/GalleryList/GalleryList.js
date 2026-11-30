@@ -1,16 +1,18 @@
 'use client'
 import { useCallback, useEffect, useRef, useState } from "react"
-import { SectionHead } from "../../../_shared/_components/Field/Field"
+import { MoreButton, SectionHead } from "../../../_shared/_components/Field/Field"
 import field from "../../../_shared/_components/Field/Field.module.css"
+import { PAGES } from "../../../_shared/_components/siteContent"
 import { cx } from "../../../_shared/_components/utils"
-import { GALLERY } from "../../_data/gallery"
 import styles from "./GalleryList.module.css"
 
 /* =============================================================================
-   Chitrasangraha: the gallery on the maroon field. A filter (all, photos, videos, newspaper clippings) in the look of the
-   Prakalpa page's, a grid of square gold-matted pictures (24, and a button adds 24 more) and a viewer: a picture opens
-   large (a video plays), with previous / next (buttons, the arrow keys, a swipe) and a caption.
-   Content: chitrasangraha/_data/gallery.js. Styles: GalleryList.module.css.
+   Chitrasangraha: one album's page, on the maroon field. The album's category over its name, its intro paragraphs,
+   a filter (all, photos, videos, newspaper clippings: only the kinds the album holds, and none when it holds one kind)
+   in the look of the Prakalpa page's, a grid of square gold-matted pictures (24, and a button adds 24 more), a viewer
+   (a picture opens large, a video plays; previous / next by buttons, the arrow keys or a swipe; a caption), and the
+   button back to all the albums.
+   Content: the page hands in the album's head and items (chitrasangraha/_data/albums.js). Styles: GalleryList.module.css.
    ========================================================================== */
 
 const PAGE_SIZE = 24
@@ -21,6 +23,9 @@ const FILTERS = [
     { key: "video", label: "व्हिडिओ", icon: "fas fa-video" },
     { key: "press", label: "वृत्तपत्र", icon: "fas fa-newspaper" },
 ]
+
+// on a phone the tabs sit in a grid: four two by two, fewer in one row (AlbumList uses it too)
+export const tabColumns = (count) => (count === 4 ? 2 : count)
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 
@@ -37,14 +42,15 @@ function caption(item) {
     return date ? `${kind} · ${date}` : kind
 }
 
-export default function GalleryList() {
+export default function GalleryList({ head, items }) {
     const [filter, setFilter] = useState("all")
     const [shown, setShown] = useState(PAGE_SIZE)
     const [open, setOpen] = useState(null)          // the index, in `matching`, of the item in the viewer
     const dialogRef = useRef(null)
     const touchX = useRef(null)
 
-    const matching = filter === "all" ? GALLERY : GALLERY.filter((item) => item.type === filter)
+    const filters = FILTERS.filter(({ key }) => key === "all" || items.some((item) => item.type === key))
+    const matching = filter === "all" ? items : items.filter((item) => item.type === filter)
     const visible = matching.slice(0, shown)
     const current = open === null ? null : matching[open]
 
@@ -78,22 +84,28 @@ export default function GalleryList() {
     return (
         <section className={cx(field.field, styles.gallery)}>
             <div className="container">
-                <SectionHead label="चित्रसंग्रह" title="आमच्या सेवाकार्याचे क्षण" />
+                <SectionHead label={head.categoryLabel} title={head.title} />
 
-                <div className={styles.filters} role="group" aria-label="चित्रसंग्रहाचे प्रकार" lang="mr">
-                    {FILTERS.map((item) => (
-                        <button
-                            key={item.key}
-                            type="button"
-                            className={cx(styles.filter, filter === item.key && styles.active)}
-                            aria-pressed={filter === item.key}
-                            onClick={() => choose(item.key)}
-                        >
-                            <i className={cx(item.icon, styles.filterIcon)} aria-hidden="true"></i>
-                            <span className={styles.filterLabel}>{item.label}</span>
-                        </button>
-                    ))}
+                <div className={styles.intro} lang="mr">
+                    {head.intro.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
                 </div>
+
+                {filters.length > 2 && (
+                    <div className={styles.filters} style={{ "--tab-cols": tabColumns(filters.length) }} role="group" aria-label="चित्रसंग्रहाचे प्रकार" lang="mr">
+                        {filters.map((item) => (
+                            <button
+                                key={item.key}
+                                type="button"
+                                className={cx(styles.filter, filter === item.key && styles.active)}
+                                aria-pressed={filter === item.key}
+                                onClick={() => choose(item.key)}
+                            >
+                                <i className={cx(item.icon, styles.filterIcon)} aria-hidden="true"></i>
+                                <span className={styles.filterLabel}>{item.label}</span>
+                            </button>
+                        ))}
+                    </div>
+                )}
 
                 {/* said aloud when the filter changes: how many items it shows now */}
                 <p className="visually-hidden" role="status" lang="mr">{matching.length} चित्रे</p>
@@ -121,6 +133,8 @@ export default function GalleryList() {
                         </button>
                     </div>
                 )}
+
+                <MoreButton href={PAGES.chitrasangraha.href}>सर्व अल्बम पाहा</MoreButton>
             </div>
 
             <dialog
