@@ -1,6 +1,5 @@
 /* =============================================================================
-   Chitrasangraha — one album: its intro, a filter, square gold-matted pictures on the maroon field, and a full-screen
-   viewer. The listing page (AlbumList) borrows the filter's look from here.
+   Chitrasangraha — the gallery: a filter, square gold-matted pictures on the maroon field, and a full-screen viewer.
    The maroon field, heading and button row are shared: see _shared/_components/Field/Field.module.css.
    The filter is the Prakalpa page's (prakalpa/_components/ProjectList). Type here: the filter's icons large, its names
    medium, the viewer's caption small.
@@ -13,9 +12,9 @@ section.gallery {
   --mark: 48px;                           /* the round mark on a video or a clipping */
 }
 
-/* ---- The album's intro: white, centred, a comfortable line length, under the heading ---- */
+/* ---- The line under the heading: white, centred, a comfortable line length ---- */
 section.gallery .intro {
-  max-width: 800px;
+  max-width: 820px;
   margin: 0 auto var(--home-gap);
   color: var(--c-white);
   font-family: var(--font);
@@ -25,91 +24,257 @@ section.gallery .intro {
   text-align: center;
 }
 
-section.gallery .intro p {
-  margin: 0 0 var(--space-3);
-}
-
-section.gallery .intro p:last-child {
-  margin-bottom: 0;
-}
-
-/* ---- Filter: as the Prakalpa page's — a gold icon and a white name, a thin gold line between two tabs;
-   the chosen one is a gold plate ---- */
-section.gallery .filters {
-  display: flex;
-  justify-content: center;
-  gap: var(--tab-gap);
-  margin-bottom: var(--home-gap);
-}
-
-section.gallery .filter {
+/* ---- The moving strips (a marquee in CSS): edge to edge, two rows, one each way; each tile a gold-matted square
+   photo with its category's name on a maroon band. The row is drawn twice and the track slides by one copy
+   (-50%), so the loop has no seam. It pauses under the mouse, while a tile has focus, or with the button ---- */
+section.gallery .strips {
+  --strip-tile: 200px;
   position: relative;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: var(--space-3) var(--space-4) var(--space-2);
+  gap: var(--space-3);
+  margin-bottom: var(--space-6);
+  overflow: hidden;
+}
+
+@media (max-width: 767px) {
+  section.gallery .strips { --strip-tile: 170px; }
+}
+
+section.gallery .strip {
+  overflow: hidden;
+}
+
+section.gallery .track {
+  display: flex;
+  gap: var(--space-3);
+  width: max-content;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  animation: strip-scroll var(--strip-time, 60s) linear infinite;
+}
+
+section.gallery .reverse .track {
+  animation-direction: reverse;
+}
+
+@keyframes strip-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(calc(-50% - var(--space-3) / 2)); }
+}
+
+section.gallery .paused .track,
+section.gallery .strips:focus-within .track {
+  animation-play-state: paused;
+}
+
+@media (hover: hover) {
+  section.gallery .strips:hover .track {
+    animation-play-state: paused;
+  }
+}
+
+section.gallery .stripTile {
+  position: relative;
+  display: block;
+  width: var(--strip-tile);
+  aspect-ratio: 1;
+  padding: var(--space-1);
   border: 0;
   border-radius: 12px;
-  background-color: transparent;
+  background-color: var(--c-gold);
+  overflow: hidden;
+  cursor: pointer;
+}
+
+section.gallery .stripTile img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--space-0);
+  object-fit: cover;
+}
+
+/* the category's name: a maroon band across the foot of the photo */
+section.gallery .stripLabel,
+section.gallery .tileLabel {
+  position: absolute;
+  right: var(--space-1);
+  bottom: var(--space-1);
+  left: var(--space-1);
+  padding: var(--space-1) var(--space-2);
+  border-radius: 0 0 var(--space-0) var(--space-0);
+  background-color: var(--c-maroon);
   color: var(--c-white);
   font-family: var(--font);
+  font-size: var(--text-sm);
+  font-weight: 400;
+  line-height: 1.3;
+  text-align: center;
+  overflow: hidden;
+}
+
+/* a strip tile's name may take two lines (the projects' names are long); a grid tile's keeps to one */
+section.gallery .stripLabel {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+section.gallery .tileLabel {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+section.gallery .stripTile:focus-visible {
+  outline: var(--line-width) solid var(--c-white);
+  outline-offset: -4px;
+}
+
+/* the pause button: a small white pill, centred under the strips */
+section.gallery .pause {
+  align-self: center;
+  padding: var(--space-1) var(--space-3);
+  border: var(--line-width) solid var(--c-gold);
+  border-radius: 999px;
+  background-color: var(--c-white);
+  color: var(--c-maroon);
+  font-family: var(--font);
+  font-size: var(--text-sm);
+  font-weight: 400;
   cursor: pointer;
-  transition: background-color 200ms ease, color 200ms ease;
 }
 
-section.gallery .filter + .filter::before {
-  content: "";
-  position: absolute;
-  top: var(--space-2);
-  bottom: var(--space-2);
-  left: calc((var(--tab-gap) + var(--line-width)) / -2);
-  width: var(--line-width);
-  background-color: var(--c-gold);
+section.gallery .pause:focus-visible {
+  outline: var(--line-width) solid var(--c-white);
+  outline-offset: 2px;
 }
 
-section.gallery .filterIcon {
-  color: var(--c-gold);
-  font-size: var(--text-lg);
-  line-height: 1;
+/* less motion asked for: the strips stand still and scroll by hand; no pause button */
+@media (prefers-reduced-motion: reduce) {
+  section.gallery .strip {
+    overflow-x: auto;
+  }
+
+  section.gallery .track {
+    animation: none;
+  }
+
+  section.gallery .track > li[aria-hidden] {
+    display: none;
+  }
+
+  section.gallery .pause {
+    display: none;
+  }
 }
 
-section.gallery .filterLabel {
-  position: relative;
-  top: 0.15em;                            /* the font sits high in its line: even space above and below */
-  margin-top: var(--space-2);
+/* ---- Filter: white pills with maroon text, as the lekh page's; the chosen one is gold with black text.
+   Centred, wrapping; on a phone one row that scrolls sideways (twelve pills would stack ten rows deep) ---- */
+section.gallery .filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+  margin-bottom: var(--home-gap);
+  scroll-margin-top: var(--space-6);
+}
+
+section.gallery .filter {
+  min-height: 44px;
+  padding: 0 var(--space-4);
+  border: var(--line-width) solid var(--c-white);
+  border-radius: 999px;
+  background-color: var(--c-white);
+  color: var(--c-maroon);
+  font-family: var(--font);
   font-size: var(--text-md);
   font-weight: 400;
   line-height: 1.3;
+  cursor: pointer;
+  transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease;
+}
+
+@media (max-width: 767px) {
+  section.gallery .filters {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    margin-right: calc(var(--space-3) * -1);   /* the row runs to the screen's edge, so it reads as scrollable */
+    margin-left: calc(var(--space-3) * -1);
+    padding: 0 var(--space-3) var(--space-1);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  section.gallery .filters::-webkit-scrollbar {
+    display: none;
+  }
+
+  section.gallery .filter {
+    flex: none;
+    white-space: nowrap;
+  }
 }
 
 section.gallery .filter.active {
+  border-color: var(--c-gold);
   background-color: var(--c-gold);
   color: var(--c-black);
 }
 
-section.gallery .filter.active .filterIcon {
-  color: var(--c-maroon);
+section.gallery .filter:focus-visible {
+  outline: var(--line-width) solid var(--c-white);
+  outline-offset: 2px;
 }
 
-/* a phone: the tabs in a grid, all the same height — four two by two, three (or two) in one row
-   (--tab-cols, set by the component from how many tabs there are) */
-@media (max-width: 767px) {
-  section.gallery .filters {
-    display: grid;
-    grid-template-columns: repeat(var(--tab-cols, 2), 1fr);
-    grid-auto-rows: 1fr;
-    gap: var(--space-2);
+@media (hover: hover) {
+  section.gallery .filter:not(.active):hover {
+    border-color: var(--c-gold);
+    background-color: var(--c-gold);
+    color: var(--c-black);
   }
+}
 
-  section.gallery .filter {
-    padding: var(--space-2) var(--space-2) var(--space-1);
-    border: var(--line-width) solid var(--c-gold);
-  }
+/* ---- The chosen category: a gold panel, its name, a line on it, its counts ---- */
+section.gallery .panel {
+  max-width: 900px;
+  margin: 0 auto var(--home-gap);
+  padding: var(--space-4) var(--space-5);
+  border-radius: 16px;
+  background-color: var(--c-gold);
+  color: var(--c-black);
+  text-align: center;
+}
 
-  section.gallery .filter + .filter::before {
-    content: none;
-  }
+section.gallery .panelTitle {
+  margin: 0 0 var(--space-2);
+  color: var(--c-maroon);
+  font-family: var(--font);
+  font-size: var(--text-md);
+  font-weight: 400;
+  line-height: 1.3;
+  text-transform: none;
+}
+
+section.gallery .panelText {
+  margin: 0 0 var(--space-2);
+  font-family: var(--font);
+  font-size: var(--text-sm);
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+section.gallery .panelCount {
+  display: inline-block;
+  margin: 0;
+  padding: var(--space-0) var(--space-3);
+  border-radius: 999px;
+  background-color: var(--c-maroon);
+  color: var(--c-white);
+  font-family: var(--font);
+  font-size: var(--text-sm);
+  font-weight: 400;
 }
 
 /* ---- Grid: square pictures, two to a row on a phone, three on a tablet, four from a laptop ---- */
@@ -294,15 +459,6 @@ section.gallery .next {
 
 /* ---- Hover: mouse / trackpad only ---- */
 @media (hover: hover) {
-  section.gallery .filter:hover {
-    background-color: var(--c-gold);
-    color: var(--c-black);
-  }
-
-  section.gallery .filter:hover .filterIcon {
-    color: var(--c-maroon);
-  }
-
   section.gallery .tile:hover img {
     transform: scale(1.06);
   }
