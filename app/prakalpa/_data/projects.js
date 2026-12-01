@@ -6,7 +6,7 @@
 //   id        a short name for the project
 //   category  "education" | "food" | "medical" | "events"  (see CATEGORIES)
 //   title     the project's name, in Marathi
-//   image     (optional) its photo; by default /assets/media/prakalpa/<prefix>-<n>.webp, see PHOTO_PREFIX below
+//   image     (optional) its photo; by default /assets/media/prakalpa/<prefix>-<n><version>.webp, see PHOTO_PREFIX below
 //
 // The font stacks न्न, प्त and स्न into shapes that do not read as Marathi: a zero-width joiner (U+200D, unseen here) after
 // the first letter's halant keeps the half letter.
@@ -19,8 +19,11 @@ export const CATEGORIES = [
     { key: "events", label: "उत्सव", icon: "fas fa-om" },
 ]
 
-// the photo files are named <prefix>-<n>.webp, n = the project's place within its category (the order below)
+// the photo files are named <prefix>-<n><version>.webp, n = the project's place within its category (the order below).
+// Browsers keep /assets files for a week, so a category whose photos are replaced gets a new version in its file
+// names (events: the 30 Nov 2026 photos), or visitors would go on seeing the old ones
 const PHOTO_PREFIX = { education: "education", food: "annadan", medical: "wellness", events: "events" }
+const PHOTO_VERSION = { events: "-v2" }
 
 const PROJECT_LIST = [
     // बालशिक्षण (3)
@@ -66,6 +69,6 @@ const PROJECT_LIST = [
 const placeInCategory = {}
 export const PROJECTS = PROJECT_LIST.map((project) => {
     placeInCategory[project.category] = (placeInCategory[project.category] ?? 0) + 1
-    const image = `/assets/media/prakalpa/${PHOTO_PREFIX[project.category]}-${placeInCategory[project.category]}.webp`
+    const image = `/assets/media/prakalpa/${PHOTO_PREFIX[project.category]}-${placeInCategory[project.category]}${PHOTO_VERSION[project.category] ?? ""}.webp`
     return { image, ...project }
 })
