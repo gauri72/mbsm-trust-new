@@ -39,6 +39,9 @@
 .fa-comment-dots:before {
   content:"\f4ad"
 }
+.fa-download:before {
+  content:"\f019"
+}
 .fa-envelope:before {
   content:"\f0e0"
 }
@@ -93,6 +96,15 @@
 .fa-praying-hands:before {
   content:"\f684"
 }
+.fa-search-minus:before {
+  content:"\f010"
+}
+.fa-search-plus:before {
+  content:"\f00e"
+}
+.fa-share-alt:before {
+  content:"\f1e0"
+}
 .fa-spa:before {
   content:"\f5bb"
 }
@@ -135,7 +147,7 @@
   font-style:normal;
   font-weight:900;
   font-display:block;
-  src:url("/assets/fonts/fa-solid-900-v3.woff2") format("woff2")
+  src:url("/assets/fonts/fa-solid-900-v4.woff2") format("woff2")
 }
 .fa,.far,.fas {
   font-family:"Font Awesome 5 Free"

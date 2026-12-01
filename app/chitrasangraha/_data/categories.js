@@ -6,7 +6,10 @@ import { GALLERY } from "./gallery"
    projects.js: its name comes from there) when the gallery holds that project's photos; everything else is "other".
    Each category has a short text, shown when it is chosen.
    EVENTS: an item's `album` (also the folder its files sit in: public/assets/media/chitrasangraha/<key>/) -> the
-   event's name, which the tiles and the viewer show, and its category: a project's id, or "other".
+   event's name, which the viewer shows, and its category: a project's id, or "other".
+   TILES: the gallery shows a tile per album, in TILE_ORDER, but the smaller albums share one "इतर" tile (last).
+   Each tile's cover is its
+   poster: public/assets/media/chitrasangraha/posters/<tile>.webp (originals in _originals/gallery/posters).
    Server code only: the page hands the component what it shows.
    ========================================================================== */
 
@@ -54,13 +57,29 @@ const projectTitle = (id) => {
     return project.title
 }
 
+// the albums that share the "इतर" tile
+const OTHER_TILE = { key: "itar", title: "इतर" }
+const IN_OTHER_TILE = ["paduka-agaman", "navratri", "shiv-katha", "harinam-saptah", "kedari-baba", "payi-dindi", "sadichha-bhet"]
+
+// the tiles in the gallery's order
+const TILE_ORDER = ["school-kit-distribution", "prakat-din", "ganeshotsav", "durgashtami", "sankashti", "samadhi-sohala",
+    "tricycle-distribution", "bhajan-sandhya", "gurupournima", OTHER_TILE.key]
+
+// an album's tile: { key, title, poster, order }
+const tileOf = (album) => {
+    const tile = IN_OTHER_TILE.includes(album) ? OTHER_TILE : { key: album, title: EVENTS[album].title }
+    const order = TILE_ORDER.indexOf(tile.key)
+    if (order === -1) throw new Error(`Gallery album "${album}" has no tile: add it to TILE_ORDER in categories.js`)
+    return { ...tile, poster: `/assets/media/chitrasangraha/posters/${tile.key}.webp`, order }
+}
+
 // every item, newest first (the gallery file keeps each event's own order: an invitation, then the day),
-// with its event's name and category
+// with its event's name, category and tile
 export const galleryItems = () =>
     GALLERY.map((item, index) => {
         const event = EVENTS[item.album]
         if (!event) throw new Error(`Gallery item ${item.src} has no event: add "${item.album}" to categories.js`)
-        return { ...item, title: event.title, category: event.category, order: index }
+        return { ...item, title: event.title, category: event.category, tile: tileOf(item.album), order: index }
     })
         .sort((a, b) => b.date.localeCompare(a.date) || a.order - b.order)
         .map(({ order, ...item }) => item)
