@@ -73,7 +73,7 @@ export const pageKeyOf = (pathname) =>
     Object.keys(PAGES).find((key) => key !== "home" && isCurrentPage(pathname, PAGES[key].href))
 
 // what a link shared on WhatsApp and the like shows: a title, a description and the picture
-export const SHARE_IMAGE = { url: "/assets/media/shared/share-preview.jpg", width: 1200, height: 630, alt: SITE_NAME }
+export const SHARE_IMAGE = { url: "/assets/media/shared/share-preview-v2.jpg", width: 1200, height: 630, alt: SITE_NAME }
 export const shareCard = (title, description) => ({ title, description, siteName: SITE_NAME, locale: "mr_IN", type: "website", images: [SHARE_IMAGE] })
 
 // the metadata a page exports: its browser-tab title, the description search engines show, and its share card
