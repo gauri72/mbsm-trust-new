@@ -5,13 +5,15 @@ import { SectionHead } from "../../../_shared/_components/Field/Field"
 import field from "../../../_shared/_components/Field/Field.module.css"
 import { cx } from "../../../_shared/_components/utils"
 import { CATEGORIES, PROJECTS } from "../../_data/projects"
+import ProjectViewer from "../ProjectViewer/ProjectViewer"
 import styles from "./ProjectList.module.css"
 
 /* =============================================================================
    Prakalpa: the trust's projects, on the maroon field, in the look of the home page's Projects section: a filter like its
    stats strip (all + the four causes: an icon and the name) and a gold card for each project
    (CauseCard): its photo, its cause's round icon and its title.
-   It shows 12 cards and a button adds 12 more. 'use client' is needed for the filter and the button.
+   It shows 12 cards and a button adds 12 more; a card opens its photo large in the viewer (../ProjectViewer), which steps
+   through the projects the filter shows. 'use client' is needed for the filter, the button and the viewer.
    Content: prakalpa/_data/projects.js. Styles: ProjectList.module.css.
    ========================================================================== */
 
@@ -27,6 +29,7 @@ const FILTERS = [
 export default function ProjectList() {
     const [filter, setFilter] = useState("all")
     const [shown, setShown] = useState(PAGE_SIZE)
+    const [opened, setOpened] = useState(null)     // the open project's place in `matching`, or null
 
     const matching = filter === "all" ? PROJECTS : PROJECTS.filter((project) => project.category === filter)
     const visible = matching.slice(0, shown)
@@ -60,11 +63,11 @@ export default function ProjectList() {
                 <p className="visually-hidden" role="status" lang="mr">{matching.length} प्रकल्प</p>
 
                 <ul className={styles.grid}>
-                    {visible.map((project) => {
+                    {visible.map((project, place) => {
                         const category = CATEGORY[project.category]
                         return (
                             <li key={project.id}>
-                                <CauseCard image={project.image} icon={category.icon} title={project.title} />
+                                <CauseCard image={project.image} icon={category.icon} title={project.title} onOpen={() => setOpened(place)} />
                             </li>
                         )
                     })}
@@ -79,6 +82,8 @@ export default function ProjectList() {
                     </div>
                 )}
             </div>
+
+            {opened !== null && <ProjectViewer projects={matching} start={opened} onClose={() => setOpened(null)} />}
         </section>
     )
 }

@@ -82,3 +82,39 @@
   padding-top: var(--space-3);
   border-top: var(--line-width) solid var(--c-maroon);
 }
+
+/* ---- A card that opens (Prakalpa): a button over the whole card; on hover the photo grows a little ---- */
+.openable {
+  position: relative;
+}
+
+.open {
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  border: 0;
+  border-radius: inherit;
+  background: none;
+  cursor: pointer;
+}
+
+.open:focus-visible {                    /* inside the edge: the card clips what is outside it */
+  outline: var(--line-width) solid var(--c-maroon);
+  outline-offset: -6px;
+}
+
+.openable .slot img {
+  transition: transform 300ms ease;
+}
+
+@media (hover: hover) {
+  .openable:hover .slot img {
+    transform: scale(1.05);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .openable .slot img {
+    transition: none;
+  }
+}

@@ -144,7 +144,7 @@ section.projects .more {
   cursor: pointer;
 }
 
-/* ---- Hover: mouse / trackpad only (filter tabs only: the cards are not links) ---- */
+/* ---- Hover: mouse / trackpad only (the cards' own hover: see CauseCard) ---- */
 @media (hover: hover) {
   section.projects .filter:hover {          /* as the chosen one: gold, as the header's menu */
     background-color: var(--c-gold);

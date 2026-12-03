@@ -1,0 +1,147 @@
+/* =============================================================================
+   Prakalpa — the viewer, in the look of the gallery's: the whole screen in black; the project's name in gold at the top,
+   the photo as large as fits (never past its own size) and the count under it; round gold buttons: close (top right),
+   previous and next (left and right; on a phone top left, clear of the photo). Type: the name medium, the count small.
+   ========================================================================== */
+.viewer {
+  width: 100vw;
+  max-width: 100vw;
+  height: 100dvh;
+  max-height: 100dvh;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background-color: var(--c-black);
+}
+
+.viewer::backdrop {
+  background-color: var(--c-black);
+}
+
+.viewer .stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  height: 100%;
+  padding: var(--space-3) var(--space-8);
+  box-sizing: border-box;
+}
+
+/* the name: level with the buttons (48px tall) and clear of the close button */
+.viewer .title {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  max-width: calc(100% - 140px);
+  margin: 0;
+  color: var(--c-gold);
+  font-family: var(--font);
+  font-size: var(--text-md);
+  font-weight: 400;
+  line-height: 1.3;
+  text-align: center;
+  text-transform: none;
+}
+
+/* the photo's room: whatever the name and the count leave */
+.viewer .frame {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 0;
+}
+
+.viewer .media {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 12px;
+}
+
+.viewer .count {
+  flex: none;
+  margin: 0;
+  color: var(--c-gold);
+  font-family: var(--font);
+  font-size: var(--text-sm);
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+/* ---- The round gold buttons ---- */
+.viewer .control {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: 50%;
+  background-color: var(--c-gold);
+  color: var(--c-black);
+  font-size: var(--text-md);
+  cursor: pointer;
+}
+
+.viewer .close {
+  top: var(--space-3);
+  right: var(--space-3);
+}
+
+.viewer .prev,
+.viewer .next {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.viewer .prev {
+  left: var(--space-3);
+}
+
+.viewer .next {
+  right: var(--space-3);
+}
+
+.viewer .control:focus-visible {
+  outline: var(--line-width) solid var(--c-white);
+  outline-offset: 2px;
+}
+
+/* a phone: the photo uses the whole width; every button in the top row, previous / next on the left */
+@media (max-width: 767px) {
+  .viewer .stage {
+    padding: calc(40px + var(--space-3) * 2) var(--space-2) var(--space-3);
+  }
+
+  .viewer .title {
+    min-height: 0;
+    max-width: 100%;
+  }
+
+  .viewer .control {
+    width: 40px;
+    height: 40px;
+  }
+
+  .viewer .prev,
+  .viewer .next {
+    top: var(--space-3);
+    transform: none;
+  }
+
+  .viewer .next {
+    right: auto;
+    left: calc(var(--space-3) + 40px + var(--space-1));
+  }
+}

@@ -20,7 +20,7 @@ import styles from "./Hero.module.css"
    ========================================================================== */
 
 const SLIDES = [
-    { src: "/assets/media/home/hero-swami.webp", name: CHARACTERS.swami.name },
+    { src: "/assets/media/home/hero-swami-v2.webp", name: CHARACTERS.swami.name },
     { src: "/assets/media/home/hero-datta.webp", name: CHARACTERS.datta.name },
 ]
 
