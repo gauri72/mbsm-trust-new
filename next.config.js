@@ -15,6 +15,20 @@ const nextConfig = {
             { source: "/upkram", destination: "/prakalpa", permanent: true },
             { source: "/pravachan", destination: "/lekh", permanent: true },
             { source: "/pravachan/:id", destination: "/lekh/:id", permanent: true },
+
+            // the old site at the same domain (its sitemap, 3 Dec 2026): each page to the new page that holds its content
+            { source: "/about-us", destination: "/parichaya", permanent: true },
+            { source: "/contact-us", destination: "/sampark", permanent: true },
+            { source: "/donate-us", destination: "/sampark", permanent: true },
+            { source: "/our-causes", destination: "/prakalpa", permanent: true },
+            { source: "/our-events", destination: "/utsav", permanent: true },
+            { source: "/our-blogs", destination: "/lekh", permanent: true },
+            { source: "/our-publications", destination: "/lekh", permanent: true },
+            { source: "/our-updates", destination: "/chitrasangraha", permanent: true },
+            { source: "/our-gallery/:album*", destination: "/chitrasangraha", permanent: true },
+            // its articles keep their numbers, except the 8 "Nirupan" ones (60-67), which were not carried over
+            { source: "/blog/:id(6[0-7])", destination: "/lekh", permanent: true },
+            { source: "/blog/:id(\\d+)", destination: "/lekh/:id", permanent: true },
         ]
     },
     async headers() {
