@@ -1,6 +1,7 @@
 import { PAGES } from "../../../_shared/_components/siteContent"
 import { SectionHead, MoreButton } from "../../../_shared/_components/Field/Field"
 import shared from "../../../_shared/_components/Field/Field.module.css"
+import { EVENTS_ANCHOR, FEATURED } from "../../../nimantran/_data/invitations"
 import EventPoster from "./EventPoster"
 import styles from "./Events.module.css"
 
@@ -8,8 +9,8 @@ import styles from "./Events.module.css"
    Home: the upcoming festivals, three cards, then one button to the Utsav page.
    Each card: a framed photo, on the frame's bottom edge a badge (the day | the month with the year below) with the festival's round icon on its top edge and the name.
    The dates are typed by hand: update them (and the heading, "आगामी") as they pass.
-   FEATURED (or null): an invitation poster in its own card, whole (no crop); a tap opens it large in a viewer
-   (EventPoster). From 1200px it stands on the left and the three cards become rows on
+   FEATURED (nimantran/_data/invitations.js; or null): an invitation poster in its own card, whole (no crop); a tap
+   opens it large in a viewer (EventPoster). The section's id is where a shared invitation link lands. From 1200px it stands on the left and the three cards become rows on
    its right; below that it sits above them. Set it to null once the event has passed: the three cards alone return.
    Styles: see Events.module.css.
    ========================================================================== */
@@ -48,13 +49,6 @@ const EVENTS = [
     },
 ]
 
-const FEATURED = {
-    img: "/assets/media/chitrasangraha/datta-jayanti/photo-001.webp",
-    width: 1048,
-    height: 1600,
-    title: "श्री दत्त जन्मोत्सव व श्री स्वामी समर्थ चरित्र कथा",
-}
-
 /* one line from tablet up; two lines on a phone, broken at the comma */
 const TITLE = (
     <span className={styles.oneLine}>
@@ -64,14 +58,14 @@ const TITLE = (
 
 export default function Events() {
     return (
-        <section className={`${shared.field} ${styles.events}`}>
+        <section id={EVENTS_ANCHOR} className={`${shared.field} ${styles.events}`}>
             <div className="container">
                 <SectionHead label="आगामी उत्सव" title={TITLE} />
 
                 <div className={FEATURED ? styles.withPoster : undefined}>
                     {FEATURED && (
                         <div className={`${shared.card} ${styles.single} ${styles.featured} wow fadeInUp`}>
-                            <EventPoster className={styles.img} img={FEATURED.img} width={FEATURED.width} height={FEATURED.height} title={FEATURED.title} />
+                            <EventPoster className={styles.img} {...FEATURED.poster} title={FEATURED.title} />
                             <h3 className={styles.title} lang="mr">{FEATURED.title}</h3>
                         </div>
                     )}
