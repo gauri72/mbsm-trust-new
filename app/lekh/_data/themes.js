@@ -22,5 +22,5 @@ export const THEME_OF = {
     31: "shanti", 32: "shankar", 33: "shankar", 34: "karma", 35: "karma", 36: "karma", 37: "karma", 38: "shankar", 39: "ahankar", 40: "shanti",
     41: "karma", 42: "karma", 43: "shanti", 44: "guru", 45: "ahankar", 46: "shankar", 47: "shanti", 48: "ahankar", 49: "shanti", 50: "shanti",
     51: "shanti", 52: "shanti", 53: "karma", 54: "karma", 55: "karma", 56: "karma", 57: "shankar", 58: "shankar", 59: "shankar", 68: "guru",
-    69: "guru", 70: "guru", 71: "ahankar", 72: "shanti", 73: "shanti", 74: "shanti", 75: "ahankar",
+    69: "guru", 70: "guru", 71: "ahankar", 72: "shanti", 73: "shanti", 74: "shanti", 75: "ahankar", 76: "shanti",
 }
