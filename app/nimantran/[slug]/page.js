@@ -21,7 +21,7 @@ export async function generateMetadata({ params }) {
         title,
         description: invitation.description,
         robots: { index: false },
-        openGraph: { ...shareCard(title, invitation.description), images: [{ url: invitation.share, width: 1200, height: 630, alt: invitation.title }] },
+        openGraph: { ...shareCard(title, invitation.description), images: [{ url: invitation.share.img, width: invitation.share.width, height: invitation.share.height, alt: invitation.title }] },
     }
 }
 
