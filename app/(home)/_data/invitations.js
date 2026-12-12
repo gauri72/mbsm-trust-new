@@ -1,9 +1,9 @@
 /* =============================================================================
-   Nimantran: the trust's invitations to an upcoming event, each with a link to share (/nimantran/<slug>).
-   A shared link shows the invitation in the preview (WhatsApp and the like: `share`, the whole poster) and opens
-   on the home page's upcoming events section, where `FEATURED` is shown.
+   Home: the trust's invitations to an upcoming event, each with a link to share: the home page at its upcoming
+   events, /?nimantran=<slug>#utsav. WhatsApp and the like show the invitation in the link's preview (`share`, the
+   whole poster: app/(home)/page.js); the visitor lands on the upcoming events section, where `FEATURED` is shown.
    Each invitation:
-     slug         its link, /nimantran/<slug>
+     slug         its link's ?nimantran= value
      title        the event's name: the preview's title and the poster card's caption
      description  the preview's line
      poster       the poster, whole: { img, width, height }
@@ -24,3 +24,6 @@ export const INVITATIONS = [
 
 // the invitation the home page's upcoming events show beside the festival cards; null once the event has passed
 export const FEATURED = INVITATIONS[0]
+
+// the upcoming events section's id: where a shared invitation link lands
+export const EVENTS_ANCHOR = "utsav"

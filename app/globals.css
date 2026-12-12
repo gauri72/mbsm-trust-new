@@ -215,8 +215,10 @@
 *,::after,::before {
   box-sizing:border-box
 }
+/* smooth scrolling, but not for a page opened at a section (a link ending in #utsav): that jump is made at once,
+   as a smooth one is cut short while the page is still loading */
 @media (prefers-reduced-motion:no-preference){
-  :root {
+  :root:not(:has(:target)) {
   scroll-behavior:smooth
   }
 }

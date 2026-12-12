@@ -1,7 +1,7 @@
 import { PAGES } from "../../../_shared/_components/siteContent"
 import { SectionHead, MoreButton } from "../../../_shared/_components/Field/Field"
 import shared from "../../../_shared/_components/Field/Field.module.css"
-import { FEATURED } from "../../../nimantran/_data/invitations"
+import { EVENTS_ANCHOR, FEATURED } from "../../_data/invitations"
 import EventPoster from "./EventPoster"
 import styles from "./Events.module.css"
 
@@ -9,10 +9,10 @@ import styles from "./Events.module.css"
    Home: the upcoming festivals, three cards, then one button to the Utsav page.
    Each card: a framed photo, on the frame's bottom edge a badge (the day | the month with the year below) with the festival's round icon on its top edge and the name.
    The dates are typed by hand: update them (and the heading, "आगामी") as they pass.
-   FEATURED (nimantran/_data/invitations.js; or null): an invitation poster in its own card, whole (no crop); a tap
+   FEATURED (../../_data/invitations.js; or null): an invitation poster in its own card, whole (no crop); a tap
    opens it large in a viewer (EventPoster). From 1200px it stands on the left and the three cards become rows on
    its right; below that it sits above them. Set it to null once the event has passed: the three cards alone return.
-   A shared invitation link (/nimantran/<slug>) shows this section on its own.
+   A shared invitation link (/?nimantran=<slug>#utsav) lands on this section: its id.
    Styles: see Events.module.css.
    ========================================================================== */
 
@@ -59,7 +59,7 @@ const TITLE = (
 
 export default function Events() {
     return (
-        <section className={`${shared.field} ${styles.events}`}>
+        <section id={EVENTS_ANCHOR} className={`${shared.field} ${styles.events}`}>
             <div className="container">
                 <SectionHead label="आगामी उत्सव" title={TITLE} />
 
