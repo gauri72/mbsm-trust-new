@@ -38,27 +38,6 @@ export default function Template({ children }) {
         cameBack = false
     }, [])
 
-    // a page opened at a section (/#utsav: a shared invitation link) goes to it at once and stays on it while the page
-    // above it is still growing (pictures, fonts), until the visitor scrolls or 4 seconds pass: the browser's own
-    // smooth scroll there is cut short while the page is still loading
-    useEffect(() => {
-        const target = window.location.hash && document.getElementById(window.location.hash.slice(1))
-        if (!target) return
-        const goToTarget = () => target.scrollIntoView({ behavior: "instant" })
-        const resized = new ResizeObserver(goToTarget)
-        const VISITOR = ["wheel", "touchstart", "keydown", "pointerdown"]
-        const stop = () => {
-            resized.disconnect()
-            clearTimeout(timer)
-            VISITOR.forEach((type) => window.removeEventListener(type, stop))
-        }
-        const timer = setTimeout(stop, 4000)
-        VISITOR.forEach((type) => window.addEventListener(type, stop, { passive: true }))
-        resized.observe(document.body)
-        goToTarget()
-        return stop
-    }, [])
-
     useEffect(() => {
         const WOW = require("wowjs")
         window.wow = new WOW.WOW({ live: false })

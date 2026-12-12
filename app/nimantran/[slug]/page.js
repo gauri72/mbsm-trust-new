@@ -1,9 +1,10 @@
 import { SITE_NAME, shareCard } from "../../_shared/_components/siteContent"
-import { EVENTS_ANCHOR, INVITATIONS } from "../_data/invitations"
-import GoToEvents from "./GoToEvents"
+import { INVITATIONS } from "../_data/invitations"
+import Events from "../../(home)/_components/Events/Events"
 
 // A shared invitation link (/nimantran/<slug>): WhatsApp and the like read its preview (the invitation's title, line
-// and picture) from this page; a visitor is taken on at once to the home page's upcoming events, where the poster is.
+// and picture) from this page; a visitor sees the home page's upcoming events section (the poster and the festivals)
+// in the site's frame.
 // One page per invitation, made when the site is built; any other address is a 404. Kept out of search results.
 export const dynamicParams = false
 
@@ -25,7 +26,6 @@ export async function generateMetadata({ params }) {
     }
 }
 
-export default async function InvitationPage({ params }) {
-    const invitation = await invitationOf(params)
-    return <GoToEvents href={`/#${EVENTS_ANCHOR}`} title={invitation.title} />
+export default function InvitationPage() {
+    return <Events />
 }
