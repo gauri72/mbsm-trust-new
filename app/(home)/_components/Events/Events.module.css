@@ -111,6 +111,95 @@ section.events .badgeMonth {
   font-size: var(--text-sm);
 }
 
+/* ---- Featured: an invitation poster in its own card above the three, whole at its own shape (no crop), the same
+   frame; centred, at most the width of one of the three cards ---- */
+section.events .featured {
+  gap: var(--space-3);
+  max-width: 440px;
+  margin: 0 auto var(--space-5);
+  padding: var(--space-3) var(--space-3) var(--space-4);
+}
+
+/* the poster is a button that opens it large: the same frame, no button look */
+section.events .featured .img {
+  display: block;
+  width: 100%;
+  cursor: zoom-in;
+}
+
+section.events .featured .img img {
+  aspect-ratio: auto;
+  object-fit: fill;
+}
+
+/* ---- With a poster, from 1200px: the poster's card on the left, the three cards on the right as rows as tall as it
+   together. A row: the framed picture on the left; on the right the date badge and the name below it, centred.
+   The poster's column is as wide as makes the poster's card as tall as the three rows (no empty space in either):
+   the poster is 1048 x 1600 and each row's picture 4:3 in 48% of the row, frames and gaps around them ---- */
+@media (min-width: 1200px) {
+  section.events .withPoster {
+    display: grid;
+    grid-template-columns: calc(41.4% + 21px) 1fr;
+    gap: var(--home-gap);
+    margin-bottom: var(--space-6);
+  }
+
+  section.events .withPoster .featured {
+    justify-content: center;
+    max-width: none;
+    margin: 0;
+  }
+
+  section.events .withPoster .cardsRow {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    margin: 0;
+  }
+
+  section.events .withPoster .cardsRow > * {
+    flex: 1 1 0;
+    width: 100%;
+    max-width: none;
+    padding: 0;
+  }
+
+  section.events .withPoster .cardsRow .single {
+    display: grid;
+    grid-template-columns: 48% 1fr;
+    grid-template-rows: 1fr auto auto 1fr;   /* the badge and the name, centred together between two equal spaces */
+    align-items: center;
+    padding: 0;
+  }
+
+  /* the box steps aside: its frame and badge sit in the row's grid */
+  section.events .withPoster .cardsRow .imgBox {
+    display: contents;
+  }
+
+  section.events .withPoster .cardsRow .imgBox .img {
+    grid-column: 1;
+    grid-row: 1 / -1;
+    margin: var(--space-3);
+  }
+
+  section.events .withPoster .badge {
+    position: relative;
+    bottom: auto;
+    left: auto;
+    grid-column: 2;
+    grid-row: 2;
+    justify-self: center;
+    margin: calc(var(--event-icon) / 2) 0 var(--space-3);   /* room for the icon on its top edge */
+    transform: none;
+  }
+
+  section.events .withPoster .content {
+    grid-column: 2;
+    grid-row: 3;
+    padding: 0 var(--space-4);
+  }
+}
+
 /* ---- Event name: medium, black ---- */
 section.events .content {
   display: flex;

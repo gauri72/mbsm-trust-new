@@ -6,8 +6,9 @@ import { GALLERY } from "./gallery"
    projects.js: its name comes from there) when the gallery holds that project's photos; everything else is "other".
    Each category has a short text, shown when it is chosen.
    EVENTS: an item's `album` (also the folder its files sit in: public/assets/media/chitrasangraha/<key>/) -> the
-   event's name, which the viewer shows, and its category: a project's id, or "other".
-   TILES: the gallery shows a tile per album, in TILE_ORDER, but the smaller albums share one "इतर" tile (last).
+   event's name, which the viewer's caption shows, its category (a project's id, or "other"), and, if the tile
+   heading should differ, tileTitle.
+   TILES: the gallery shows a tile per album, in TILE_ORDER, but the smaller albums share one "इतर" tile (last; SHARED_TILES).
    Each tile's cover is its
    poster: public/assets/media/chitrasangraha/posters/<tile>.webp (originals in _originals/gallery/posters).
    Server code only: the page hands the component what it shows.
@@ -22,6 +23,7 @@ const EVENTS = {
     "samadhi-sohala": { title: "सद्गुरु श्री शंकर महाराज समाधी सोहळा", category: "samadhi-sohala" },
     "tricycle-distribution": { title: "तीनचाकी सायकल वाटप", category: "tricycle" },
     "paduka-agaman": { title: "श्री दत्त जन्मोत्सव: पादुका दर्शन", category: "datta-jayanti" },
+    "datta-jayanti": { title: "श्री दत्त जन्मोत्सव व श्री स्वामी समर्थ चरित्र कथा", tileTitle: "श्री दत्त प्रभू जयंती", category: "datta-jayanti" },
     "bhajan-sandhya": { title: "हनुमान चालीसा पठण व भजन संध्या", category: "bhajan-sandhya" },
     "gurupournima": { title: "गुरुपौर्णिमा उत्सव", category: "guru-purnima" },
     "navratri": { title: "शारदीय नवरात्र उत्सव", category: "other" },
@@ -41,7 +43,7 @@ const TEXT = {
     "sankashti-khichdi": "अहिल्यानगरचे ग्रामदैवत श्री विशाल गणपती, माळीवाडा येथे दर संकष्ट चतुर्थीला दर्शनासाठी येणाऱ्या भाविकांना प्रसाद स्वरूपात साबुदाणा खिचडीचे वाटप केले जाते.",
     "samadhi-sohala": "शुक्रवार दि. २४ एप्रिल २०२६ रोजी मठात सनई-चौघड्याच्या सुरात श्रींचा महाअभिषेक, महाआरती, पालखी सोहळा, महाप्रसाद, दर्शन सोहळा आणि दिवसभर भजन संध्या झाली; मान्यवरांचा सन्मान करण्यात आला.",
     "tricycle": "दुर्गाष्टमी सोहळ्याच्या दिवशी, सोमवार दि. १९ ऑक्टोबर २०२६ रोजी, आदरणीय गुरुवर्य श्री विश्वेश्वर स्वामी महाराज यांच्या हस्ते दिव्यांग गरजू व्यक्तीस तीनचाकी सायकल देण्यात आली.",
-    "datta-jayanti": "श्री दत्त जन्मोत्सवानिमित्त नाशिक येथील श्री दत्त मंदिर देवस्थानातील महाराजांच्या पादुका व झोळी शनिवार दि. १४ नोव्हेंबर २०२६ रोजी दर्शन सोहळा व भिक्षा परिक्रमेसाठी मठात आल्या; भजने, आरती व अतिथींचा सन्मान झाला.",
+    "datta-jayanti": "श्री दत्त जन्मोत्सवानिमित्त नाशिक येथील श्री दत्त मंदिर देवस्थानातील महाराजांच्या पादुका व झोळी शनिवार दि. १४ नोव्हेंबर २०२६ रोजी दर्शन सोहळा व भिक्षा परिक्रमेसाठी मठात आल्या; भजने, आरती व अतिथींचा सन्मान झाला. बुधवार दि. २३ डिसेंबर २०२६ रोजी साजऱ्या होणाऱ्या जन्मोत्सवानिमित्त १७ ते २२ डिसेंबर २०२६ या काळात सायंकाळी ६ ते ९ श्री स्वामी समर्थ चरित्र कथेचे आयोजन केले आहे.",
     "bhajan-sandhya": "मंडळ भाविकांच्या घरी, मंदिरांत आणि तीर्थक्षेत्री हनुमान चालीसा पठण व भजन संध्येचे कार्यक्रम घेते; हे त्यांचे निमंत्रण.",
     "guru-purnima": "आषाढ शुद्ध पौर्णिमेला, बुधवार दि. २९ जुलै २०२६ रोजी, श्री शंकर दत्त मठात आदरणीय गुरुवर्य श्री विश्वेश्वर स्वामी महाराज यांच्या मार्गदर्शनानुसार गुरुपौर्णिमा उत्सव साजरा झाला.",
     "other": "शारदीय नवरात्र उत्सव, शिव महापुराण श्रावण कथा, अखंड हरिनाम सप्ताह, पायी दिंडी सेवाकार्य, अभिष्टचिंतन सोहळा आणि मठाला दिलेल्या सदिच्छा भेटी.",
@@ -57,17 +59,19 @@ const projectTitle = (id) => {
     return project.title
 }
 
-// the albums that share the "इतर" tile
-const OTHER_TILE = { key: "itar", title: "इतर" }
-const IN_OTHER_TILE = ["paduka-agaman", "navratri", "shiv-katha", "harinam-saptah", "kedari-baba", "payi-dindi", "sadichha-bhet"]
+// tiles that several albums share: "इतर", for the smaller albums
+const SHARED_TILES = [
+    { key: "itar", title: "इतर", albums: ["paduka-agaman", "navratri", "shiv-katha", "harinam-saptah", "kedari-baba", "payi-dindi", "sadichha-bhet"] },
+]
 
-// the tiles in the gallery's order
-const TILE_ORDER = ["school-kit-distribution", "prakat-din", "ganeshotsav", "durgashtami", "sankashti", "samadhi-sohala",
-    "tricycle-distribution", "bhajan-sandhya", "gurupournima", OTHER_TILE.key]
+// the tiles in the gallery's order (an upcoming event first)
+const TILE_ORDER = ["datta-jayanti", "school-kit-distribution", "prakat-din", "ganeshotsav", "durgashtami", "sankashti",
+    "samadhi-sohala", "tricycle-distribution", "bhajan-sandhya", "gurupournima", "itar"]
 
 // an album's tile: { key, title, poster, order }
 const tileOf = (album) => {
-    const tile = IN_OTHER_TILE.includes(album) ? OTHER_TILE : { key: album, title: EVENTS[album].title }
+    const shared = SHARED_TILES.find((tile) => tile.albums.includes(album))
+    const tile = shared ? { key: shared.key, title: shared.title } : { key: album, title: EVENTS[album].tileTitle ?? EVENTS[album].title }
     const order = TILE_ORDER.indexOf(tile.key)
     if (order === -1) throw new Error(`Gallery album "${album}" has no tile: add it to TILE_ORDER in categories.js`)
     return { ...tile, poster: `/assets/media/chitrasangraha/posters/${tile.key}.webp`, order }

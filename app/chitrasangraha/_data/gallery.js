@@ -838,6 +838,15 @@ export const GALLERY = [
     },
     {
         "type": "photo",
+        "src": "/assets/media/chitrasangraha/datta-jayanti/photo-001.webp",
+        "thumb": "/assets/media/chitrasangraha/datta-jayanti/photo-001-thumb.webp",
+        "width": 1048,
+        "height": 1600,
+        "album": "datta-jayanti",
+        "date": "2026-12-09"
+    },
+    {
+        "type": "photo",
         "src": "/assets/media/chitrasangraha/payi-dindi/photo-001.webp",
         "thumb": "/assets/media/chitrasangraha/payi-dindi/photo-001-thumb.webp",
         "width": 1080,
