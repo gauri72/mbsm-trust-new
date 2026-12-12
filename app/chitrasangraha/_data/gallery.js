@@ -181,15 +181,6 @@ export const GALLERY = [
     },
     {
         "type": "photo",
-        "src": "/assets/media/chitrasangraha/ganeshotsav/photo-001.webp",
-        "thumb": "/assets/media/chitrasangraha/ganeshotsav/photo-001-thumb.webp",
-        "width": 843,
-        "height": 1264,
-        "album": "ganeshotsav",
-        "date": "2026-09-13"
-    },
-    {
-        "type": "photo",
         "src": "/assets/media/chitrasangraha/ganeshotsav/photo-002.webp",
         "thumb": "/assets/media/chitrasangraha/ganeshotsav/photo-002-thumb.webp",
         "width": 739,
@@ -268,24 +259,6 @@ export const GALLERY = [
         "height": 1262,
         "album": "ganeshotsav",
         "date": "2026-09-23"
-    },
-    {
-        "type": "photo",
-        "src": "/assets/media/chitrasangraha/ganeshotsav/photo-010.webp",
-        "thumb": "/assets/media/chitrasangraha/ganeshotsav/photo-010-thumb.webp",
-        "width": 843,
-        "height": 1264,
-        "album": "ganeshotsav",
-        "date": "2026-09-24"
-    },
-    {
-        "type": "photo",
-        "src": "/assets/media/chitrasangraha/ganeshotsav/photo-011.webp",
-        "thumb": "/assets/media/chitrasangraha/ganeshotsav/photo-011-thumb.webp",
-        "width": 1214,
-        "height": 1080,
-        "album": "ganeshotsav",
-        "date": "2026-09-24"
     },
     {
         "type": "photo",
@@ -556,15 +529,6 @@ export const GALLERY = [
         "height": 478,
         "album": "kedari-baba",
         "date": "2026-08-16"
-    },
-    {
-        "type": "photo",
-        "src": "/assets/media/chitrasangraha/navratri/photo-001.webp",
-        "thumb": "/assets/media/chitrasangraha/navratri/photo-001-thumb.webp",
-        "width": 1054,
-        "height": 1492,
-        "album": "navratri",
-        "date": "2026-10-11"
     },
     {
         "type": "photo",
@@ -901,93 +865,12 @@ export const GALLERY = [
     },
     {
         "type": "photo",
-        "src": "/assets/media/chitrasangraha/prakat-din/photo-002.webp",
-        "thumb": "/assets/media/chitrasangraha/prakat-din/photo-002-thumb.webp",
-        "width": 1600,
-        "height": 897,
-        "album": "prakat-din",
-        "date": "2026-11-12"
-    },
-    {
-        "type": "photo",
-        "src": "/assets/media/chitrasangraha/prakat-din/photo-003.webp",
-        "thumb": "/assets/media/chitrasangraha/prakat-din/photo-003-thumb.webp",
-        "width": 1600,
-        "height": 1599,
-        "album": "prakat-din",
-        "date": "2026-11-16"
-    },
-    {
-        "type": "photo",
-        "src": "/assets/media/chitrasangraha/prakat-din/photo-004.webp",
-        "thumb": "/assets/media/chitrasangraha/prakat-din/photo-004-thumb.webp",
-        "width": 1457,
-        "height": 1600,
-        "album": "prakat-din",
-        "date": "2026-11-17"
-    },
-    {
-        "type": "photo",
         "src": "/assets/media/chitrasangraha/prakat-din/photo-005.webp",
         "thumb": "/assets/media/chitrasangraha/prakat-din/photo-005-thumb.webp",
         "width": 843,
         "height": 1264,
         "album": "prakat-din",
         "date": "2026-11-17"
-    },
-    {
-        "type": "photo",
-        "src": "/assets/media/chitrasangraha/prakat-din/photo-006.webp",
-        "thumb": "/assets/media/chitrasangraha/prakat-din/photo-006-thumb.webp",
-        "width": 1200,
-        "height": 1600,
-        "album": "prakat-din",
-        "date": "2026-11-18"
-    },
-    {
-        "type": "photo",
-        "src": "/assets/media/chitrasangraha/prakat-din/photo-007.webp",
-        "thumb": "/assets/media/chitrasangraha/prakat-din/photo-007-thumb.webp",
-        "width": 960,
-        "height": 1280,
-        "album": "prakat-din",
-        "date": "2026-11-18"
-    },
-    {
-        "type": "photo",
-        "src": "/assets/media/chitrasangraha/prakat-din/photo-008.webp",
-        "thumb": "/assets/media/chitrasangraha/prakat-din/photo-008-thumb.webp",
-        "width": 720,
-        "height": 1280,
-        "album": "prakat-din",
-        "date": "2026-11-18"
-    },
-    {
-        "type": "photo",
-        "src": "/assets/media/chitrasangraha/prakat-din/photo-009.webp",
-        "thumb": "/assets/media/chitrasangraha/prakat-din/photo-009-thumb.webp",
-        "width": 720,
-        "height": 1280,
-        "album": "prakat-din",
-        "date": "2026-11-18"
-    },
-    {
-        "type": "photo",
-        "src": "/assets/media/chitrasangraha/prakat-din/photo-010.webp",
-        "thumb": "/assets/media/chitrasangraha/prakat-din/photo-010-thumb.webp",
-        "width": 1200,
-        "height": 1600,
-        "album": "prakat-din",
-        "date": "2026-11-18"
-    },
-    {
-        "type": "press",
-        "src": "/assets/media/chitrasangraha/prakat-din/press-001.webp",
-        "thumb": "/assets/media/chitrasangraha/prakat-din/press-001-thumb.webp",
-        "width": 1239,
-        "height": 1059,
-        "album": "prakat-din",
-        "date": "2026-11-18"
     },
     {
         "type": "video",
@@ -1054,15 +937,6 @@ export const GALLERY = [
     },
     {
         "type": "photo",
-        "src": "/assets/media/chitrasangraha/samadhi-sohala/photo-001.webp",
-        "thumb": "/assets/media/chitrasangraha/samadhi-sohala/photo-001-thumb.webp",
-        "width": 1023,
-        "height": 1600,
-        "album": "samadhi-sohala",
-        "date": "2026-04-22"
-    },
-    {
-        "type": "photo",
         "src": "/assets/media/chitrasangraha/samadhi-sohala/photo-002.webp",
         "thumb": "/assets/media/chitrasangraha/samadhi-sohala/photo-002-thumb.webp",
         "width": 1600,
@@ -1090,15 +964,6 @@ export const GALLERY = [
     },
     {
         "type": "photo",
-        "src": "/assets/media/chitrasangraha/samadhi-sohala/photo-005.webp",
-        "thumb": "/assets/media/chitrasangraha/samadhi-sohala/photo-005-thumb.webp",
-        "width": 1600,
-        "height": 739,
-        "album": "samadhi-sohala",
-        "date": "2026-04-28"
-    },
-    {
-        "type": "photo",
         "src": "/assets/media/chitrasangraha/samadhi-sohala/photo-006.webp",
         "thumb": "/assets/media/chitrasangraha/samadhi-sohala/photo-006-thumb.webp",
         "width": 739,
@@ -1114,15 +979,6 @@ export const GALLERY = [
         "height": 1600,
         "album": "samadhi-sohala",
         "date": "2026-04-28"
-    },
-    {
-        "type": "photo",
-        "src": "/assets/media/chitrasangraha/sankashti/photo-001.webp",
-        "thumb": "/assets/media/chitrasangraha/sankashti/photo-001-thumb.webp",
-        "width": 1138,
-        "height": 1600,
-        "album": "sankashti",
-        "date": "2026-06-02"
     },
     {
         "type": "photo",
@@ -1152,33 +1008,6 @@ export const GALLERY = [
         "date": "2026-06-03"
     },
     {
-        "type": "photo",
-        "src": "/assets/media/chitrasangraha/sankashti/photo-005.webp",
-        "thumb": "/assets/media/chitrasangraha/sankashti/photo-005-thumb.webp",
-        "width": 1138,
-        "height": 1600,
-        "album": "sankashti",
-        "date": "2026-06-30"
-    },
-    {
-        "type": "photo",
-        "src": "/assets/media/chitrasangraha/sankashti/photo-006.webp",
-        "thumb": "/assets/media/chitrasangraha/sankashti/photo-006-thumb.webp",
-        "width": 1024,
-        "height": 1536,
-        "album": "sankashti",
-        "date": "2026-08-01"
-    },
-    {
-        "type": "photo",
-        "src": "/assets/media/chitrasangraha/sankashti/photo-007.webp",
-        "thumb": "/assets/media/chitrasangraha/sankashti/photo-007-thumb.webp",
-        "width": 1080,
-        "height": 1532,
-        "album": "sankashti",
-        "date": "2026-08-27"
-    },
-    {
         "type": "video",
         "src": "/assets/media/chitrasangraha/sankashti/video-01.mp4",
         "thumb": "/assets/media/chitrasangraha/sankashti/video-01-poster.webp",
@@ -1204,15 +1033,6 @@ export const GALLERY = [
         "height": 1264,
         "album": "sankashti",
         "date": "2026-10-29"
-    },
-    {
-        "type": "photo",
-        "src": "/assets/media/chitrasangraha/sankashti/photo-010.webp",
-        "thumb": "/assets/media/chitrasangraha/sankashti/photo-010-thumb.webp",
-        "width": 992,
-        "height": 1085,
-        "album": "sankashti",
-        "date": "2026-11-23"
     },
     {
         "type": "photo",

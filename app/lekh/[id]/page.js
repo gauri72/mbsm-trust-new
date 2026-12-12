@@ -3,6 +3,7 @@ import { SITE_NAME, SITE_URL, shareCard } from "../../_shared/_components/siteCo
 import Article from "../_components/Article/Article"
 import { ARTICLES } from "../_data/articles"
 import { descriptionOf, getArticle, neighbours, related } from "../_data/articleUtils"
+import { contentType, size } from "./opengraph-image"
 
 // One page for each of the articles, made when the site is built; any other address is a 404.
 // The mantra, the breadcrumb artwork, the border, the gallery and the closing call-to-action are the shared
@@ -20,7 +21,12 @@ export async function generateMetadata({ params }) {
         title,
         description,
         alternates: { canonical: `/lekh/${article.id}` },
-        openGraph: { ...shareCard(title, description), type: "article", publishedTime: article.date, authors: [article.author] },
+        // the link preview shows the article's own picture, served as a JPEG by opengraph-image.js next to this page
+        openGraph: {
+            ...shareCard(title, description),
+            images: [{ url: `/lekh/${article.id}/opengraph-image`, ...size, type: contentType, alt: article.title }],
+            type: "article", publishedTime: article.date, authors: [article.author],
+        },
     }
 }
 
