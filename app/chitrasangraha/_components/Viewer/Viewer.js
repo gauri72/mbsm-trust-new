@@ -7,12 +7,13 @@ import styles from "./Viewer.module.css"
 /* =============================================================================
    Chitrasangraha: the viewer, a full-screen modal <dialog> over the gallery. It shows one tile's items from
    `start`, under the tile's name (`title`):
-   - a picture as large as fits, a video playing; previous / next by the buttons, the arrow keys, a swipe or the
+   - a picture as large as fits, a video playing, a YouTube video (type "youtube": its player, from
+     youtube-nocookie.com); previous / next by the buttons, the arrow keys, a swipe or the
      row of small pictures at the foot (the pictures either side are loaded ahead);
    - a photo or a clipping zooms: a double-click / double-tap or the zoom button (2.5x), a pinch (up to 4x); a
      zoomed picture is dragged to look round it;
-   - download the file, or share a link that opens the gallery on this item (the device's share sheet; where
-     there is none, WhatsApp);
+   - download the file, or share a link that opens `page` (the gallery, or an album's page) on this item (the
+     device's share sheet; where there is none, WhatsApp); a YouTube video shares its own link, with no download;
    - the caption names the event and the day.
    The gallery mounts it to open it and unmounts it on `onClose` (the close button, Esc, a click on the black).
    ========================================================================== */
@@ -24,10 +25,10 @@ const TAP_MOVE = 10                                // px a tap may wander
 const DOUBLE_TAP = 300                             // ms between the two taps of a double-tap
 const SWIPE = 50                                   // px a swipe must travel
 
-// share a link to the item: the device's share sheet, or WhatsApp where there is none
-async function share(item) {
+// share a link to the item (on `page`; a YouTube video: its own): the device's share sheet, or WhatsApp where there is none
+async function share(item, page) {
     const text = caption(item)
-    const url = `${window.location.origin}/chitrasangraha?chitra=${itemId(item)}`
+    const url = item.type === "youtube" ? item.watch : `${window.location.origin}${page}?chitra=${itemId(item)}`
     if (!navigator.share) {
         window.open(`https://wa.me/?text=${encodeURIComponent(`${text}\n${url}`)}`, "_blank", "noopener,noreferrer")
         return
@@ -140,7 +141,7 @@ function ZoomImage({ item, zoom, setZoom, onSwipe }) {
     )
 }
 
-export default function Viewer({ title, items, start, onClose }) {
+export default function Viewer({ title, items, start, onClose, page = "/chitrasangraha" }) {
     const [index, setIndex] = useState(start)
     const [zoom, setZoom] = useState(NO_ZOOM)
     const dialogRef = useRef(null)
@@ -169,7 +170,7 @@ export default function Viewer({ title, items, start, onClose }) {
     useEffect(() => {
         for (const by of [1, -1]) {
             const item = items[(index + by + items.length) % items.length]
-            if (item.type !== "video") new Image().src = item.src
+            if (item.type === "photo" || item.type === "press") new Image().src = item.src
         }
     }, [index, items])
 
@@ -191,7 +192,7 @@ export default function Viewer({ title, items, start, onClose }) {
         touchX.current = null
     }
 
-    const extension = current.src.match(/\.\w+$/)[0]
+    const extension = current.src.match(/\.\w+$/)?.[0]
 
     return (
         <dialog
@@ -207,7 +208,18 @@ export default function Viewer({ title, items, start, onClose }) {
             <div className={styles.stage}>
                 <h2 className={styles.title} lang="mr">{title}</h2>
 
-                {current.type === "video" ? (
+                {current.type === "youtube" ? (
+                    <div className={styles.frame}>
+                        <iframe
+                            key={current.src}
+                            className={styles.youtube}
+                            src={`${current.src}?autoplay=1&rel=0`}
+                            title={caption(current)}
+                            allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+                            allowFullScreen
+                        />
+                    </div>
+                ) : current.type === "video" ? (
                     <div className={styles.frame}>
                         <video key={current.src} className={styles.media} src={current.src} poster={current.thumb} controls autoPlay playsInline />
                     </div>
@@ -240,7 +252,7 @@ export default function Viewer({ title, items, start, onClose }) {
                 )}
 
                 <div className={styles.toolbar}>
-                    {current.type !== "video" && (
+                    {(current.type === "photo" || current.type === "press") && (
                         <button
                             type="button"
                             className={styles.control}
@@ -250,10 +262,12 @@ export default function Viewer({ title, items, start, onClose }) {
                             <i className={zoom.scale > 1 ? "fas fa-search-minus" : "fas fa-search-plus"} aria-hidden="true"></i>
                         </button>
                     )}
-                    <a className={styles.control} href={current.src} download={`${itemId(current).replace("/", "-")}${extension}`} aria-label="डाउनलोड करा">
-                        <i className="fas fa-download" aria-hidden="true"></i>
-                    </a>
-                    <button type="button" className={styles.control} onClick={() => share(current)} aria-label="शेअर करा">
+                    {current.type !== "youtube" && (
+                        <a className={styles.control} href={current.src} download={`${itemId(current).replace("/", "-")}${extension}`} aria-label="डाउनलोड करा">
+                            <i className="fas fa-download" aria-hidden="true"></i>
+                        </a>
+                    )}
+                    <button type="button" className={styles.control} onClick={() => share(current, page)} aria-label="शेअर करा">
                         <i className="fas fa-share-alt" aria-hidden="true"></i>
                     </button>
                     <button type="button" className={styles.control} onClick={() => dialogRef.current.close()} aria-label="बंद करा">

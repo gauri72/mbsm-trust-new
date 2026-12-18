@@ -1165,6 +1165,7 @@ ul {
   gap: var(--space-3);
   height: 58px;
   padding: 0 var(--space-6);
+  border: 0;                     /* a <button> wearing it: no browser outline */
   border-radius: 999px;
   background-color: var(--c-gold);
   color: var(--c-black);

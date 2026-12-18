@@ -68,6 +68,15 @@
   object-fit: contain;
 }
 
+/* a YouTube video: 16:9, as wide as fits its room (and no taller than it) */
+.viewer .youtube {
+  display: block;
+  width: min(100%, (100dvh - 260px) * 16 / 9);
+  aspect-ratio: 16 / 9;
+  border: 0;
+  background-color: var(--c-black);
+}
+
 /* a photo or a clipping: the page's own pinch and scroll are off over it, so its gestures zoom and pan it */
 .viewer .zoomable {
   touch-action: none;

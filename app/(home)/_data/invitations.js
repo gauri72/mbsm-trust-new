@@ -34,8 +34,10 @@ export const FEATURED = INVITATIONS[0]
 export const ANNOUNCEMENT = {
     line: "जय शंकर! सर्व भक्तगणांना विनंती, सप्ताह कालावधीतील कार्यक्रमाचा हा व्हिडीओ आपल्या स्टेटसवर ठेवावा.",
     video: {
-        src: "/assets/media/home/datta-jayanti-2026-saptah.mp4",
-        poster: "/assets/media/home/datta-jayanti-2026-saptah-poster.webp",
+        // the gallery's copy (its Datta Jayanti album), saved under a name of its own
+        src: "/assets/media/chitrasangraha/datta-jayanti/video-01.mp4",
+        poster: "/assets/media/chitrasangraha/datta-jayanti/video-01-poster.webp",
+        download: "datta-jayanti-2026-saptah.mp4",
         width: 478,
         height: 850,
         title: "सप्ताह कार्यक्रमाचा व्हिडीओ",

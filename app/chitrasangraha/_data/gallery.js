@@ -4,7 +4,10 @@
    from the old site's gallery; originals in _originals/gallery. Generated: the event names and categories are in categories.js.
    type: photo | video | press; src: the full photo (WebP, at most 1600px; a clipping 1800px) or the video (MP4,
    at most 1280px); thumb: the grid picture (a video's poster); width / height: of src; album: the event (categories.js),
-   also the folder its files sit in; date: the day it was shared (YYYY-MM-DD).
+   also the folder its files sit in; date: the day it was shared (YYYY-MM-DD); label (optional): the viewer's caption
+   in place of the event's name; focus (optional): a tall picture's crop to 3:4 in an album page's grid, as a CSS
+   object-position chosen by looking at it (what to keep: the faces, the act); without it a tile shows the picture whole
+   (a poster, a newspaper page: never cropped).
    ========================================================================== */
 
 export const GALLERY = [
@@ -808,6 +811,93 @@ export const GALLERY = [
         "height": 1600,
         "album": "datta-jayanti",
         "date": "2026-12-09"
+    },
+    {
+        "type": "video",
+        "src": "/assets/media/chitrasangraha/datta-jayanti/video-01.mp4",
+        "thumb": "/assets/media/chitrasangraha/datta-jayanti/video-01-poster.webp",
+        "width": 478,
+        "height": 850,
+        "album": "datta-jayanti",
+        "date": "2026-12-15",
+        "label": "सप्ताह कार्यक्रमाचा व्हिडीओ",
+        "focus": "50% 100%"
+    },
+    {
+        "type": "press",
+        "src": "/assets/media/chitrasangraha/datta-jayanti/press-001.webp",
+        "thumb": "/assets/media/chitrasangraha/datta-jayanti/press-001-thumb.webp",
+        "width": 1153,
+        "height": 1489,
+        "album": "datta-jayanti",
+        "date": "2026-12-16",
+        "label": "दैनिक नवा मराठा: कथेचे निमंत्रण"
+    },
+    {
+        "type": "photo",
+        "src": "/assets/media/chitrasangraha/datta-jayanti/photo-002.webp",
+        "thumb": "/assets/media/chitrasangraha/datta-jayanti/photo-002-thumb.webp",
+        "width": 720,
+        "height": 1280,
+        "album": "datta-jayanti",
+        "date": "2026-12-17",
+        "label": "श्री स्वामी समर्थ चरित्र कथा: दिवस पहिला",
+        "focus": "50% 60%"
+    },
+    {
+        "type": "photo",
+        "src": "/assets/media/chitrasangraha/datta-jayanti/photo-003.webp",
+        "thumb": "/assets/media/chitrasangraha/datta-jayanti/photo-003-thumb.webp",
+        "width": 720,
+        "height": 1280,
+        "album": "datta-jayanti",
+        "date": "2026-12-17",
+        "label": "श्री स्वामी समर्थ चरित्र कथा: दिवस पहिला",
+        "focus": "50% 80%"
+    },
+    {
+        "type": "photo",
+        "src": "/assets/media/chitrasangraha/datta-jayanti/photo-004.webp",
+        "thumb": "/assets/media/chitrasangraha/datta-jayanti/photo-004-thumb.webp",
+        "width": 720,
+        "height": 1280,
+        "album": "datta-jayanti",
+        "date": "2026-12-17",
+        "label": "श्री स्वामी समर्थ चरित्र कथा: दिवस पहिला",
+        "focus": "50% 0%"
+    },
+    {
+        "type": "video",
+        "src": "/assets/media/chitrasangraha/datta-jayanti/video-02.mp4",
+        "thumb": "/assets/media/chitrasangraha/datta-jayanti/video-02-poster.webp",
+        "width": 478,
+        "height": 850,
+        "album": "datta-jayanti",
+        "date": "2026-12-17",
+        "label": "श्री स्वामी समर्थ चरित्र कथा: दिवस पहिला",
+        "focus": "50% 100%"
+    },
+    {
+        "type": "photo",
+        "src": "/assets/media/chitrasangraha/datta-jayanti/photo-005.webp",
+        "thumb": "/assets/media/chitrasangraha/datta-jayanti/photo-005-thumb.webp",
+        "width": 572,
+        "height": 1280,
+        "album": "datta-jayanti",
+        "date": "2026-12-17",
+        "label": "चित्रकार श्री. प्रमोदजी कांबळे यांचा सन्मान",
+        "focus": "50% 55%"
+    },
+    {
+        "type": "photo",
+        "src": "/assets/media/chitrasangraha/datta-jayanti/photo-006.webp",
+        "thumb": "/assets/media/chitrasangraha/datta-jayanti/photo-006-thumb.webp",
+        "width": 572,
+        "height": 1280,
+        "album": "datta-jayanti",
+        "date": "2026-12-17",
+        "label": "चित्रकार श्री. प्रमोदजी कांबळे यांचा सन्मान",
+        "focus": "50% 55%"
     },
     {
         "type": "photo",

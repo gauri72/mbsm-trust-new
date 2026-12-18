@@ -1,0 +1,455 @@
+/* =============================================================================
+   Chitrasangraha — an album's own page on the maroon field: the event's facts, then a part per day (its name on a
+   gold ribbon between gold lines), each with the gallery's filter pills, its live stream as a feature card, its photos,
+   videos and news in rows that fill the width, then its "विशेष क्षण" cards, in the gallery's frames (posters and
+   newspaper pages whole; tall photos cut to 3:4 round their people). Mobile first.
+   The maroon field, heading and button are shared: see _shared/_components/Field/Field.module.css; the
+   viewer has its own styles (../Viewer).
+   Type: the day's name large; the pills medium; the rest small.
+   ========================================================================== */
+section.album {
+  --album-day-gap: var(--space-6);        /* above each day */
+}
+
+/* ---- The event's facts: a gold-lined box, centred, the lines one under the other and each centred on a phone and
+   tablet (the icon in the line's text, so a wrapped line keeps it beside its words), side by side between gold lines
+   from desktop ---- */
+section.album .facts {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: var(--space-3) var(--space-4);
+  border: var(--line-width) solid var(--c-gold);
+  border-radius: 20px;
+  background-color: var(--c-maroon);
+  list-style: none;
+}
+
+section.album .facts li {
+  text-align: center;
+  color: var(--c-white);
+  font-family: var(--font);
+  font-size: var(--text-sm);
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+section.album .facts i {
+  margin-right: var(--space-2);
+  color: var(--c-gold);
+}
+
+@media (min-width: 992px) {
+  section.album .facts {
+    flex-direction: row;
+    gap: 0;
+    padding: var(--space-3) 0;
+  }
+
+  section.album .facts li {
+    display: flex;
+    align-items: baseline;
+    padding: 0 var(--space-4);
+  }
+
+  section.album .facts li + li {
+    border-left: var(--line-width) solid var(--c-gold);
+  }
+}
+
+/* ---- A day: its name in maroon on a gold ribbon, the weekday and date in white below it, a gold line either side.
+   A link to it (#divas-1) lands below the sticky header ---- */
+section.album .day {
+  margin-top: var(--album-day-gap);
+  scroll-margin-top: 150px;
+}
+
+section.album .dayHead {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  column-gap: var(--space-3);
+  row-gap: var(--space-1);
+  margin-bottom: var(--space-2);
+  text-align: center;
+}
+
+section.album .dayHead::before,
+section.album .dayHead::after {
+  content: "";
+  grid-row: 1;
+  height: var(--line-width);
+  background-color: var(--c-gold);
+}
+
+section.album .dayHead::before { grid-column: 1; }
+section.album .dayHead::after  { grid-column: 3; }
+
+section.album .dayName {
+  grid-column: 2;
+  grid-row: 1;
+  margin: 0;
+  padding: var(--space-0) var(--space-5);
+  border-radius: 999px;
+  background-color: var(--c-gold);
+  color: var(--c-maroon);
+  font-family: var(--font);
+  font-size: var(--text-lg);
+  font-weight: 400;
+  line-height: 1.4;
+  text-transform: none;
+  white-space: nowrap;
+}
+
+section.album .dayDate {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  color: var(--c-white);
+  font-family: var(--font);
+  font-size: var(--text-sm);
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+/* ---- A "विशेष क्षण" card (an announcement, in its day): a round maroon medal with a gold ring and icon, the gold
+   label and the line in white, and a gold link to its photos; gold-lined, the medal on the left; on a phone the link
+   goes under the line ---- */
+section.album .highlight {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  column-gap: var(--space-3);
+  row-gap: var(--space-2);
+  margin-top: var(--space-4);
+  padding: var(--space-3);
+  border: var(--line-width) solid var(--c-gold);
+  border-radius: 20px;
+  background-color: var(--c-maroon);
+}
+
+section.album .highlightMedal {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border: var(--space-0) solid var(--c-gold);
+  border-radius: 50%;
+  background-color: var(--c-maroon);
+  box-sizing: border-box;
+  font-size: var(--text-md);
+}
+
+section.album .highlightMedal i {
+  color: var(--c-gold);
+}
+
+section.album .highlightText {
+  margin: 0;
+  color: var(--c-white);
+  font-family: var(--font);
+  font-size: var(--text-sm);
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+section.album .highlightLabel {
+  display: block;
+  color: var(--c-gold);
+  font-size: var(--text-md);
+}
+
+section.album .highlightLink {
+  grid-column: 2;
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 0;
+  border: 0;
+  background-color: var(--c-maroon);
+  color: var(--c-gold);
+  font-family: var(--font);
+  font-size: var(--text-sm);
+  font-weight: 400;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+section.album .highlightLink i {
+  color: var(--c-gold);
+  transition: transform 200ms ease;
+}
+
+@media (min-width: 768px) {
+  section.album .highlight {
+    grid-template-columns: auto 1fr auto;
+    padding: var(--space-3) var(--space-4);
+  }
+
+  section.album .highlightLink {
+    grid-column: 3;
+  }
+}
+
+@media (hover: hover) {
+  section.album .highlightLink:hover,
+  section.album .highlightLink:hover i {
+    color: var(--c-white);
+  }
+
+  section.album .highlightLink:hover i {
+    transform: translateX(4px);
+  }
+}
+
+/* ---- A day's filter: the gallery's pills (white with maroon text, the chosen one gold with black text, each with
+   its icon), centred; two to a row on a phone, one row from tablet ---- */
+section.album .filters {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+  margin: var(--space-4) 0;
+}
+
+section.album .filter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  min-height: 44px;
+  padding: 0 var(--space-2);
+  border: var(--line-width) solid var(--c-white);
+  border-radius: 999px;
+  background-color: var(--c-white);
+  color: var(--c-maroon);
+  font-family: var(--font);
+  font-size: var(--text-md);
+  font-weight: 400;
+  line-height: 1.3;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 200ms ease, border-color 200ms ease, color 200ms ease;
+}
+
+section.album .filter i {
+  color: var(--c-maroon);
+  transition: color 200ms ease;
+}
+
+section.album .filter.active {
+  border-color: var(--c-gold);
+  background-color: var(--c-gold);
+  color: var(--c-black);
+}
+
+section.album .filter.active i {
+  color: var(--c-black);
+}
+
+@media (hover: hover) {
+  section.album .filter:not(.active):hover {
+    border-color: var(--c-gold);
+    background-color: var(--c-gold);
+    color: var(--c-black);
+  }
+
+  section.album .filter:not(.active):hover i {
+    color: var(--c-black);
+  }
+}
+
+@media (min-width: 768px) {
+  section.album .filters {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  section.album .filter {
+    padding: 0 var(--space-4);
+  }
+}
+
+/* ---- A day's feature: its live stream, a gold card: the picture whole (16:9) in the cards' maroon frame, then a
+   "थेट प्रक्षेपण" tag, the katha's name large in maroon, the day and a maroon button; on a phone one under the other,
+   centred, from desktop side by side ---- */
+section.album .feature {
+  display: grid;
+  gap: var(--space-4);
+  height: auto;
+  margin-bottom: var(--space-4);
+  padding: var(--space-3);
+  text-align: center;
+}
+
+section.album .featurePic {
+  display: block;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: 8px solid var(--c-maroon);
+  border-radius: 12px;
+  background-color: var(--c-black);
+  cursor: pointer;
+}
+
+section.album .featurePic img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform 400ms ease;
+}
+
+section.album .featureText {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  padding-bottom: var(--space-2);
+}
+
+section.album .featureTag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 0 var(--space-3);
+  border-radius: 999px;
+  background-color: var(--c-maroon);
+  color: var(--c-gold);
+  font-family: var(--font);
+  font-size: var(--text-sm);
+  font-weight: 400;
+  line-height: 1.7;
+}
+
+section.album .featureTag i {
+  color: var(--c-gold);
+}
+
+section.album .featureTitle {
+  margin: 0 0 var(--space-2);
+  color: var(--c-maroon);
+  font-family: var(--font);
+  font-size: var(--text-lg);
+  font-weight: 400;
+  line-height: 1.3;
+  text-transform: none;
+}
+
+@media (min-width: 992px) {
+  section.album .feature {
+    grid-template-columns: 3fr 2fr;
+    align-items: center;
+    gap: var(--space-5);
+    padding: var(--space-4);
+  }
+}
+
+/* ---- A day's rows (AlbumPage's toRows sizes the tiles): each fills the width, its tiles as tall as each other; a
+   short row stands centred. The gaps and the frame's width are AlbumPage's GAP and FRAME: keep them together ---- */
+section.album .rows {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+section.album .filters + .rows {
+  margin-top: 0;
+}
+
+section.album .row {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+/* a tile: the gallery's frame round the picture, 10px in all (a 5px gold gap, a 5px maroon frame) */
+section.album .tile {
+  position: relative;
+  display: block;
+  flex: none;
+  padding: 5px;
+  border: 0;
+  border-radius: 14px;
+  background-color: var(--c-gold);
+  cursor: pointer;
+}
+
+section.album .frame {
+  display: block;
+  overflow: hidden;
+  box-sizing: content-box;
+  border: 5px solid var(--c-maroon);
+  border-radius: 9px;
+  background-color: var(--c-black);       /* while the picture loads */
+}
+
+section.album .frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;                       /* only a `focus`ed picture is cut: every other tile has its own shape */
+  transition: transform 400ms ease;
+}
+
+/* a video's or a news item's stamp: the site's round icon (maroon, a gold ring, a gold icon) on the tile's top left
+   corner, half off it, clear of the picture's middle */
+section.album .stamp {
+  position: absolute;
+  top: -8px;
+  left: -8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 3px solid var(--c-gold);
+  border-radius: 50%;
+  background-color: var(--c-maroon);
+  box-sizing: border-box;
+  font-size: var(--text-sm);
+}
+
+section.album .stamp i {
+  color: var(--c-gold);
+}
+
+section.album .stamp .fa-play {
+  margin-left: 2px;                        /* the triangle's weight sits left of its box: centre it by eye */
+}
+
+/* ---- Focus and hover ---- */
+section.album .filter:focus-visible,
+section.album .highlightLink:focus-visible,
+section.album .tile:focus-visible,
+section.album .featurePic:focus-visible {
+  outline: var(--line-width) solid var(--c-white);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  section.album .tile:hover .frame img,
+  section.album .featurePic:hover img {
+    transform: scale(1.06);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  section.album .frame img,
+  section.album .featurePic img,
+  section.album .highlightLink i,
+  section.album .filter,
+  section.album .filter i {
+    transition: none;
+  }
+
+  section.album .tile:hover .frame img,
+  section.album .featurePic:hover img {
+    transform: none;
+  }
+}

@@ -2,7 +2,7 @@ import { PAGES } from "../../../_shared/_components/siteContent"
 import { SectionHead, MoreButton } from "../../../_shared/_components/Field/Field"
 import shared from "../../../_shared/_components/Field/Field.module.css"
 import { ANNOUNCEMENT, EVENTS_ANCHOR, FEATURED } from "../../_data/invitations"
-import Mantra from "../../../_shared/_components/Mantra/Mantra"
+import Notice from "../../../_shared/_components/Notice/Notice"
 import Countdown from "./Countdown"
 import EventPoster from "./EventPoster"
 import EventVideo from "./EventVideo"
@@ -79,17 +79,8 @@ export default function Events() {
 
                 <Countdown events={EVENTS.map(({ iso, titleLines }) => ({ iso, title: titleLines.join(" ") }))} />
 
-                {/* a "सूचना" tag centred on the band's top line, the line scrolling below it; the line is about three verses
-                    wide: about three times the mantra's seconds, for its pace */}
-                {ANNOUNCEMENT && (
-                    <div className={styles.notice}>
-                        <span className={styles.noticeTag} lang="mr">
-                            <i className="fas fa-comment-dots" aria-hidden="true"></i>
-                            <span>सूचना</span>
-                        </span>
-                        <Mantra verses={[ANNOUNCEMENT.line]} secondsPerVerse={17} />
-                    </div>
-                )}
+                {/* the line is about three verses wide: about three times the mantra's seconds, for its pace */}
+                {ANNOUNCEMENT && <Notice lines={[ANNOUNCEMENT.line]} secondsPerVerse={17} className={styles.notice} />}
 
                 {/* the video, the poster and the festival cards: one above the other on a phone; from tablet the video and
                     the poster side by side above the cards; from 1200px three columns, the video, the cards, the poster */}

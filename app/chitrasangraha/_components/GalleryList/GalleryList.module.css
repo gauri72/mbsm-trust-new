@@ -1,71 +1,11 @@
 /* =============================================================================
-   Chitrasangraha — the gallery on the maroon field: the kind filter, then the tiles (each its poster, framed). The viewer has its own styles (../Viewer).
+   Chitrasangraha — the gallery on the maroon field: the tiles (each its poster, framed). The viewer has its own styles (../Viewer).
    The maroon field, heading and button row are shared: see _shared/_components/Field/Field.module.css.
-   The kind pills are the Prakalpa page's filter pills (prakalpa/_components/ProjectList). Type: names and filters
-   medium, everything else small.
+   Type: small.
    ========================================================================== */
 section.gallery {
-  --home-gap: var(--space-5);             /* the one gap of the section: under the heading and the filter, above the button */
+  --home-gap: var(--space-5);             /* the one gap of the section: under the heading, above the button */
   --home-head-gap: var(--home-gap);
-}
-
-/* ---- The kind filter: one centred row of pills (white with maroon text, the chosen one gold with black text, each
-   with its icon); on a phone two by two, each pill half the width ---- */
-section.gallery .kinds {
-  display: flex;
-  justify-content: center;
-  gap: var(--space-2);
-  margin-bottom: var(--home-gap);
-}
-
-section.gallery .filter {
-  min-height: 44px;
-  padding: 0 var(--space-4);
-  border: var(--line-width) solid var(--c-white);
-  border-radius: 999px;
-  background-color: var(--c-white);
-  color: var(--c-maroon);
-  font-family: var(--font);
-  font-size: var(--text-md);
-  font-weight: 400;
-  line-height: 1.3;
-  white-space: nowrap;
-  cursor: pointer;
-  transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease;
-}
-
-section.gallery .filter i {
-  margin-right: var(--space-1);
-}
-
-section.gallery .filter.active {
-  border-color: var(--c-gold);
-  background-color: var(--c-gold);
-  color: var(--c-black);
-}
-
-section.gallery .filter:focus-visible {
-  outline: var(--line-width) solid var(--c-white);
-  outline-offset: 2px;
-}
-
-@media (hover: hover) {
-  section.gallery .filter:not(.active):hover {
-    border-color: var(--c-gold);
-    background-color: var(--c-gold);
-    color: var(--c-black);
-  }
-}
-
-@media (max-width: 767px) {
-  section.gallery .kinds {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  section.gallery .filter {
-    padding: 0 var(--space-2);
-  }
 }
 
 /* ---- The tiles: three to a row (two on a phone), an unfilled last row centred. Each is the poster in a frame: a
@@ -167,7 +107,6 @@ section.gallery .more:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  section.gallery .filter,
   section.gallery .picture,
   section.gallery .frame .picture {
     transition: none;

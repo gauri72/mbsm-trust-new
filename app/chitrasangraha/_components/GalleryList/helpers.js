@@ -15,15 +15,20 @@ const KINDS = [
 ]
 
 // "2026-08-04" -> "४ ऑगस्ट २०२६" (as the lekh pages write a date)
-function formatDate(iso) {
+export function formatDate(iso) {
     const [year, month, day] = iso.split("-").map(Number)
     return `${toMarathiDigits(day)} ${MONTHS[month - 1]} ${toMarathiDigits(year)}`
 }
 
-// the viewer's caption: the event's name (a clipping: "a newspaper report" on it) and the date
+const WEEKDAYS = ["रविवार", "सोमवार", "मंगळवार", "बुधवार", "गुरुवार", "शुक्रवार", "शनिवार"]
+
+// "2026-12-17" -> "गुरुवार, १७ डिसेंबर २०२६"
+export const formatDay = (iso) => `${WEEKDAYS[new Date(`${iso}T00:00:00Z`).getUTCDay()]}, ${formatDate(iso)}`
+
+// the viewer's caption: the item's own label, or the event's name (a clipping: "a newspaper report" on it); and the date
 export function caption(item) {
-    const kind = item.type === "press" ? `${item.title}: वृत्तपत्रातील बातमी` : item.title
-    return `${kind} · ${formatDate(item.date)}`
+    const name = item.label ?? (item.type === "press" ? `${item.title}: वृत्तपत्रातील बातमी` : item.title)
+    return `${name} · ${formatDate(item.date)}`
 }
 
 // how many of each kind: [{ key, label, icon, count }], only the kinds there are
