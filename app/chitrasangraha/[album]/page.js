@@ -21,7 +21,7 @@ export async function generateMetadata({ params }) {
         title,
         description: page.description,
         alternates: { canonical: `/chitrasangraha/${album}` },
-        openGraph: { ...shareCard(title, page.description), images: [{ ...page.share, alt: page.eventLines.join(" ") }] },
+        openGraph: { ...shareCard(title, page.description), images: [page.share] },
     }
 }
 
