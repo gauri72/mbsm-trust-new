@@ -39,11 +39,17 @@
 .fa-comment-dots:before {
   content:"\f4ad"
 }
+.fa-compress:before {
+  content:"\f066"
+}
 .fa-download:before {
   content:"\f019"
 }
 .fa-envelope:before {
   content:"\f0e0"
+}
+.fa-expand:before {
+  content:"\f065"
 }
 .fa-fire:before {
   content:"\f06d"
@@ -83,6 +89,9 @@
 }
 .fa-om:before {
   content:"\f679"
+}
+.fa-pause:before {
+  content:"\f04c"
 }
 .fa-phone-alt:before {
   content:"\f879"
@@ -147,7 +156,7 @@
   font-style:normal;
   font-weight:900;
   font-display:block;
-  src:url("/assets/fonts/fa-solid-900-v4.woff2") format("woff2")
+  src:url("/assets/fonts/fa-solid-900-v5.woff2") format("woff2")
 }
 .fa,.far,.fas {
   font-family:"Font Awesome 5 Free"

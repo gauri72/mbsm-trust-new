@@ -284,12 +284,71 @@ section.events .videoCard {
   padding: var(--space-3);
 }
 
+/* ---- The video (EventVideo): the picture, then a maroon bar of controls below it, inside the frame ---- */
 /* whole, never cropped: in the card it is at its own shape anyway; full screen it then fits the screen (letterboxed),
    not the cards' cover crop */
 section.events .videoCard .img video {
   aspect-ratio: auto;
   object-fit: contain;
   background-color: var(--c-black);
+  cursor: pointer;
+}
+
+section.events .controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  background-color: var(--c-maroon);
+}
+
+section.events .controls button {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  background-color: var(--c-maroon);
+  color: var(--c-gold);
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+
+section.events .controls button i {
+  color: var(--c-gold);
+}
+
+section.events .controls input {
+  flex: 1;
+  min-width: 0;
+  accent-color: var(--c-gold);
+  cursor: pointer;
+}
+
+section.events .controls button:focus-visible,
+section.events .controls input:focus-visible {
+  outline: var(--line-width) solid var(--c-white);
+  outline-offset: 2px;
+}
+
+/* full screen: the picture fills the screen above the bar, whole */
+section.events .player:fullscreen {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--c-black);
+}
+
+section.events .player:fullscreen .screen {
+  flex: 1;
+  min-height: 0;
+}
+
+section.events .player:fullscreen video {
+  width: 100%;
+  height: 100%;
 }
 
 /* the live button under the video, centred in the card */

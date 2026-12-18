@@ -5,6 +5,7 @@ import { ANNOUNCEMENT, EVENTS_ANCHOR, FEATURED } from "../../_data/invitations"
 import Mantra from "../../../_shared/_components/Mantra/Mantra"
 import Countdown from "./Countdown"
 import EventPoster from "./EventPoster"
+import EventVideo from "./EventVideo"
 import styles from "./Events.module.css"
 
 /* =============================================================================
@@ -14,7 +15,7 @@ import styles from "./Events.module.css"
    The dates are typed by hand: update them (and the heading, "आगामी") as they pass.
    FEATURED (../../_data/invitations.js; or null): an invitation poster in its own card, whole (no crop); a tap
    opens it large in a viewer (EventPoster). Set it to null once the event has passed.
-   ANNOUNCEMENT (same file; or null): the trust's note scrolling in the mantra band, and its video in a card with a
+   ANNOUNCEMENT (same file; or null): the trust's note scrolling in the mantra band, and its video (EventVideo) in a card with a
    button to the YouTube live streams.
    Order: the heading, the countdown to the next festival (Countdown), the note, then the board: on a phone the video,
    the poster and the festival cards one above the other; from tablet the video and the poster side by side (as tall
@@ -97,16 +98,7 @@ export default function Events() {
                         {ANNOUNCEMENT && (
                             <div className={`${shared.card} ${styles.single} ${styles.videoCard} wow fadeInUp`}>
                                 <div className={styles.img}>
-                                    <video
-                                        src={ANNOUNCEMENT.video.src}
-                                        poster={ANNOUNCEMENT.video.poster}
-                                        width={ANNOUNCEMENT.video.width}
-                                        height={ANNOUNCEMENT.video.height}
-                                        controls
-                                        playsInline
-                                        preload="none"
-                                        aria-label={ANNOUNCEMENT.video.title}
-                                    />
+                                    <EventVideo {...ANNOUNCEMENT.video} />
                                 </div>
                                 <a
                                     href={ANNOUNCEMENT.live}
