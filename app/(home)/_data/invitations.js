@@ -18,7 +18,7 @@ export const INVITATIONS = [
         slug: "datta-jayanti-2026",
         titleLines: ["श्री दत्त जन्मोत्सव व", "श्री स्वामी समर्थ चरित्र कथा"],
         get title() { return this.titleLines.join(" ") },
-        description: "सद्गुरू श्री दत्तप्रभू महाराजांच्या जन्मोत्सवानिमित्त (बुधवार, २३ डिसेंबर २०२६) १७ ते २२ डिसेंबर २०२६, सायंकाळी ६ ते ९, श्री स्वामी समर्थ चरित्र कथा. मंगल दत्त क्षेत्र, एम.आय.डी.सी., अहिल्यानगर.",
+        description: "सद्गुरू श्री दत्तप्रभू महाराजांच्या जन्मोत्सवानिमित्त (बुधवार, २३ डिसेंबर २०२६) १७ ते २३ डिसेंबर २०२६, सायंकाळी ६ ते ९, श्री स्वामी समर्थ चरित्र कथा. मंगल दत्त क्षेत्र, एम.आय.डी.सी., अहिल्यानगर.",
         poster: { img: "/assets/media/chitrasangraha/datta-jayanti/photo-001.webp", width: 1048, height: 1600 },
         share: { img: "/assets/media/shared/share-datta-jayanti-2026-poster.jpg", width: 1048, height: 1600 },
     },
