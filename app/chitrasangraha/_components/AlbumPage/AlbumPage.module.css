@@ -9,6 +9,13 @@
    ========================================================================== */
 section.album {
   --album-day-gap: var(--space-6);        /* above each day */
+  scroll-margin-top: 100px;               /* a link to it (#chitre) stops just below the sticky bar (100px on a phone) */
+}
+
+@media (min-width: 768px) {
+  section.album {
+    scroll-margin-top: 126px;             /* the bar: 120px on a tablet, 126px on a desktop */
+  }
 }
 
 /* ---- The event's facts: a gold-lined box, centred, the lines one under the other and each centred on a phone and

@@ -17,6 +17,7 @@ import styles from "./AlbumPage.module.css"
      people (its `focus`); last, its "विशेष क्षण" cards (the trust's announcements: the one line that matters, a
      link to their photos);
    - a button back to the gallery.
+   The section is #chitre: a shared link (…#chitre) opens the page on its heading.
    A tap on a tile opens the viewer (../Viewer) on it, stepping through the day's tiles shown, in order; a shared link
    (?chitra=<album>/<file>) opens the page on that item.
    Content: the page hands in the album's text and its parts ([album]/page.js; the text: _data/albums.js).
@@ -209,7 +210,7 @@ export default function AlbumPage({ album, page, parts, initial }) {
     }, [initial])
 
     return (
-        <section className={cx(field.field, styles.album)}>
+        <section className={cx(field.field, styles.album)} id="chitre">
             <div className="container">
                 <SectionHead label={page.label} title={page.title} />
 
