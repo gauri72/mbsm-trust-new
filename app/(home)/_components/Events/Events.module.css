@@ -116,13 +116,199 @@ section.events .badgeMonth {
   font-size: var(--text-sm);
 }
 
-/* ---- Featured: an invitation poster in its own card above the three, whole at its own shape (no crop), the same
-   frame; centred, at most the width of one of the three cards ---- */
+/* ---- Countdown to the next festival, under the heading and above the announcement: the line in gold, a calendar before the festival's name,
+   then four maroon tiles with gold rings (as the date badge): the number large in gold, its unit small in white ---- */
+section.events .countdown {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--home-gap);
+  text-align: center;
+}
+
+section.events .countdownTitle {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  color: var(--c-gold);
+  font-family: var(--font);
+  font-size: var(--text-md);
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+section.events .countdownTiles {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-3);
+}
+
+section.events .countdownTile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  min-width: 78px;
+  padding: var(--space-2) var(--space-2) var(--space-3);
+  border: var(--line-width) solid var(--c-gold);
+  border-radius: 12px;
+  background-color: var(--c-maroon);
+  font-family: var(--font);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+section.events .countdownValue {
+  color: var(--c-gold);
+  font-size: var(--text-lg);
+  font-variant-numeric: tabular-nums;   /* the digits keep their width as they tick */
+}
+
+section.events .countdownUnit {
+  color: var(--c-white);
+  font-size: var(--text-sm);
+}
+
+/* from tablet up: one bar as wide as the board below it, in a gold ring, filled across: on the left "पुढील उत्सव:" with
+   the festival's name large below it; on the right the four tiles share all the rest of the bar. From 1200px, with
+   room to spare, each tile shows its number and unit side by side */
+@media (min-width: 768px) {
+  section.events .countdown {
+    flex-direction: row;
+    justify-content: space-between;
+    gap: var(--space-5);
+    padding: var(--space-3) var(--space-4);
+    border: var(--line-width) solid var(--c-gold);
+    border-radius: 12px;
+    text-align: left;
+  }
+
+  /* a grid, not a wrapping row: it is then only as wide as its longer line, leaving no room after the name */
+  section.events .countdownTitle {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: var(--space-2);
+    justify-items: start;
+  }
+
+  section.events .countdownName {
+    grid-column: 1 / -1;
+    font-size: var(--text-lg);
+    line-height: 1.4;
+  }
+
+  section.events .countdownTiles {
+    flex: 1;
+  }
+
+  section.events .countdownTile {
+    flex: 1;
+  }
+}
+
+@media (min-width: 1200px) {
+  section.events .countdown {
+    gap: var(--space-6);
+    padding: var(--space-3) var(--space-5);
+  }
+
+  section.events .countdownTile {
+    flex-direction: row;
+    justify-content: center;
+    align-items: baseline;
+    gap: var(--space-2);
+    padding: var(--space-3);
+  }
+}
+
+@media (max-width: 400px) {
+  section.events .countdownTiles {
+    gap: var(--space-2);
+  }
+
+  section.events .countdownTile {
+    min-width: 68px;
+  }
+}
+
+/* ---- Announcement: the trust's note in the mantra band (full width of the container), under the heading; then its
+   video, whole at its own shape, in the poster's card and frame, centred and narrower (it is portrait) ---- */
+section.events .notice {
+  position: relative;
+  margin: var(--space-6) 0 var(--home-gap);   /* room for the tag above the band */
+}
+
+/* the tag: a gold tab with black text and a speech-bubble icon, centred, standing on the band's top gold line (its
+   rounded top, its flat bottom on the line); fixed while the line scrolls below it, so it never covers the text */
+section.events .noticeTag {
+  position: absolute;
+  top: var(--space-2);   /* the top line: the band's maroon space-2 above it */
+  left: 50%;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-0) var(--space-4);
+  transform: translate(-50%, -100%);
+  border-radius: 12px 12px 0 0;
+  background-color: var(--c-gold);
+  color: var(--c-black);
+  font-family: var(--font);
+  font-size: var(--text-sm);
+  font-weight: 400;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+section.events .noticeTag i {
+  color: var(--c-maroon);
+}
+
+/* ---- Media: the video's card and the poster's card, each whole at its own shape in the cards' frame. On a phone one
+   above the other, centred (the video narrower: it is portrait). From tablet up side by side and as tall as each
+   other: 46 : 54 of the row makes the two pictures (478 x 850 and 1048 x 1600, the frames and the button and the name
+   below them) come out the same height; at most 860px wide, so they stay a comfortable size on a desktop ---- */
+section.events .media {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-5);
+  margin-bottom: var(--space-5);
+}
+
+section.events .videoCard {
+  width: 100%;
+  max-width: 360px;
+  padding: var(--space-3);
+}
+
+/* whole, never cropped: in the card it is at its own shape anyway; full screen it then fits the screen (letterboxed),
+   not the cards' cover crop */
+section.events .videoCard .img video {
+  aspect-ratio: auto;
+  object-fit: contain;
+  background-color: var(--c-black);
+}
+
+/* the live button under the video, centred in the card */
+section.events .liveBtn {
+  align-self: center;
+  margin-top: var(--space-3);
+}
+
+/* the poster's card: its name below the frame */
 section.events .featured {
   gap: var(--space-3);
+  width: 100%;
   max-width: 440px;
-  margin: 0 auto var(--space-5);
   padding: var(--space-3) var(--space-3) var(--space-4);
+}
+
+/* a name (the poster's, a festival's) broken where its titleLines break it, one part on each line, on every screen */
+section.events .titleLine {
+  display: block;
 }
 
 /* the poster is a button that opens it large: the same frame, no button look */
@@ -137,38 +323,89 @@ section.events .featured .img img {
   object-fit: fill;
 }
 
-/* ---- With a poster, from 1200px: the poster's card on the left, the three cards on the right as rows as tall as it
-   together. A row: the framed picture on the left; on the right the date badge and the name below it, centred.
-   The poster's column is as wide as makes the poster's card as tall as the three rows (no empty space in either):
-   the poster is 1048 x 1600 and each row's picture 4:3 in 48% of the row, frames and gaps around them ---- */
-@media (min-width: 1200px) {
-  section.events .withPoster {
-    display: grid;
-    grid-template-columns: calc(41.4% + 21px) 1fr;
-    gap: var(--home-gap);
-    margin-bottom: var(--space-6);
-  }
-
-  section.events .withPoster .featured {
+@media (min-width: 768px) {
+  section.events .media {
+    flex-direction: row;
+    align-items: stretch;
     justify-content: center;
-    max-width: none;
-    margin: 0;
+    gap: var(--home-gap);
+    max-width: 860px;
+    margin: 0 auto var(--space-5);
   }
 
-  section.events .withPoster .cardsRow {
+  /* as tall as each other: the picture at the top, the button or the name at the bottom */
+  section.events .videoCard,
+  section.events .featured {
+    justify-content: space-between;
+    height: auto;          /* not the cards' 100%: an auto height lets the row stretch them */
+    max-width: none;
+  }
+
+  section.events .videoCard {
+    flex: 46 1 0;
+  }
+
+  section.events .featured {
+    flex: 54 1 0;
+  }
+}
+
+/* from tablet up: the live button centred in the room below the video (as tall as the poster's two-line name beside
+   it) */
+@media (min-width: 768px) {
+  section.events .videoCard {
+    gap: var(--space-3);
+  }
+
+  section.events .liveBtn {
+    margin: auto 0;
+  }
+
+}
+
+/* ---- Board, from 1200px: three columns as tall as each other, the video's card on the left, the festival cards in
+   the centre, the poster's card on the right (.media steps aside: its two cards are the grid's own). The columns are
+   28 : 40 : 32 of the row, which makes the video, the three rows and the poster come out about the same height.
+   A festival card is a row there: the framed picture on the left; the date badge and the name below it centred on
+   the right ---- */
+@media (min-width: 1200px) {
+  section.events .board {
+    display: grid;
+    grid-template-columns: 28fr 40fr 32fr;
+    gap: var(--home-gap);
+    margin-bottom: var(--space-5);
+  }
+
+  section.events .media {
+    display: contents;
+  }
+
+  section.events .videoCard {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  section.events .featured {
+    grid-column: 3;
+    grid-row: 1;
+  }
+
+  section.events .cardsRow {
+    grid-column: 2;
+    grid-row: 1;
     flex-direction: column;
     flex-wrap: nowrap;
     margin: 0;
   }
 
-  section.events .withPoster .cardsRow > * {
+  section.events .cardsRow > * {
     flex: 1 1 0;
     width: 100%;
     max-width: none;
     padding: 0;
   }
 
-  section.events .withPoster .cardsRow .single {
+  section.events .cardsRow .single {
     display: grid;
     grid-template-columns: 48% 1fr;
     grid-template-rows: 1fr auto auto 1fr;   /* the badge and the name, centred together between two equal spaces */
@@ -177,17 +414,17 @@ section.events .featured .img img {
   }
 
   /* the box steps aside: its frame and badge sit in the row's grid */
-  section.events .withPoster .cardsRow .imgBox {
+  section.events .cardsRow .imgBox {
     display: contents;
   }
 
-  section.events .withPoster .cardsRow .imgBox .img {
+  section.events .cardsRow .imgBox .img {
     grid-column: 1;
     grid-row: 1 / -1;
     margin: var(--space-3);
   }
 
-  section.events .withPoster .badge {
+  section.events .cardsRow .badge {
     position: relative;
     bottom: auto;
     left: auto;
@@ -198,10 +435,10 @@ section.events .featured .img img {
     transform: none;
   }
 
-  section.events .withPoster .content {
+  section.events .cardsRow .content {
     grid-column: 2;
     grid-row: 3;
-    padding: 0 var(--space-4);
+    padding: 0 var(--space-3);
   }
 }
 

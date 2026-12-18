@@ -1148,7 +1148,7 @@ ul {
 
 /* ---- Pill button: the site's one button (the home sections, About, the closing call-to-action, the 404 page) ----
    A flat 58px pill in gold: medium bold text, then an arrow. On hover it lifts 4px on a solid black ledge and
-   the arrow slides 6px forward. .pill-btn--white is the white one. */
+   the arrow slides 6px forward. .pill-btn--white is the white one, .pill-btn--maroon the maroon one. */
 .pill-btn {
   display: inline-flex;
   align-items: center;
@@ -1193,6 +1193,17 @@ ul {
 .pill-btn--white span,
 .pill-btn--white i {
   color: var(--c-maroon);
+}
+
+/* the maroon one, gold text: on a gold card */
+.pill-btn--maroon {
+  background-color: var(--c-maroon);
+  color: var(--c-gold);
+}
+
+.pill-btn--maroon span,
+.pill-btn--maroon i {
+  color: var(--c-gold);
 }
 
 @media (hover: hover) {

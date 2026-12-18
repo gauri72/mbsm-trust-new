@@ -8,6 +8,8 @@ import styles from "./Mantra.module.css"
 
    <Mantra />          TOP_MANTRAS, under the header's gold bar (top of every page)
    <Mantra closing />  CLOSING_MANTRAS, above the footer's gold area (end of every page)
+   <Mantra verses={[…]} secondsPerVerse={n} />  any other lines in the same band (the home page's announcement);
+                       longer lines need more seconds each, to scroll at the verses' pace
 
    Designed as the header's contact strip: maroon band between two 2px gold lines,
    medium (22px) Annapurna SIL verses in white (gold on hover), the trust's gold flower as
@@ -53,14 +55,14 @@ const Divider = () => (
     </svg>
 )
 
-export default function Mantra({ closing = false }) {
+export default function Mantra({ closing = false, verses, secondsPerVerse = SECONDS_PER_VERSE }) {
     const [paused, setPaused] = useState(false)
     // reduced motion: the CSS shows one still verse, so there is nothing to pause (and no button to offer)
     const still = useReducedMotion()
-    const mantras = closing ? CLOSING_MANTRAS : TOP_MANTRAS
+    const mantras = verses ?? (closing ? CLOSING_MANTRAS : TOP_MANTRAS)
     const repeat = Math.max(REPEAT_COUNT, Math.ceil(MIN_ITEMS_PER_HALF / mantras.length))
     const items = Array(repeat * 2).fill(mantras).flat()
-    const duration = `${Math.round(repeat * mantras.length * SECONDS_PER_VERSE)}s`
+    const duration = `${Math.round(repeat * mantras.length * secondsPerVerse)}s`
 
     const toggle = () => setPaused((p) => !p)
     const onKeyDown = (e) => {
