@@ -815,7 +815,7 @@ export const GALLERY = [
     {
         "type": "video",
         "src": "/assets/media/chitrasangraha/datta-jayanti/video-01.mp4",
-        "thumb": "/assets/media/chitrasangraha/datta-jayanti/video-01-poster.webp",
+        "thumb": "/assets/media/chitrasangraha/datta-jayanti/video-01-poster-v2.webp",
         "width": 478,
         "height": 850,
         "album": "datta-jayanti",
@@ -869,13 +869,13 @@ export const GALLERY = [
     {
         "type": "video",
         "src": "/assets/media/chitrasangraha/datta-jayanti/video-02.mp4",
-        "thumb": "/assets/media/chitrasangraha/datta-jayanti/video-02-poster.webp",
+        "thumb": "/assets/media/chitrasangraha/datta-jayanti/video-02-poster-v2.webp",
         "width": 478,
         "height": 850,
         "album": "datta-jayanti",
         "date": "2026-12-17",
         "label": "श्री स्वामी समर्थ चरित्र कथा: दिवस पहिला",
-        "focus": "50% 100%"
+        "focus": "50% 80%"
     },
     {
         "type": "photo",
@@ -898,6 +898,116 @@ export const GALLERY = [
         "date": "2026-12-17",
         "label": "चित्रकार श्री. प्रमोदजी कांबळे यांचा सन्मान",
         "focus": "50% 55%"
+    },
+    {
+        "type": "photo",
+        "src": "/assets/media/chitrasangraha/datta-jayanti/photo-007.webp",
+        "thumb": "/assets/media/chitrasangraha/datta-jayanti/photo-007-thumb.webp",
+        "width": 899,
+        "height": 1599,
+        "album": "datta-jayanti",
+        "date": "2026-12-18",
+        "label": "श्री स्वामी समर्थ चरित्र कथा: दिवस दुसरा",
+        "focus": "50% 30%"
+    },
+    {
+        "type": "photo",
+        "src": "/assets/media/chitrasangraha/datta-jayanti/photo-008.webp",
+        "thumb": "/assets/media/chitrasangraha/datta-jayanti/photo-008-thumb.webp",
+        "width": 899,
+        "height": 1599,
+        "album": "datta-jayanti",
+        "date": "2026-12-18",
+        "label": "श्री स्वामी समर्थ चरित्र कथा: दिवस दुसरा",
+        "focus": "50% 90%"
+    },
+    {
+        "type": "photo",
+        "src": "/assets/media/chitrasangraha/datta-jayanti/photo-009.webp",
+        "thumb": "/assets/media/chitrasangraha/datta-jayanti/photo-009-thumb.webp",
+        "width": 899,
+        "height": 1599,
+        "album": "datta-jayanti",
+        "date": "2026-12-18",
+        "label": "श्री स्वामी समर्थ चरित्र कथा: दिवस दुसरा",
+        "focus": "50% 0%"
+    },
+    {
+        "type": "photo",
+        "src": "/assets/media/chitrasangraha/datta-jayanti/photo-010.webp",
+        "thumb": "/assets/media/chitrasangraha/datta-jayanti/photo-010-thumb.webp",
+        "width": 899,
+        "height": 1599,
+        "album": "datta-jayanti",
+        "date": "2026-12-18",
+        "label": "श्री स्वामी समर्थ चरित्र कथा: दिवस दुसरा",
+        "focus": "50% 30%"
+    },
+    {
+        "type": "photo",
+        "src": "/assets/media/chitrasangraha/datta-jayanti/photo-011.webp",
+        "thumb": "/assets/media/chitrasangraha/datta-jayanti/photo-011-thumb.webp",
+        "width": 899,
+        "height": 1599,
+        "album": "datta-jayanti",
+        "date": "2026-12-18",
+        "label": "श्री स्वामी समर्थ चरित्र कथा: दिवस दुसरा",
+        "focus": "50% 60%"
+    },
+    {
+        "type": "video",
+        "src": "/assets/media/chitrasangraha/datta-jayanti/video-03.mp4",
+        "thumb": "/assets/media/chitrasangraha/datta-jayanti/video-03-poster.webp",
+        "width": 478,
+        "height": 850,
+        "album": "datta-jayanti",
+        "date": "2026-12-18",
+        "label": "श्री स्वामी समर्थ चरित्र कथा: दिवस दुसरा",
+        "focus": "50% 100%"
+    },
+    {
+        "type": "photo",
+        "src": "/assets/media/chitrasangraha/datta-jayanti/photo-012.webp",
+        "thumb": "/assets/media/chitrasangraha/datta-jayanti/photo-012-thumb.webp",
+        "width": 899,
+        "height": 1599,
+        "album": "datta-jayanti",
+        "date": "2026-12-18",
+        "label": "श्री स्वामी समर्थ चरित्र कथा: दिवस दुसरा",
+        "focus": "50% 60%"
+    },
+    {
+        "type": "photo",
+        "src": "/assets/media/chitrasangraha/datta-jayanti/photo-013.webp",
+        "thumb": "/assets/media/chitrasangraha/datta-jayanti/photo-013-thumb.webp",
+        "width": 899,
+        "height": 1599,
+        "album": "datta-jayanti",
+        "date": "2026-12-18",
+        "label": "श्री स्वामी समर्थ चरित्र कथा: दिवस दुसरा",
+        "focus": "50% 20%"
+    },
+    {
+        "type": "photo",
+        "src": "/assets/media/chitrasangraha/datta-jayanti/photo-014.webp",
+        "thumb": "/assets/media/chitrasangraha/datta-jayanti/photo-014-thumb.webp",
+        "width": 899,
+        "height": 1599,
+        "album": "datta-jayanti",
+        "date": "2026-12-18",
+        "label": "श्री स्वामी समर्थ चरित्र कथा: दिवस दुसरा",
+        "focus": "50% 70%"
+    },
+    {
+        "type": "photo",
+        "src": "/assets/media/chitrasangraha/datta-jayanti/photo-015.webp",
+        "thumb": "/assets/media/chitrasangraha/datta-jayanti/photo-015-thumb.webp",
+        "width": 899,
+        "height": 1599,
+        "album": "datta-jayanti",
+        "date": "2026-12-18",
+        "label": "श्री स्वामी समर्थ चरित्र कथा: दिवस दुसरा",
+        "focus": "50% 100%"
     },
     {
         "type": "photo",

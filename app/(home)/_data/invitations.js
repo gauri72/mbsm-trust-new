@@ -36,7 +36,7 @@ export const ANNOUNCEMENT = {
     video: {
         // the gallery's copy (its Datta Jayanti album), saved under a name of its own
         src: "/assets/media/chitrasangraha/datta-jayanti/video-01.mp4",
-        poster: "/assets/media/chitrasangraha/datta-jayanti/video-01-poster.webp",
+        poster: "/assets/media/chitrasangraha/datta-jayanti/video-01-poster-v2.webp",
         download: "datta-jayanti-2026-saptah.mp4",
         width: 478,
         height: 850,

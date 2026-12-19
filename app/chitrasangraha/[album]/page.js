@@ -12,16 +12,18 @@ export const dynamicParams = false
 
 export const generateStaticParams = () => Object.keys(ALBUM_PAGES).map((album) => ({ album }))
 
-export async function generateMetadata({ params }) {
+export async function generateMetadata({ params, searchParams }) {
     const { album } = await params
     const page = ALBUM_PAGES[album]
     if (!page) return {}
+    const { divas } = await searchParams
+    const share = page.shares[divas - 1] ?? page.shares.at(-1)        // the day's own picture, or the latest
     const title = `${page.label} — ${pageTitle("chitrasangraha")}`
     return {
         title,
         description: page.description,
         alternates: { canonical: `/chitrasangraha/${album}` },
-        openGraph: { ...shareCard(title, page.description), images: [page.share] },
+        openGraph: { ...shareCard(title, page.description), images: [share] },
     }
 }
 

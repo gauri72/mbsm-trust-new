@@ -17,7 +17,7 @@ import styles from "./AlbumPage.module.css"
      people (its `focus`); last, its "विशेष क्षण" cards (the trust's announcements: the one line that matters, a
      link to their photos);
    - a button back to the gallery.
-   The section is #chitre: a shared link (…#chitre) opens the page on its heading.
+   The section is #chitre, a day #divas-<n>: a shared link (…#chitre, …#divas-2) opens the page on it.
    A tap on a tile opens the viewer (../Viewer) on it, stepping through the day's tiles shown, in order; a shared link
    (?chitra=<album>/<file>) opens the page on that item.
    Content: the page hands in the album's text and its parts ([album]/page.js; the text: _data/albums.js).
@@ -192,13 +192,13 @@ function DayGrid({ part, onOpen }) {
 }
 
 export default function AlbumPage({ album, page, parts, initial }) {
-    // what the viewer shows: { title, items, start }, or null when it is shut; a shared link opens it on its item,
+    // what the viewer shows: { items, start }, or null when it is shut; a shared link opens it on its item,
     // stepping through that item's day and kind
     const [viewer, setViewer] = useState(() => {
         for (const part of parts) {
             for (const { key } of KINDS) {
                 const start = part[key].findIndex((item) => item.type !== "youtube" && itemId(item) === initial)
-                if (start !== -1) return { title: `${page.label} · ${part.name}`, items: part[key], start }
+                if (start !== -1) return { items: part[key], start }
             }
         }
         return null
@@ -209,8 +209,24 @@ export default function AlbumPage({ album, page, parts, initial }) {
         if (initial) window.history.replaceState(null, "", window.location.pathname)
     }, [initial])
 
+    // a link to a day (#divas-2) jumps there before the rows above it are laid out, which then push it down: keep the
+    // page on it as the section grows, until the visitor scrolls, taps or types
+    const sectionRef = useRef(null)
+    useEffect(() => {
+        const target = document.getElementById(window.location.hash.slice(1))
+        if (!target) return
+        const observer = new ResizeObserver(() => target.scrollIntoView({ behavior: "instant" }))
+        observer.observe(sectionRef.current)
+        const stop = new AbortController()
+        const release = () => { observer.disconnect(); stop.abort() }
+        for (const type of ["wheel", "touchstart", "pointerdown", "keydown"]) {
+            window.addEventListener(type, release, { passive: true, signal: stop.signal })
+        }
+        return release
+    }, [])
+
     return (
-        <section className={cx(field.field, styles.album)} id="chitre">
+        <section ref={sectionRef} className={cx(field.field, styles.album)} id="chitre">
             <div className="container">
                 <SectionHead label={page.label} title={page.title} />
 
@@ -234,7 +250,7 @@ export default function AlbumPage({ album, page, parts, initial }) {
                         </header>
                         <DayGrid
                             part={part}
-                            onOpen={(items, start) => setViewer({ title: `${page.label} · ${part.name}`, items, start })}
+                            onOpen={(items, start) => setViewer({ items, start })}
                         />
                     </section>
                 ))}
@@ -244,7 +260,7 @@ export default function AlbumPage({ album, page, parts, initial }) {
 
             {viewer && (
                 <Viewer
-                    title={viewer.title}
+                    title={page.label}
                     items={viewer.items}
                     start={viewer.start}
                     page={`/chitrasangraha/${album}`}

@@ -3,7 +3,9 @@
    Its tile then opens that page instead of the viewer. A page has:
      label, title   its heading
      eventLines     the event's name, one line each (the link preview's and the viewer's)
-     description    its link's preview line; share: the preview's picture and its alt (a JPEG, as WhatsApp skips WebP)
+     description    its link's preview line
+     shares         the preview's pictures, one per day so far: a day's link (?divas=2#divas-2) shows its own, any other
+                    link the latest; each with its alt (a JPEG, as WhatsApp skips WebP)
      facts          the event's dates, katha and time, and place: { icon, text }
      days           the event's days: { start (YYYY-MM-DD, the first day), names (one per day) }; the page shows a
                     part per day that has something, and before them a part for what came before (`before`: its name)
@@ -22,10 +24,16 @@ export const ALBUM_PAGES = {
         title: "सप्ताहाची झलक देणारे फोटो व व्हिडिओ",
         eventLines: ["श्री दत्त जन्मोत्सव व", "श्री स्वामी समर्थ चरित्र कथा"],
         description: "श्री दत्त जन्मोत्सव व श्री स्वामी समर्थ चरित्र कथा सप्ताहाचे दिवसवार फोटो, व्हिडिओ, बातम्या आणि कथेचे थेट प्रक्षेपण.",
-        share: {                            // a photo of the katha's first day, cut 4:5 (photo-004's top)
-            url: "/assets/media/shared/share-datta-jayanti-2026-divas-1.jpg", width: 720, height: 900,
-            alt: "श्री स्वामी समर्थ चरित्र कथा, दिवस पहिला: श्री स्वामी समर्थांच्या प्रतिमेसमोर कथेच्या व्यासपीठावरील सन्मान",
-        },
+        shares: [                           // a photo of each day, cut 4:5
+            {                               // photo-004's top
+                url: "/assets/media/shared/share-datta-jayanti-2026-divas-1.jpg", width: 720, height: 900,
+                alt: "श्री स्वामी समर्थ चरित्र कथा, दिवस पहिला: श्री स्वामी समर्थांच्या प्रतिमेसमोर कथेच्या व्यासपीठावरील सन्मान",
+            },
+            {                               // photo-010
+                url: "/assets/media/shared/share-datta-jayanti-2026-divas-2.jpg", width: 720, height: 900,
+                alt: "श्री स्वामी समर्थ चरित्र कथा, दिवस दुसरा: श्री विश्वेश्वर स्वामी महाराज पुष्पवृष्टी करताना",
+            },
+        ],
         facts: [
             { icon: "fas fa-calendar-alt", text: "१७ ते २३ डिसेंबर २०२६" },
             { icon: "fas fa-book-open", text: "श्री स्वामी समर्थ चरित्र कथा, सायंकाळी\u00a0६\u00a0ते\u00a0९" },   // the time kept on one line
@@ -45,7 +53,8 @@ export const ALBUM_PAGES = {
             },
         ],
         live: [
-            { id: "HNCL95mhp_w", thumb: `${MEDIA}/datta-jayanti/youtube-01.webp`, date: "2026-12-17" },
+            { id: "vc7aIUvsj-0", thumb: `${MEDIA}/datta-jayanti/youtube-01-v2.webp`, date: "2026-12-17" },
+            { id: "K4MZ-izPpbs", thumb: `${MEDIA}/datta-jayanti/youtube-02.webp`, date: "2026-12-18" },
         ],
     },
 }
