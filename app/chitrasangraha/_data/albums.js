@@ -24,13 +24,13 @@ export const ALBUM_PAGES = {
         title: "सप्ताहाची झलक देणारे फोटो व व्हिडिओ",
         eventLines: ["श्री दत्त जन्मोत्सव व", "श्री स्वामी समर्थ चरित्र कथा"],
         description: "श्री दत्त जन्मोत्सव व श्री स्वामी समर्थ चरित्र कथा सप्ताहाचे दिवसवार फोटो, व्हिडिओ, बातम्या आणि कथेचे थेट प्रक्षेपण.",
-        shares: [                           // a photo of each day, cut 4:5
-            {                               // photo-004's top
+        shares: [                           // a photo of each day
+            {                               // photo-004's top, cut 4:5
                 url: "/assets/media/shared/share-datta-jayanti-2026-divas-1.jpg", width: 720, height: 900,
                 alt: "श्री स्वामी समर्थ चरित्र कथा, दिवस पहिला: श्री स्वामी समर्थांच्या प्रतिमेसमोर कथेच्या व्यासपीठावरील सन्मान",
             },
-            {                               // photo-010
-                url: "/assets/media/shared/share-datta-jayanti-2026-divas-2.jpg", width: 720, height: 900,
+            {                               // photo-010, cut square
+                url: "/assets/media/shared/share-datta-jayanti-2026-divas-2-square.jpg", width: 900, height: 900,
                 alt: "श्री स्वामी समर्थ चरित्र कथा, दिवस दुसरा: श्री विश्वेश्वर स्वामी महाराज पुष्पवृष्टी करताना",
             },
         ],
