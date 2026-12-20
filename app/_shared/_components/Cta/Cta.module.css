@@ -137,25 +137,28 @@
 }
 
 /* ---- 6. Responsive layout ------------------------------------------------------- */
-/* tablets and phones: no room for a whole elephant beside the buttons, so the two face each other below them
-   (the added padding is the elephant's height: 52.5% of the clip's width) */
+/* tablets and phones: the buttons stack (same gap, same width), which leaves room for a whole elephant on each side */
 @media (max-width: 991px) {
   .cta {
-    --ele-max: 400px;
-    --ele-inner: var(--space-1);
-    padding-bottom: calc(var(--space-4) + var(--ele-w) * 0.525);
+    --ele-max: 360px;                    /* no taller than the stacked buttons, so the trunks stay clear of the text */
+  }
+
+  .buttons {
+    grid-auto-flow: row;
   }
 }
 
-/* phones: buttons stack, the same width */
 @media (max-width: 767px) {
   .text {
     padding: 0 var(--space-2);
   }
-
-  .buttons {
-    grid-auto-flow: row;                 /* stacked: same gap and same width as side by side */
-  }
 }
 
-
+/* phones: no room beside the buttons, so the two elephants face each other below them
+   (the added padding is the elephant's height: 52.5% of the clip's width) */
+@media (max-width: 599px) {
+  .cta {
+    --ele-inner: var(--space-1);
+    padding-bottom: calc(var(--space-4) + var(--ele-w) * 0.525);
+  }
+}
