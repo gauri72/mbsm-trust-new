@@ -117,7 +117,7 @@ section.events .badgeMonth {
 }
 
 /* ---- Countdown to the next festival, under the heading and above the announcement: the line in gold, a calendar before the festival's name,
-   then four maroon tiles with gold rings (as the date badge): the number large in gold, its unit small in white ---- */
+   then four gold tiles (as the cards): the number large in maroon, its unit small in black ---- */
 section.events .countdown {
   display: flex;
   flex-direction: column;
@@ -152,26 +152,25 @@ section.events .countdownTile {
   gap: var(--space-1);
   min-width: 78px;
   padding: var(--space-2) var(--space-2) var(--space-3);
-  border: var(--line-width) solid var(--c-gold);
   border-radius: 12px;
-  background-color: var(--c-maroon);
+  background-color: var(--c-gold);
   font-family: var(--font);
   font-weight: 400;
   line-height: 1.2;
 }
 
 section.events .countdownValue {
-  color: var(--c-gold);
+  color: var(--c-maroon);
   font-size: var(--text-lg);
   font-variant-numeric: tabular-nums;   /* the digits keep their width as they tick */
 }
 
 section.events .countdownUnit {
-  color: var(--c-white);
+  color: var(--c-black);
   font-size: var(--text-sm);
 }
 
-/* from tablet up: one bar as wide as the board below it, in a gold ring, filled across: on the left "पुढील उत्सव:" with
+/* from tablet up: one bar as wide as the board below it, maroon in a gold ring, filled across: on the left "पुढील उत्सव:" with
    the festival's name large below it; on the right the four tiles share all the rest of the bar. From 1200px, with
    room to spare, each tile shows its number and unit side by side */
 @media (min-width: 768px) {
@@ -182,6 +181,7 @@ section.events .countdownUnit {
     padding: var(--space-3) var(--space-4);
     border: var(--line-width) solid var(--c-gold);
     border-radius: 12px;
+    background-color: var(--c-maroon);   /* plain: the field's pattern does not show through */
     text-align: left;
   }
 
