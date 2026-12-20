@@ -1,9 +1,9 @@
 'use client'
-import { useRef } from "react"
+import { useRef, useState } from "react"
 import Link from "next/link"
 import AlphaLoopVideo from "./AlphaLoopVideo/AlphaLoopVideo"
 import { PAGES, CTA, SITE_TAGLINE } from "../siteContent"
-import { cx, useIsomorphicLayoutEffect } from "../utils"
+import { cx, useIsomorphicLayoutEffect, useReducedMotion } from "../utils"
 import styles from "./Cta.module.css"
 
 /* =============================================================================
@@ -18,7 +18,10 @@ import styles from "./Cta.module.css"
 
    Colours, sizes and spacing are tokens in Cta.module.css (shared ones: globals.css).
 
-   'use client' is needed to measure the buttons: the elephants stop a set distance short of them, so
+   The elephants can be paused, like the gallery: a tap or click on the section, or the "हत्तींची हालचाल थांबवा" button
+   that appears when Tab reaches it (keyboard, screen readers).
+
+   'use client' is needed for the pause state and to measure the buttons: beside them (desktop) the elephants are sized to fit, so
    the section is told the buttons' real width (--buttons-half), whatever their labels or padding are.
    ========================================================================== */
 
@@ -38,11 +41,21 @@ const BUTTONS = [
 const ELEPHANT = {
     src: "/assets/media/shared/elephant-loop.mov",
     webmSrc: "/assets/media/shared/elephant-loop.webm",
+    stillSrc: "/assets/media/shared/elephant-still.webp",
 }
 
 export default function Cta() {
     const sectionRef = useRef(null)
     const buttonsRef = useRef(null)
+    const [paused, setPaused] = useState(false)
+    // reduced motion: the elephants are still pictures, so there is nothing to pause (and no button to offer)
+    const still = useReducedMotion()
+
+    const toggle = () => setPaused((p) => !p)
+    // a click on a link or on the pause button is theirs alone
+    const toggleOnBand = (event) => {
+        if (!event.target.closest("a, button")) toggle()
+    }
 
     // tell the CSS how wide the buttons really are (half of it: from the centre to the first button's edge)
     useIsomorphicLayoutEffect(() => {
@@ -56,10 +69,16 @@ export default function Cta() {
     }, [])
 
     return (
-        <section ref={sectionRef} className={styles.cta}>
+        <section ref={sectionRef} className={styles.cta} onClick={still ? undefined : toggleOnBand}>
+            {/* the keyboard / screen reader way to stop the elephants: hidden until it has focus */}
+            {!still && (
+                <button type="button" className="pause-btn" aria-pressed={paused} onClick={toggle}>
+                    {paused ? "हत्तींची हालचाल सुरू करा" : "हत्तींची हालचाल थांबवा"}
+                </button>
+            )}
             {/* decoration: the two elephants */}
-            <AlphaLoopVideo {...ELEPHANT} className={cx(styles.elephant, styles.elephantLeft)} />
-            <AlphaLoopVideo {...ELEPHANT} className={cx(styles.elephant, styles.elephantRight)} />
+            <AlphaLoopVideo {...ELEPHANT} paused={paused} className={cx(styles.elephant, styles.elephantLeft)} />
+            <AlphaLoopVideo {...ELEPHANT} paused={paused} className={cx(styles.elephant, styles.elephantRight)} />
 
             {/* content ("wow fadeInUp": the site's scroll-in animation, started in template.js) */}
             <div className="container">

@@ -19,10 +19,11 @@
 
   /* layout */
   --text-width: 760px;                       /* description line length */
-  --ele-w: clamp(460px, 46vw, 600px);        /* elephant clip width */
-  /* The least clear space between a trunk tip and the buttons. Negative: the tip (a thin point) may reach a little past
-     the buttons' edge, as set by eye; the tablet and phone values are in section 7. */
-  --ele-gap: -35px;
+  /* Elephant clip width: as big as fits whole between the section's edge and --ele-inner (how far from the centre the
+     trunk tip must stay), up to --ele-max. The elephant itself is 67% of the clip's width (see section 3). */
+  --ele-max: 600px;
+  --ele-inner: calc(var(--buttons-half) + var(--space-3));
+  --ele-w: min(var(--ele-max), (50% - var(--ele-inner)) / 0.67);
   /* Half the width of the buttons (side by side, or one stacked button): Cta.js measures it and sets it on the section;
      this is only the starting value, used until the page is running. */
   --buttons-half: 251px;
@@ -41,10 +42,11 @@
   z-index: 1;
   overflow: hidden;
   padding: var(--space-6) 0;
-  /* the seva photo under one even maroon wash (75%: the photo clearly shows, the white text still reads) */
+  /* the seva photo under one even maroon wash (80%: the photo still shows, and the gold label keeps
+     the 3:1 contrast large text needs even over its brightest parts) */
   background-color: var(--c-maroon);
   background-image:
-    linear-gradient(rgba(var(--c-maroon-rgb), 0.75), rgba(var(--c-maroon-rgb), 0.75)),
+    linear-gradient(rgba(var(--c-maroon-rgb), 0.8), rgba(var(--c-maroon-rgb), 0.8)),
     url("/assets/media/shared/cta-bg.webp");
   background-position: center, center 60%;
   background-size: cover, cover;
@@ -54,32 +56,21 @@
 
 
 /* ---- 3. Elephants ----------------------------------------------------------- */
-/* One clip per side (the right one mirrored), walking in from the section's edge.
-   Each is pushed off the edge by the larger of
-     - its natural offset (the hind quarter hidden: 27.5% of its width), or
-     - whatever keeps its trunk tip (82.5% across the clip) --ele-gap clear of the
-       buttons in the middle,
-   so on wide screens the whole elephant shows, and on narrower ones it slides
-   further out instead of reaching into the buttons. */
+/* One clip per side (the right one mirrored), walking in from the section's edge, always shown whole.
+   Across the whole loop the elephant fills 19.5% - 86.5% of the clip's width, and its feet stand 7.1% above the clip's
+   bottom: the transform drops that empty space outside the section, so tail and feet rest exactly on its edges. */
 .elephant {
   position: absolute;
   z-index: 0;
-  /* the clip has empty space under the feet (~4.7% of its width): drop it by that
-     much, so the feet rest exactly on the section's bottom edge at any size */
-  bottom: calc(var(--ele-w) * -0.047);
+  bottom: 0;
   display: block;
   width: var(--ele-w);
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 16 / 9;                  /* the clip's own shape */
   pointer-events: none;
-  /* 50% = the section's centre (left / right percentages follow its width) */
-  --ele-offset: calc(max(
-    var(--ele-w) * 0.275,
-    var(--ele-w) * 0.825 - (50% - var(--buttons-half) - var(--ele-gap))
-  ) + var(--ele-w) * var(--ele-hide, 0));        /* --ele-hide: extra share of the width tucked off-screen */
 }
 
-.elephantLeft  { left: calc(-1 * var(--ele-offset)); }
-.elephantRight { right: calc(-1 * var(--ele-offset)); transform: scaleX(-1); }
+.elephantLeft  { left: 0; transform: translate(-19.5%, 7.1%); }
+.elephantRight { right: 0; transform: translate(19.5%, 7.1%) scaleX(-1); }
 
 
 /* ---- 4. Content -------------------------------------------------------------- */
@@ -146,31 +137,18 @@
 }
 
 /* ---- 6. Responsive layout ------------------------------------------------------- */
-/* narrow tablets: a smaller elephant, so more of it shows beside the buttons */
+/* tablets and phones: no room for a whole elephant beside the buttons, so the two face each other below them
+   (the added padding is the elephant's height: 52.5% of the clip's width) */
 @media (max-width: 991px) {
   .cta {
-    --ele-w: 400px;
+    --ele-max: 400px;
+    --ele-inner: var(--space-1);
+    padding-bottom: calc(var(--space-4) + var(--ele-w) * 0.525);
   }
 }
 
-/* tablets: slide the elephants a little further into view (their trunks still stop short of the buttons) */
-@media (min-width: 768px) and (max-width: 1199px) {
-  .cta {
-    --ele-hide: 0.085;
-    --ele-gap: -51px;
-  }
-}
-
-/* phones: buttons stack, the same width. Only the
-   elephants' heads + trunks peek in beside the buttons (the clearance is measured from
-   half of one stacked button). */
+/* phones: buttons stack, the same width */
 @media (max-width: 767px) {
-  .cta {
-    --ele-w: 340px;
-    --buttons-half: 114px;               /* the starting value for one stacked button; Cta.js sets the real one */
-    --ele-gap: -5px;
-  }
-
   .text {
     padding: 0 var(--space-2);
   }

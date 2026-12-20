@@ -550,7 +550,7 @@ iframe {
   white-space: nowrap;
 }
 
-/* ---- Pause button of a moving band (the hero, the gallery): out of sight until Tab reaches it, then a gold pill
+/* ---- Pause button of a moving band (the hero, the gallery, the closing section): out of sight until Tab reaches it, then a gold pill
    in the band's corner. Put it inside a position: relative band.
    The header's skip link ("मुख्य मजकुराकडे जा") looks the same, but is fixed to the top left of the window. ---- */
 .pause-btn,

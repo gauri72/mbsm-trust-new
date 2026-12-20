@@ -21,11 +21,11 @@ function supportsHevcAlpha() {
 }
 
 // The clip is decoration, and it is big (about 2-3 MB): it is only fetched once it is near the screen (the
-// closing section sits at the very bottom of every page), it plays only while it is near the screen, and
-// it is not shown at all to visitors who ask their device for reduced motion (it never stops moving).
+// closing section sits at the very bottom of every page), and it plays only while it is near the screen and
+// not `paused`. Visitors who ask their device for reduced motion get a still picture (`stillSrc`) instead.
 const NEAR_SCREEN = "300px 0px"
 
-export default function AlphaLoopVideo({ src, webmSrc, className }) {
+export default function AlphaLoopVideo({ src, webmSrc, stillSrc, paused = false, className }) {
     const rootRef = useRef(null)
     const videoRef = useRef(null)
     const reduceMotion = useReducedMotion()
@@ -48,11 +48,11 @@ export default function AlphaLoopVideo({ src, webmSrc, className }) {
         return () => observer.disconnect()
     }, [reduceMotion, src, webmSrc])
 
-    // play while near the screen, pause when it has scrolled far away
+    // play while near the screen, pause when it has scrolled far away or the visitor paused it
     useEffect(() => {
         const v = videoRef.current
         if (!v) return
-        if (!near) {
+        if (!near || paused) {
             v.pause()
             return
         }
@@ -68,16 +68,22 @@ export default function AlphaLoopVideo({ src, webmSrc, className }) {
             v.play().catch(() => {})
             gestures.forEach((g) => window.removeEventListener(g, onGesture))
         }
+        let stopped = false   // pausing also rejects a play() still starting: that must not wait for a gesture
         v.play().catch(() => {
+            if (stopped) return
             gestures.forEach((g) => window.addEventListener(g, onGesture, { passive: true }))
         })
 
-        return () => gestures.forEach((g) => window.removeEventListener(g, onGesture))
-    }, [videoSrc, near])
+        return () => {
+            stopped = true
+            gestures.forEach((g) => window.removeEventListener(g, onGesture))
+        }
+    }, [videoSrc, near, paused])
 
     return (
         // decoration: hidden from screen readers
         <span ref={rootRef} aria-hidden="true" className={className ? `${styles.root} ${className}` : styles.root}>
+            {reduceMotion && <img src={stillSrc} alt="" className={styles.video} loading="lazy" decoding="async" />}
             {videoSrc && !reduceMotion && (
                 <video ref={videoRef} src={videoSrc} className={styles.video} muted playsInline loop preload="auto" />
             )}
