@@ -4,7 +4,7 @@
    a thin gold line outside it lets the maroon frame show on this maroon stage), and its title in black on a compact solid gold
    plate just below it, the medallion on the frame's lower edge.
    The cards stand side by side with a gap between: the one in focus in the middle, the previous and the
-   next one, a little smaller, on either side; every step moves them all along. An arrow at each side from 1200px wide, a pair below the cards on anything narrower. On a phone one card shows at a time. The maroon field and heading are shared: see _shared/_components/Field/Field.module.css.
+   next one, a little smaller, on either side; every step moves them all along. An arrow at each side from 1200px wide, a pair below the cards on anything narrower. On a phone the card in focus shows whole, with a part of its neighbours at the screen's edges. The maroon field and heading are shared: see _shared/_components/Field/Field.module.css.
    ========================================================================== */
 section.annual {
   --annual-card-width: 318px;            /* the card in focus (the poster is 9:16); its neighbours are --annual-side of it */
@@ -245,7 +245,8 @@ section.annual .card[data-place="hidden"] {
   }
 
   .stage {
-    flex: 0 0 100%;
+    flex: 0 0 100vw;                       /* as wide as the screen, out of the page container */
+    margin: 0 calc(50% - 50vw);
   }
 
   .arrow {
@@ -255,18 +256,13 @@ section.annual .card[data-place="hidden"] {
   }
 }
 
-/* ---- Tablet and small laptop (576px to 1199px): the stage is as wide as the screen, and the cards as wide as lets all
+/* ---- Tablet and small laptop (576px to 1199px): the cards as wide as lets all
    three be seen whole: 2.76 card widths (the one in focus and two of 0.88), their surrounds (5.52 edges) and two gaps ---- */
 @media (min-width: 576px) and (max-width: 1199px) {
   section.annual {
     --annual-gutter: 22px;               /* at each side of the screen: a scrollbar's width included */
     --annual-gap: var(--space-4);
     --annual-card-width: min(318px, (100vw - 2 * var(--annual-gutter) - 5.52 * var(--annual-edge) - 2 * var(--annual-gap)) / 2.76);
-  }
-
-  .stage {
-    flex-basis: 100vw;
-    margin: 0 calc(50% - 50vw);
   }
 }
 
@@ -291,16 +287,20 @@ section.annual .card[data-place="hidden"] {
   }
 }
 
-/* ---- Phone: one card at a time (its neighbours stand beyond the screen's edges), and which one it is, between the arrows ---- */
+/* ---- Phone: the stage is as wide as the screen: the card in focus whole, and a part of each neighbour (--annual-peek at
+   least) at the edges, which says there is more to swipe to; which card it is, between the arrows ---- */
 .counter {
   display: none;
 }
 
 @media (max-width: 575px) {
   section.annual {
-    --annual-card-width: min(296px, 100vw - 2 * var(--space-3) - 2 * var(--annual-edge));   /* with its surround, the container's width at most */
-    --annual-gap: 100vw;
-    --annual-plaque: 84px;               /* a phone's titles take two lines at most */
+    --annual-frame: 6px;                 /* the tablet's thinner frames, so that the peek reaches the neighbours' pictures */
+    --annual-photo-gap: var(--space-2);
+    --annual-peek: 11vw;
+    --annual-gap: var(--space-2);
+    --annual-card-width: min(296px, 100vw - 2 * (var(--annual-edge) + var(--annual-gap) + var(--annual-peek)));
+    --annual-plaque: 84px;               /* two lines (three on the smallest phones, below) */
   }
 
   .plate {
@@ -317,6 +317,13 @@ section.annual .card[data-place="hidden"] {
     font-size: var(--text-sm);
     line-height: 1.6;
     text-align: center;
+  }
+}
+
+/* (the smallest phones: titles of three lines) */
+@media (max-width: 359px) {
+  section.annual {
+    --annual-plaque: 108px;
   }
 }
 
