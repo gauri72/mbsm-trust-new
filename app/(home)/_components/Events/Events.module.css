@@ -1,10 +1,10 @@
 /* =============================================================================
-   Home — Upcoming events: three gold cards, each with a framed picture and a maroon date badge.
+   Home — Upcoming events: gold cards, each with a framed picture and a maroon date badge.
    The maroon field, heading, card base and button are shared: see _shared/_components/Field/Field.module.css.
    Type here: names medium, the badge's day large and its month and year small.
    ========================================================================== */
 
-/* ---- The row: three cards from 1200px, two below it (as the Projects cards) with the third centred, one on a phone ---- */
+/* ---- The row: up to three cards from 1200px, two below it, one on a phone; incomplete rows are centred ---- */
 /* a shared invitation link lands here (#utsav): stop below the sticky bar (146px at its tallest), as #main-content */
 section.events {
   scroll-margin-top: 150px;
@@ -411,27 +411,31 @@ section.events .featured .img img {
    the right ---- */
 @media (min-width: 1200px) {
   section.events .board {
-    display: grid;
-    grid-template-columns: 28fr 40fr 32fr;
-    gap: var(--home-gap);
     margin-bottom: var(--space-5);
   }
 
-  section.events .media {
+  /* With no active video or invitation, keep the normal centred card row. */
+  section.events .board.hasMedia {
+    display: grid;
+    grid-template-columns: 28fr 40fr 32fr;
+    gap: var(--home-gap);
+  }
+
+  section.events .hasMedia .media {
     display: contents;
   }
 
-  section.events .videoCard {
+  section.events .hasMedia .videoCard {
     grid-column: 1;
     grid-row: 1;
   }
 
-  section.events .featured {
+  section.events .hasMedia .featured {
     grid-column: 3;
     grid-row: 1;
   }
 
-  section.events .cardsRow {
+  section.events .hasMedia .cardsRow {
     grid-column: 2;
     grid-row: 1;
     flex-direction: column;
@@ -439,14 +443,14 @@ section.events .featured .img img {
     margin: 0;
   }
 
-  section.events .cardsRow > * {
+  section.events .hasMedia .cardsRow > * {
     flex: 1 1 0;
     width: 100%;
     max-width: none;
     padding: 0;
   }
 
-  section.events .cardsRow .single {
+  section.events .hasMedia .cardsRow .single {
     display: grid;
     grid-template-columns: 48% 1fr;
     grid-template-rows: 1fr auto auto 1fr;   /* the badge and the name, centred together between two equal spaces */
@@ -455,17 +459,17 @@ section.events .featured .img img {
   }
 
   /* the box steps aside: its frame and badge sit in the row's grid */
-  section.events .cardsRow .imgBox {
+  section.events .hasMedia .cardsRow .imgBox {
     display: contents;
   }
 
-  section.events .cardsRow .imgBox .img {
+  section.events .hasMedia .cardsRow .imgBox .img {
     grid-column: 1;
     grid-row: 1 / -1;
     margin: var(--space-3);
   }
 
-  section.events .cardsRow .badge {
+  section.events .hasMedia .cardsRow .badge {
     position: relative;
     bottom: auto;
     left: auto;
@@ -476,7 +480,7 @@ section.events .featured .img img {
     transform: none;
   }
 
-  section.events .cardsRow .content {
+  section.events .hasMedia .cardsRow .content {
     grid-column: 2;
     grid-row: 3;
     padding: 0 var(--space-3);

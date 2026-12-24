@@ -25,26 +25,13 @@ export const INVITATIONS = [
 ]
 
 // the invitation the home page's upcoming events show beside the festival cards; null once the event has passed
-export const FEATURED = INVITATIONS[0]
+export const FEATURED = null
 
 /* the trust's note to devotees, under the section's heading: its one line scrolls in the mantra band (a flower between
    repeats); its video below it, portrait, played on a tap, with a
    button to the live streams. null to hide both. The video: H.264 with +faststart (it starts
    before it has all loaded), its poster a WebP frame of it */
-export const ANNOUNCEMENT = {
-    line: "जय शंकर! सर्व भक्तगणांना विनंती, सप्ताह कालावधीतील कार्यक्रमाचा हा व्हिडीओ आपल्या स्टेटसवर ठेवावा.",
-    video: {
-        // the gallery's copy (its Datta Jayanti album), saved under a name of its own
-        src: "/assets/media/chitrasangraha/datta-jayanti/video-01.mp4",
-        poster: "/assets/media/chitrasangraha/datta-jayanti/video-01-poster-v2.webp",
-        download: "datta-jayanti-2026-saptah.mp4",
-        width: 478,
-        height: 850,
-        title: "सप्ताह कार्यक्रमाचा व्हिडीओ",
-    },
-    // the trust's YouTube live streams: a button under the video
-    live: "https://www.youtube.com/@mangalbhaktasevamandaltrus2349/streams",
-}
+export const ANNOUNCEMENT = null
 
 // the upcoming events section's id: where a shared invitation link lands
 export const EVENTS_ANCHOR = "utsav"

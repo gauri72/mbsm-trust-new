@@ -9,7 +9,7 @@ import EventVideo from "./EventVideo"
 import styles from "./Events.module.css"
 
 /* =============================================================================
-   Home: the upcoming festivals, three cards, then one button to the Utsav page.
+   Home: the upcoming festivals, their cards, then one button to the Utsav page.
    Each card: a framed photo, on the frame's bottom edge a badge (the day | the month with the year below) with the festival's round icon on its top edge and the name
    (titleLines: one line each).
    The dates are typed by hand: update them (and the heading, "आगामी") as they pass.
@@ -26,16 +26,6 @@ import styles from "./Events.module.css"
    ========================================================================== */
 
 const EVENTS = [
-    {
-        img: "/assets/media/home/event-1-2.webp",
-        iso: "2026-12-23",
-        icon: "fas fa-om",
-        day: "23",
-        month: "Dec",
-        year: "2026",
-        titleLines: ["श्री दत्त प्रभू जयंती"],
-        animation: "fadeInLeft",
-    },
     {
         img: "/assets/media/home/event-1-3.webp",
         iso: "2027-02-06",
@@ -72,6 +62,8 @@ const TITLE = (
 )
 
 export default function Events() {
+    const hasMedia = Boolean(ANNOUNCEMENT || FEATURED)
+
     return (
         <section id={EVENTS_ANCHOR} className={`${shared.field} ${styles.events}`}>
             <div className="container">
@@ -84,33 +76,35 @@ export default function Events() {
 
                 {/* the video, the poster and the festival cards: one above the other on a phone; from tablet the video and
                     the poster side by side above the cards; from 1200px three columns, the video, the cards, the poster */}
-                <div className={styles.board}>
-                    <div className={styles.media}>
-                        {ANNOUNCEMENT && (
-                            <div className={`${shared.card} ${styles.single} ${styles.videoCard} wow fadeInUp`}>
-                                <div className={styles.img}>
-                                    <EventVideo {...ANNOUNCEMENT.video} />
+                <div className={`${styles.board}${hasMedia ? ` ${styles.hasMedia}` : ""}`}>
+                    {hasMedia && (
+                        <div className={styles.media}>
+                            {ANNOUNCEMENT && (
+                                <div className={`${shared.card} ${styles.single} ${styles.videoCard} wow fadeInUp`}>
+                                    <div className={styles.img}>
+                                        <EventVideo {...ANNOUNCEMENT.video} />
+                                    </div>
+                                    <a
+                                        href={ANNOUNCEMENT.live}
+                                        className={`pill-btn pill-btn--maroon ${styles.liveBtn}`}
+                                        lang="mr"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                    >
+                                        <span>कार्यक्रम LIVE पाहा</span>
+                                        <span className="visually-hidden"> (YouTube, नवीन टॅबमध्ये उघडते)</span>
+                                        <i className="fab fa-youtube" aria-hidden="true"></i>
+                                    </a>
                                 </div>
-                                <a
-                                    href={ANNOUNCEMENT.live}
-                                    className={`pill-btn pill-btn--maroon ${styles.liveBtn}`}
-                                    lang="mr"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                >
-                                    <span>कार्यक्रम LIVE पाहा</span>
-                                    <span className="visually-hidden"> (YouTube, नवीन टॅबमध्ये उघडते)</span>
-                                    <i className="fab fa-youtube" aria-hidden="true"></i>
-                                </a>
-                            </div>
-                        )}
-                        {FEATURED && (
-                            <div className={`${shared.card} ${styles.single} ${styles.featured} wow fadeInUp`}>
-                                <EventPoster className={styles.img} {...FEATURED.poster} title={FEATURED.title} />
-                                <h3 className={styles.title} lang="mr"><TitleLines lines={FEATURED.titleLines} /></h3>
-                            </div>
-                        )}
-                    </div>
+                            )}
+                            {FEATURED && (
+                                <div className={`${shared.card} ${styles.single} ${styles.featured} wow fadeInUp`}>
+                                    <EventPoster className={styles.img} {...FEATURED.poster} title={FEATURED.title} />
+                                    <h3 className={styles.title} lang="mr"><TitleLines lines={FEATURED.titleLines} /></h3>
+                                </div>
+                            )}
+                        </div>
+                    )}
 
                     <div className={`row ${shared.cards} ${styles.cardsRow}`}>
                         {EVENTS.map((event, index) => (
