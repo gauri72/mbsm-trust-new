@@ -28,6 +28,10 @@ export const ALBUM_PAGES = {
             url: "/assets/media/shared/share-datta-jayanti-banner.jpg", width: 1600, height: 897,
             alt: "श्री स्वामी समर्थ चरित्र कथा व श्री दत्तप्रभू जन्मोत्सव सोहळा",
         },
+        shareImage: {
+            url: "/assets/media/shared/share-datta-jayanti-poster.jpg", width: 800, height: 800,
+            alt: "श्री दत्त प्रभू जयंती",
+        },
         shares: [                           // a photo of each day
             {                               // photo-004's top, cut 4:5
                 url: "/assets/media/shared/share-datta-jayanti-2026-divas-1.jpg", width: 720, height: 900,

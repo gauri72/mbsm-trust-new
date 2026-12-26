@@ -17,13 +17,14 @@ export async function generateMetadata({ params, searchParams }) {
     const page = ALBUM_PAGES[album]
     if (!page) return {}
     const { divas } = await searchParams
-    const share = page.shares[divas - 1] ?? page.shareBanner ?? page.shares.at(-1)
+    const share = page.shares[divas - 1] ?? page.shareImage ?? page.shareBanner ?? page.shares.at(-1)
     const title = `${page.label} — ${pageTitle("chitrasangraha")}`
     return {
         title,
         description: page.description,
         alternates: { canonical: `/chitrasangraha/${album}` },
         openGraph: { ...shareCard(title, page.description), images: [share] },
+        twitter: { card: "summary_large_image", images: [share.url] },
     }
 }
 
