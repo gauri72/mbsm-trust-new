@@ -1013,7 +1013,7 @@ export const ARTICLES = [
         "author": "MBSM Trust",
         "lang": "mr",
         "title": "शंकर महाराजांच्या लीलांचा अंत नाही",
-        "image": "/assets/media/pravachan/article-59-leelas-have-no-end.webp",
+        "image": "/assets/media/pravachan/article-59-leelas-have-no-end-v2.webp",
         "body": [
             "जगातले सर्वात मोठे Transformer म्हणजे शंकर महाराज.",
             "होत्याचं नव्हतं आणि नव्हत्याचं होतं करणं हे शंकर महाराजांच्याच दरबारात अनुभवायला मिळतं. अशक्य ते शक्य करणारे हे अवलिया. \"There is not a single word which indicates impossible is in my dictionary. Because I am possible\" असे हे शंकर महाराज.",
@@ -1147,7 +1147,7 @@ export const ARTICLES = [
         "author": "MBSM Trust",
         "lang": "mr",
         "title": "बुद्धी आणि वाणीचा समतोल, म्हणजेच षड्रिपूंचा समतोल!",
-        "image": "/assets/media/pravachan/article-75-balance-of-intellect-and-speech.webp",
+        "image": "/assets/media/pravachan/article-75-balance-of-intellect-and-speech-v3.webp",
         "body": [
             "मग, ज्या मानवयोनीत आपण जन्म घेतो, ती चौर्याऐंशी लाखावी योनी आहे. ८३ लाख ९९ हजार ९९९ योन्या पार केल्यानंतर ही चौर्याऐंशी लाखावी मानवयोनी प्राप्त होते. याला मुक्तीचं द्वार म्हटलं गेलं आहे. आणि खरोखर हे मुक्तीचं द्वार आहे.",
             "कारण भगवंताने या मानवयोनीला बुद्धी आणि वाणीचं वरदान दिलं आहे. आणि या बुद्धी व वाणीचा योग्य वापर करता आला पाहिजे. ज्याला या षड्रिपूंचा समतोल साधता आला.",

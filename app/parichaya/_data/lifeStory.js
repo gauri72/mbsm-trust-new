@@ -12,7 +12,7 @@ export const LIFE_STORY_TITLE = "भक्\u200Dती आणि सेवेच
 // The book's photos, one for each page of text, in order, each chosen for the text beside it.
 // `focus`: where a narrow page, which cuts the photo's sides off, looks (% from its left).
 export const PHOTOS = [
-    { image: "/assets/media/parichaya/book-01-portrait.webp", name: "श्री विश्वेश्वर स्वामी महाराज", focus: 50 },
+    { image: "/assets/media/parichaya/book-09-saffron.webp", name: "भगव्या वस्त्रात बसलेले श्री विश्वेश्वर स्वामी महाराज", focus: 56 },
     { image: "/assets/media/parichaya/book-02-at-desk.webp", name: "कार्यालयात संवाद साधताना श्री विश्वेश्वर स्वामी महाराज", focus: 60 },
     { image: "/assets/media/parichaya/book-03-seated.webp", name: "आसनावर बसलेले श्री विश्वेश्वर स्वामी महाराज", focus: 62 },
     { image: "/assets/media/parichaya/book-04-datta.webp", name: "श्री दत्तात्रेयांच्या चित्रासमोर श्री विश्वेश्वर स्वामी महाराज", focus: 57 },
@@ -20,7 +20,7 @@ export const PHOTOS = [
     { image: "/assets/media/parichaya/book-06-family.webp", name: "कुटुंबासह धार्मिक कार्यक्रमात श्री विश्वेश्वर स्वामी महाराज", focus: 69 },
     { image: "/assets/media/parichaya/book-07-shankar-maharaj.webp", name: "श्री शंकर महाराजांच्या मूर्तीसह श्री विश्वेश्वर स्वामी महाराज", focus: 38 },
     { image: "/assets/media/parichaya/book-08-gathering.webp", name: "कार्यक्रमासाठी जमलेले भक्त", focus: 60 },
-    { image: "/assets/media/parichaya/book-09-saffron.webp", name: "भगव्या वस्त्रात बसलेले श्री विश्वेश्वर स्वामी महाराज", focus: 56 },
+    { image: "/assets/media/parichaya/book-17-guru-blessing-v2.webp", name: "भक्तांना आशीर्वाद देताना श्री विश्वेश्वर स्वामी महाराज", focus: 50 },
     { image: "/assets/media/parichaya/book-10-worship.webp", name: "धूप अर्पण करून पूजा करताना श्री विश्वेश्वर स्वामी महाराज", focus: 35 },
 ]
 

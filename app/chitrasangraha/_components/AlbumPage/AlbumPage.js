@@ -55,7 +55,9 @@ const shapeOf = (item) => (item.focus ? 3 / 4 : item.width / item.height)
 function toRows(items, width) {
     const target = TARGET.find(([upTo]) => width <= upTo)[1]
     const total = items.reduce((sum, item) => sum + shapeOf(item), 0)
-    const count = Math.min(items.length, Math.max(1, Math.round((total * target + items.length * (FRAME * 2 + GAP)) / width)))
+    const maxPerRow = width <= 540 ? 2 : width <= 900 ? 3 : 4
+    const minRows = Math.ceil(items.length / maxPerRow)
+    const count = Math.min(items.length, Math.max(minRows, Math.round((total * target + items.length * (FRAME * 2 + GAP)) / width)))
     const share = total / count
 
     const rows = [[]]
@@ -104,19 +106,27 @@ function Tile({ item, shape, height, onOpen }) {
     )
 }
 
-// a live stream: the day's feature card, the picture whole beside a YouTube tag, its name and a button (one under the
-// other up to tablet)
+// a live stream: the shared invitation-style poster with its short session title, then a YouTube link and action
 function Feature({ item, onOpen }) {
     return (
         <article className={cx(field.card, styles.feature, "wow fadeInUp")} lang="mr">
             <button type="button" className={styles.featurePic} onClick={onOpen} aria-label={`${item.label}, YouTube`}>
-                <img src={item.thumb} alt="" width={item.width} height={item.height} loading="lazy" decoding="async" />
+                {item.thumb ? (
+                    <>
+                        <img src={item.thumb} alt="" width={item.width} height={item.height} loading="lazy" decoding="async" />
+
+                    </>
+                ) : (
+                    <span className={styles.featurePlaceholder} aria-hidden="true">
+                        <i className="fab fa-youtube"></i>
+                        <span>थेट प्रक्षेपण पाहा</span>
+                    </span>
+                )}
             </button>
             <div className={styles.featureText}>
                 <span className={styles.featureTag}><i className="fab fa-youtube" aria-hidden="true"></i>YouTube</span>
-                <h4 className={styles.featureTitle}>कथेचे थेट प्रक्षेपण</h4>
                 <button type="button" className="pill-btn pill-btn--maroon" onClick={onOpen}>
-                    <span>कथा पाहा</span>
+                    <span>थेट पाहा</span>
                     <i className="fas fa-play" aria-hidden="true"></i>
                 </button>
             </div>
@@ -144,14 +154,16 @@ function Highlight({ highlight, onOpen }) {
 }
 
 // a day's filter, feature (the live stream), rows and highlights
-function DayGrid({ part, onOpen }) {
+function DayGrid({ part, onOpen, videoFirst = false }) {
     const kinds = KINDS.filter(({ key }) => part[key].length > 0)
     const [kind, setKind] = useState("all")
     const gridRef = useRef(null)
     const width = useWidth(gridRef)
 
     const features = kind === "all" || kind === "live" ? part.live : []
-    const tiles = kind === "all" ? mix([part.photos, part.videos, part.news]) : kind === "live" ? [] : part[kind]
+    const tiles = kind === "all"
+        ? videoFirst ? [...part.videos, ...part.photos, ...part.news] : mix([part.photos, part.videos, part.news])
+        : kind === "live" ? [] : part[kind]
     const rows = width && tiles.length ? toRows(tiles, width) : []
 
     return (
@@ -187,6 +199,16 @@ function DayGrid({ part, onOpen }) {
             {part.highlights.map((highlight) => (
                 <Highlight key={highlight.text} highlight={highlight} onOpen={() => onOpen(highlight.photos, 0)} />
             ))}
+            {part.closing && (
+                <article className={cx(field.card, styles.closing, "wow fadeInUp")} lang="mr">
+                    <h4 className={styles.closingTitle}>{part.closing.title}</h4>
+                    <div className={styles.closingText}>
+                        {part.closing.text.split(/\n\s*\n/).map((paragraph, index) => (
+                            <p key={index}>{paragraph.trim()}</p>
+                        ))}
+                    </div>
+                </article>
+            )}
         </>
     )
 }
@@ -250,6 +272,7 @@ export default function AlbumPage({ album, page, parts, initial }) {
                         </header>
                         <DayGrid
                             part={part}
+                            videoFirst={album === "datta-jayanti" && part.key !== "before"}
                             onOpen={(items, start) => setViewer({ items, start })}
                         />
                     </section>
@@ -263,7 +286,6 @@ export default function AlbumPage({ album, page, parts, initial }) {
                     title={page.label}
                     items={viewer.items}
                     start={viewer.start}
-                    page={`/chitrasangraha/${album}`}
                     onClose={() => setViewer(null)}
                 />
             )}

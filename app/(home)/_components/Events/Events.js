@@ -3,7 +3,6 @@ import { SectionHead, MoreButton } from "../../../_shared/_components/Field/Fiel
 import shared from "../../../_shared/_components/Field/Field.module.css"
 import { ANNOUNCEMENT, EVENTS_ANCHOR, FEATURED } from "../../_data/invitations"
 import Notice from "../../../_shared/_components/Notice/Notice"
-import Countdown from "./Countdown"
 import EventPoster from "./EventPoster"
 import EventVideo from "./EventVideo"
 import styles from "./Events.module.css"
@@ -17,7 +16,7 @@ import styles from "./Events.module.css"
    opens it large in a viewer (EventPoster). Set it to null once the event has passed.
    ANNOUNCEMENT (same file; or null): the trust's note scrolling in the mantra band, and its video (EventVideo) in a card with a
    button to the YouTube live streams.
-   Order: the heading, the countdown to the next festival (Countdown), the note, then the board: on a phone the video,
+   Order: the heading, the note, then the board: on a phone the video,
    the poster and the festival cards one above the other; from tablet the video and the poster side by side (as tall
    as each other) above the cards; from 1200px three columns as tall as each other, the video on the left, the cards
    as rows in the centre, the poster on the right. Then the button.
@@ -47,6 +46,16 @@ const EVENTS = [
         titleLines: ["श्री शंकर महाराज", "समाधी सोहळा"],
         animation: "fadeInRight",
     },
+    {
+        img: "/assets/media/home/event-gurupurnima-2027.webp",
+        iso: "2027-07-18",
+        icon: "fas fa-praying-hands",
+        day: "18",
+        month: "Jul",
+        year: "2027",
+        titleLines: ["श्री गुरुपौर्णिमा", "उत्सव"],
+        animation: "fadeInUp",
+    },
 ]
 
 // a name in its lines (titleLines), one under the other; a space between them for copying and screen readers
@@ -68,8 +77,6 @@ export default function Events() {
         <section id={EVENTS_ANCHOR} className={`${shared.field} ${styles.events}`}>
             <div className="container">
                 <SectionHead label="आगामी उत्सव" title={TITLE} />
-
-                <Countdown events={EVENTS.map(({ iso, titleLines }) => ({ iso, title: titleLines.join(" ") }))} />
 
                 {/* the line is about three verses wide: about three times the mantra's seconds, for its pace */}
                 {ANNOUNCEMENT && <Notice lines={[ANNOUNCEMENT.line]} secondsPerVerse={17} className={styles.notice} />}

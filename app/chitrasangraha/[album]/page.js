@@ -39,6 +39,9 @@ function content(page, items) {
         src: `https://www.youtube-nocookie.com/embed/${stream.id}`,
         watch: `https://www.youtube.com/watch?v=${stream.id}`,
         thumb: stream.thumb,
+        heading: stream.heading ?? "कथेचे थेट प्रक्षेपण",
+        detail: stream.detail ?? "",
+        posterPosition: stream.posterPosition ?? "bottom",
         width: 1280,                                      // the thumbnail's size (YouTube's, 16:9)
         height: 720,
         title: page.eventLines.join(" "),
@@ -50,14 +53,25 @@ function content(page, items) {
         .map((part) => {
             const inPart = (item) => (part.day === -1 ? dayOf(item.date) < 0 : dayOf(item.date) === part.day)
             const own = items.filter(inPart)
+            const date = part.day === -1 ? null : new Date(Date.parse(start) + part.day * DAY).toISOString().slice(0, 10)
+            const photos = own.filter((item) => item.type === "photo")
+            const photoOrder = page.photoOrder?.[date]
+            if (photoOrder) {
+                const ranks = new Map(photoOrder.map((file, index) => [file, index]))
+                photos.sort((a, b) => {
+                    const id = (item) => item.src.slice(item.src.lastIndexOf("/") + 1).replace(/\.webp$/, "")
+                    return (ranks.get(id(a)) ?? Infinity) - (ranks.get(id(b)) ?? Infinity)
+                })
+            }
             return {
                 key: part.key,
                 name: part.name,
-                date: part.day === -1 ? null : new Date(Date.parse(start) + part.day * DAY).toISOString().slice(0, 10),
-                photos: own.filter((item) => item.type === "photo"),
+                date,
+                photos,
                 videos: own.filter((item) => item.type === "video"),
                 news: own.filter((item) => item.type === "press"),
-                live: live.filter(inPart).map((stream) => ({ ...stream, label: `${part.name}: थेट प्रक्षेपण` })),
+                live: live.filter(inPart).map((stream) => ({ ...stream, label: `${part.name}: ${stream.heading}. ${stream.detail}` })),
+                closing: page.closing?.date === date ? page.closing : null,
                 highlights: page.highlights.filter(inPart).map((highlight) => ({
                     ...highlight,
                     photos: highlight.photos.map((file) => {

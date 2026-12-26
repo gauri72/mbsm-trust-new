@@ -1,5 +1,5 @@
 /* =============================================================================
-   Chitrasangraha — the viewer: the whole screen in black; the tile's name in gold at the top, the picture or video as large as fits, the caption and a row of small pictures under it; round gold buttons: zoom, download, share and close (top right), previous and
+   Chitrasangraha — the viewer: the whole screen in black; the tile's name in gold at the top, the picture or video as large as fits, the caption and a row of small pictures under it; round gold buttons: zoom, download and close (top right), previous and
    next (left and right; on a phone top left, clear of the picture). Type: the caption small.
    ========================================================================== */
 .viewer {

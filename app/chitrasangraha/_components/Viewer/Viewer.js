@@ -12,8 +12,7 @@ import styles from "./Viewer.module.css"
      row of small pictures at the foot (the pictures either side are loaded ahead);
    - a photo or a clipping zooms: a double-click / double-tap or the zoom button (2.5x), a pinch (up to 4x); a
      zoomed picture is dragged to look round it;
-   - download the file, or share a link that opens `page` (the gallery, or an album's page) on this item (the
-     device's share sheet; where there is none, WhatsApp); a YouTube video shares its own link, with no download;
+   - download the file; a YouTube video has no download;
    - the caption names the event and the day.
    The gallery mounts it to open it and unmounts it on `onClose` (the close button, Esc, a click on the black).
    ========================================================================== */
@@ -24,21 +23,6 @@ const MAX_ZOOM = 4                                 // a pinch
 const TAP_MOVE = 10                                // px a tap may wander
 const DOUBLE_TAP = 300                             // ms between the two taps of a double-tap
 const SWIPE = 50                                   // px a swipe must travel
-
-// share a link to the item (on `page`; a YouTube video: its own): the device's share sheet, or WhatsApp where there is none
-async function share(item, page) {
-    const text = caption(item)
-    const url = item.type === "youtube" ? item.watch : `${window.location.origin}${page}?chitra=${itemId(item)}`
-    if (!navigator.share) {
-        window.open(`https://wa.me/?text=${encodeURIComponent(`${text}\n${url}`)}`, "_blank", "noopener,noreferrer")
-        return
-    }
-    try {
-        await navigator.share({ title: text, url })
-    } catch {
-        // the visitor closed the share sheet
-    }
-}
 
 // a photo or a clipping that zooms and pans; a swipe on it (not zoomed) steps to the next item
 function ZoomImage({ item, zoom, setZoom, onSwipe }) {
@@ -141,7 +125,7 @@ function ZoomImage({ item, zoom, setZoom, onSwipe }) {
     )
 }
 
-export default function Viewer({ title, items, start, onClose, page = "/chitrasangraha" }) {
+export default function Viewer({ title, items, start, onClose }) {
     const [index, setIndex] = useState(start)
     const [zoom, setZoom] = useState(NO_ZOOM)
     const dialogRef = useRef(null)
@@ -267,9 +251,6 @@ export default function Viewer({ title, items, start, onClose, page = "/chitrasa
                             <i className="fas fa-download" aria-hidden="true"></i>
                         </a>
                     )}
-                    <button type="button" className={styles.control} onClick={() => share(current, page)} aria-label="शेअर करा">
-                        <i className="fas fa-share-alt" aria-hidden="true"></i>
-                    </button>
                     <button type="button" className={styles.control} onClick={() => dialogRef.current.close()} aria-label="बंद करा">
                         <i className="fas fa-times" aria-hidden="true"></i>
                     </button>
