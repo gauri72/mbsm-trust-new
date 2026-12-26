@@ -24,6 +24,10 @@ export const ALBUM_PAGES = {
         title: "सप्ताहाची झलक देणारे फोटो व व्हिडिओ",
         eventLines: ["श्री दत्त जन्मोत्सव व", "श्री स्वामी समर्थ चरित्र कथा"],
         description: "श्री दत्तजन्मोत्सव व स्वामी चरित्र कथा सप्ताहाचे फोटो, व्हिडिओ आणि थेट प्रसारण.",
+        shareBanner: {
+            url: "/assets/media/shared/share-datta-jayanti-banner.jpg", width: 1600, height: 897,
+            alt: "श्री स्वामी समर्थ चरित्र कथा व श्री दत्तप्रभू जन्मोत्सव सोहळा",
+        },
         shares: [                           // a photo of each day
             {                               // photo-004's top, cut 4:5
                 url: "/assets/media/shared/share-datta-jayanti-2026-divas-1.jpg", width: 720, height: 900,

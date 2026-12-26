@@ -17,7 +17,7 @@ export async function generateMetadata({ params, searchParams }) {
     const page = ALBUM_PAGES[album]
     if (!page) return {}
     const { divas } = await searchParams
-    const share = page.shares[divas - 1] ?? page.shares.at(-1)        // the day's own picture, or the latest
+    const share = page.shares[divas - 1] ?? page.shareBanner ?? page.shares.at(-1)
     const title = `${page.label} — ${pageTitle("chitrasangraha")}`
     return {
         title,
