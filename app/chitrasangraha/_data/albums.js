@@ -20,7 +20,7 @@ const MEDIA = "/assets/media/chitrasangraha"
 
 export const ALBUM_PAGES = {
     "datta-jayanti": {
-        label: "श्री दत्त प्रभू जयंती",
+        label: "श्री दत्त प्रभू जन्मोत्सव",
         title: "सप्ताहाची झलक देणारे फोटो व व्हिडिओ",
         eventLines: ["श्री दत्त जन्मोत्सव व", "श्री स्वामी समर्थ चरित्र कथा"],
         description: "श्री दत्तजन्मोत्सव व स्वामी चरित्र कथा सप्ताहाचे फोटो, व्हिडिओ आणि थेट प्रसारण.",
@@ -29,8 +29,8 @@ export const ALBUM_PAGES = {
             alt: "श्री स्वामी समर्थ चरित्र कथा व श्री दत्तप्रभू जन्मोत्सव सोहळा",
         },
         shareImage: {
-            url: "/assets/media/shared/share-datta-jayanti-poster.jpg", width: 800, height: 800,
-            alt: "श्री दत्त प्रभू जयंती",
+            url: "/assets/media/shared/share-datta-janmotsav-poster.jpg", width: 800, height: 800,
+            alt: "श्री दत्त प्रभू जन्मोत्सव",
         },
         shares: [                           // a photo of each day
             {                               // photo-004's top, cut 4:5

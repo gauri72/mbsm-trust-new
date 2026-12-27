@@ -20,7 +20,7 @@ const EVENTS = {
     "samadhi-sohala": { title: "सद्गुरु श्री शंकर महाराज समाधी सोहळा" },
     "tricycle-distribution": { title: "तीनचाकी सायकल वाटप" },
     "paduka-agaman": { title: "श्री दत्त जन्मोत्सव: पादुका दर्शन" },
-    "datta-jayanti": { title: "श्री दत्त जन्मोत्सव व श्री स्वामी समर्थ चरित्र कथा", tileTitle: "श्री दत्त प्रभू जयंती" },
+    "datta-jayanti": { title: "श्री दत्त जन्मोत्सव व श्री स्वामी समर्थ चरित्र कथा", tileTitle: "श्री दत्त प्रभू जन्मोत्सव" },
     "bhajan-sandhya": { title: "हनुमान चालीसा पठण व भजन संध्या" },
     "gurupournima": { title: "गुरुपौर्णिमा उत्सव" },
     "navratri": { title: "शारदीय नवरात्र उत्सव" },
