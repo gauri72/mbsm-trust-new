@@ -272,7 +272,7 @@ export default function AlbumPage({ album, page, parts, initial }) {
                         </header>
                         <DayGrid
                             part={part}
-                            videoFirst={album === "datta-jayanti" && part.key !== "before"}
+                            videoFirst={album === "datta-janmotsav" && part.key !== "before"}
                             onOpen={(items, start) => setViewer({ items, start })}
                         />
                     </section>

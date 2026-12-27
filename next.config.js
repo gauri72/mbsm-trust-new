@@ -11,6 +11,7 @@ const nextConfig = {
     async redirects() {
         // pages that used to live at another address: old links and bookmarks still arrive
         return [
+            { source: "/chitrasangraha/datta-jayanti", destination: "/chitrasangraha/datta-janmotsav", permanent: true },
             { source: "/karyakram", destination: "/utsav", permanent: true },
             { source: "/upkram", destination: "/prakalpa", permanent: true },
             { source: "/pravachan", destination: "/lekh", permanent: true },

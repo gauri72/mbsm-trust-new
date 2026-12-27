@@ -60,7 +60,7 @@ const PROJECT_LIST = [
     { id: "guru-purnima", category: "events", title: "गुरुपौर्णिमा" },
     { id: "gauri-ganapati", category: "events", title: "श्री गौरी-गणपती उत्सव" },
     { id: "prakat-din", category: "events", title: "श्री शंकर महाराज प्रकट दिन" },
-    { id: "datta-jayanti", category: "events", title: "श्री दत्त प्रभू जन्मोत्सव" },
+    { id: "datta-janmotsav", category: "events", title: "श्री दत्त प्रभू जन्मोत्सव" },
     { id: "dattak-gaav", category: "events", title: "दत्तक गाव योजना" },
     { id: "bhajan-sandhya", category: "events", title: "भजन संध्या" },
 ]

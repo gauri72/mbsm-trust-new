@@ -19,7 +19,7 @@
 const MEDIA = "/assets/media/chitrasangraha"
 
 export const ALBUM_PAGES = {
-    "datta-jayanti": {
+    "datta-janmotsav": {
         label: "श्री दत्त प्रभू जन्मोत्सव",
         title: "सप्ताहाची झलक देणारे फोटो व व्हिडिओ",
         eventLines: ["श्री दत्त जन्मोत्सव व", "श्री स्वामी समर्थ चरित्र कथा"],

@@ -8,7 +8,7 @@ import { ALBUM_PAGES } from "./_data/albums"
 // The mantra, the breadcrumb artwork, the border, the gallery strip and the closing call-to-action are the shared
 // frame in app/template.js: a page only adds its own content.
 const galleryMetadata = pageMetadata("chitrasangraha", "मंगल भक्त सेवा मंडळाच्या सेवाकार्याचे, उत्सवांचे आणि सोहळ्यांचे फोटो, व्हिडिओ आणि वृत्तपत्रातील बातम्या.")
-const preview = ALBUM_PAGES["datta-jayanti"].shareBanner
+const preview = ALBUM_PAGES["datta-janmotsav"].shareBanner
 
 export const metadata = {
     ...galleryMetadata,

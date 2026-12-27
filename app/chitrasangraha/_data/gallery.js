@@ -845,7 +845,7 @@ export const GALLERY = [
         "thumb": "/assets/media/chitrasangraha/datta-jayanti/photo-001-thumb.webp",
         "width": 1048,
         "height": 1600,
-        "album": "datta-jayanti",
+        "album": "datta-janmotsav",
         "date": "2026-12-09"
     },
     {
@@ -854,7 +854,7 @@ export const GALLERY = [
         "thumb": "/assets/media/chitrasangraha/datta-jayanti/video-01-poster-v2.webp",
         "width": 478,
         "height": 850,
-        "album": "datta-jayanti",
+        "album": "datta-janmotsav",
         "date": "2026-12-15",
         "label": "सप्ताह कार्यक्रमाचा व्हिडीओ",
         "focus": "50% 100%"
@@ -865,7 +865,7 @@ export const GALLERY = [
         "thumb": "/assets/media/chitrasangraha/datta-jayanti/press-001-thumb.webp",
         "width": 1153,
         "height": 1489,
-        "album": "datta-jayanti",
+        "album": "datta-janmotsav",
         "date": "2026-12-16",
         "label": "दैनिक नवा मराठा: कथेचे निमंत्रण"
     },
@@ -875,7 +875,7 @@ export const GALLERY = [
         "thumb": "/assets/media/chitrasangraha/datta-jayanti/press-002-thumb.webp",
         "width": 1600,
         "height": 897,
-        "album": "datta-jayanti",
+        "album": "datta-janmotsav",
         "date": "2026-12-16",
         "label": "श्री स्वामी समर्थ चरित्र कथा व श्री दत्तप्रभू जन्मोत्सव सोहळा: निमंत्रण"
     },
@@ -885,7 +885,7 @@ export const GALLERY = [
         "thumb": "/assets/media/chitrasangraha/datta-jayanti/photo-002-thumb.webp",
         "width": 720,
         "height": 1280,
-        "album": "datta-jayanti",
+        "album": "datta-janmotsav",
         "date": "2026-12-17",
         "label": "श्री स्वामी समर्थ चरित्र कथा: दिवस पहिला",
         "focus": "50% 60%"
@@ -896,7 +896,7 @@ export const GALLERY = [
         "thumb": "/assets/media/chitrasangraha/datta-jayanti/photo-003-thumb.webp",
         "width": 720,
         "height": 1280,
-        "album": "datta-jayanti",
+        "album": "datta-janmotsav",
         "date": "2026-12-17",
         "label": "श्री स्वामी समर्थ चरित्र कथा: दिवस पहिला",
         "focus": "50% 80%"
@@ -907,7 +907,7 @@ export const GALLERY = [
         "thumb": "/assets/media/chitrasangraha/datta-jayanti/photo-004-thumb.webp",
         "width": 720,
         "height": 1280,
-        "album": "datta-jayanti",
+        "album": "datta-janmotsav",
         "date": "2026-12-17",
         "label": "श्री स्वामी समर्थ चरित्र कथा: दिवस पहिला",
         "focus": "50% 0%"
@@ -918,7 +918,7 @@ export const GALLERY = [
         "thumb": "/assets/media/chitrasangraha/datta-jayanti/video-02-poster-v2.webp",
         "width": 478,
         "height": 850,
-        "album": "datta-jayanti",
+        "album": "datta-janmotsav",
         "date": "2026-12-17",
         "label": "श्री स्वामी समर्थ चरित्र कथा: दिवस पहिला",
         "focus": "50% 80%"
@@ -929,7 +929,7 @@ export const GALLERY = [
         "thumb": "/assets/media/chitrasangraha/datta-jayanti/photo-005-thumb.webp",
         "width": 572,
         "height": 1280,
-        "album": "datta-jayanti",
+        "album": "datta-janmotsav",
         "date": "2026-12-17",
         "label": "चित्रकार श्री. प्रमोदजी कांबळे यांचा सन्मान",
         "focus": "50% 55%"
@@ -940,7 +940,7 @@ export const GALLERY = [
         "thumb": "/assets/media/chitrasangraha/datta-jayanti/photo-006-thumb.webp",
         "width": 572,
         "height": 1280,
-        "album": "datta-jayanti",
+        "album": "datta-janmotsav",
         "date": "2026-12-17",
         "label": "चित्रकार श्री. प्रमोदजी कांबळे यांचा सन्मान",
         "focus": "50% 55%"
@@ -951,7 +951,7 @@ export const GALLERY = [
         "thumb": "/assets/media/chitrasangraha/datta-jayanti/photo-007-thumb.webp",
         "width": 899,
         "height": 1599,
-        "album": "datta-jayanti",
+        "album": "datta-janmotsav",
         "date": "2026-12-18",
         "label": "श्री स्वामी समर्थ चरित्र कथा: दिवस दुसरा",
         "focus": "50% 30%"
@@ -962,7 +962,7 @@ export const GALLERY = [
         "thumb": "/assets/media/chitrasangraha/datta-jayanti/photo-008-thumb.webp",
         "width": 899,
         "height": 1599,
-        "album": "datta-jayanti",
+        "album": "datta-janmotsav",
         "date": "2026-12-18",
         "label": "श्री स्वामी समर्थ चरित्र कथा: दिवस दुसरा",
         "focus": "50% 90%"
@@ -973,7 +973,7 @@ export const GALLERY = [
         "thumb": "/assets/media/chitrasangraha/datta-jayanti/photo-009-thumb.webp",
         "width": 899,
         "height": 1599,
-        "album": "datta-jayanti",
+        "album": "datta-janmotsav",
         "date": "2026-12-18",
         "label": "श्री स्वामी समर्थ चरित्र कथा: दिवस दुसरा",
         "focus": "50% 0%"
@@ -984,7 +984,7 @@ export const GALLERY = [
         "thumb": "/assets/media/chitrasangraha/datta-jayanti/photo-010-thumb.webp",
         "width": 899,
         "height": 1599,
-        "album": "datta-jayanti",
+        "album": "datta-janmotsav",
         "date": "2026-12-18",
         "label": "श्री स्वामी समर्थ चरित्र कथा: दिवस दुसरा",
         "focus": "50% 30%"
@@ -995,7 +995,7 @@ export const GALLERY = [
         "thumb": "/assets/media/chitrasangraha/datta-jayanti/photo-011-thumb.webp",
         "width": 899,
         "height": 1599,
-        "album": "datta-jayanti",
+        "album": "datta-janmotsav",
         "date": "2026-12-18",
         "label": "श्री स्वामी समर्थ चरित्र कथा: दिवस दुसरा",
         "focus": "50% 60%"
@@ -1006,7 +1006,7 @@ export const GALLERY = [
         "thumb": "/assets/media/chitrasangraha/datta-jayanti/video-03-poster.webp",
         "width": 478,
         "height": 850,
-        "album": "datta-jayanti",
+        "album": "datta-janmotsav",
         "date": "2026-12-18",
         "label": "श्री स्वामी समर्थ चरित्र कथा: दिवस दुसरा",
         "focus": "50% 100%"
@@ -1017,7 +1017,7 @@ export const GALLERY = [
         "thumb": "/assets/media/chitrasangraha/datta-jayanti/photo-012-thumb.webp",
         "width": 899,
         "height": 1599,
-        "album": "datta-jayanti",
+        "album": "datta-janmotsav",
         "date": "2026-12-18",
         "label": "श्री स्वामी समर्थ चरित्र कथा: दिवस दुसरा",
         "focus": "50% 60%"
@@ -1028,7 +1028,7 @@ export const GALLERY = [
         "thumb": "/assets/media/chitrasangraha/datta-jayanti/photo-013-thumb.webp",
         "width": 899,
         "height": 1599,
-        "album": "datta-jayanti",
+        "album": "datta-janmotsav",
         "date": "2026-12-18",
         "label": "श्री स्वामी समर्थ चरित्र कथा: दिवस दुसरा",
         "focus": "50% 20%"
@@ -1039,7 +1039,7 @@ export const GALLERY = [
         "thumb": "/assets/media/chitrasangraha/datta-jayanti/photo-014-thumb.webp",
         "width": 899,
         "height": 1599,
-        "album": "datta-jayanti",
+        "album": "datta-janmotsav",
         "date": "2026-12-18",
         "label": "श्री स्वामी समर्थ चरित्र कथा: दिवस दुसरा",
         "focus": "50% 70%"
@@ -1050,7 +1050,7 @@ export const GALLERY = [
         "thumb": "/assets/media/chitrasangraha/datta-jayanti/photo-015-thumb.webp",
         "width": 899,
         "height": 1599,
-        "album": "datta-jayanti",
+        "album": "datta-janmotsav",
         "date": "2026-12-18",
         "label": "श्री स्वामी समर्थ चरित्र कथा: दिवस दुसरा",
         "focus": "50% 100%"
@@ -1061,7 +1061,7 @@ export const GALLERY = [
         "thumb": "/assets/media/chitrasangraha/datta-jayanti/photo-016-thumb.webp",
         "width": 899,
         "height": 1599,
-        "album": "datta-jayanti",
+        "album": "datta-janmotsav",
         "date": "2026-12-19",
         "label": "श्री स्वामी समर्थ चरित्र कथा: दिवस तिसरा",
         "focus": "50% 60%"
@@ -1072,7 +1072,7 @@ export const GALLERY = [
         "thumb": "/assets/media/chitrasangraha/datta-jayanti/photo-017-thumb.webp",
         "width": 899,
         "height": 1599,
-        "album": "datta-jayanti",
+        "album": "datta-janmotsav",
         "date": "2026-12-19",
         "label": "श्री स्वामी समर्थ चरित्र कथा: दिवस तिसरा",
         "focus": "50% 60%"
@@ -1083,7 +1083,7 @@ export const GALLERY = [
         "thumb": "/assets/media/chitrasangraha/datta-jayanti/photo-018-thumb.webp",
         "width": 899,
         "height": 1599,
-        "album": "datta-jayanti",
+        "album": "datta-janmotsav",
         "date": "2026-12-19",
         "label": "श्री स्वामी समर्थ चरित्र कथा: दिवस तिसरा",
         "focus": "50% 60%"
@@ -1094,7 +1094,7 @@ export const GALLERY = [
         "thumb": "/assets/media/chitrasangraha/datta-jayanti/photo-019-thumb.webp",
         "width": 899,
         "height": 1599,
-        "album": "datta-jayanti",
+        "album": "datta-janmotsav",
         "date": "2026-12-19",
         "label": "श्री स्वामी समर्थ चरित्र कथा: दिवस तिसरा",
         "focus": "50% 55%"
@@ -1105,7 +1105,7 @@ export const GALLERY = [
         "thumb": "/assets/media/chitrasangraha/datta-jayanti/photo-020-thumb.webp",
         "width": 899,
         "height": 1599,
-        "album": "datta-jayanti",
+        "album": "datta-janmotsav",
         "date": "2026-12-19",
         "label": "श्री स्वामी समर्थ चरित्र कथा: दिवस तिसरा",
         "focus": "50% 55%"
@@ -1116,7 +1116,7 @@ export const GALLERY = [
         "thumb": "/assets/media/chitrasangraha/datta-jayanti/photo-021-thumb.webp",
         "width": 899,
         "height": 1599,
-        "album": "datta-jayanti",
+        "album": "datta-janmotsav",
         "date": "2026-12-19",
         "label": "श्री स्वामी समर्थ चरित्र कथा: दिवस तिसरा",
         "focus": "50% 55%"
@@ -1127,7 +1127,7 @@ export const GALLERY = [
         "thumb": "/assets/media/chitrasangraha/datta-jayanti/photo-022-thumb.webp",
         "width": 899,
         "height": 1599,
-        "album": "datta-jayanti",
+        "album": "datta-janmotsav",
         "date": "2026-12-19",
         "label": "श्री स्वामी समर्थ चरित्र कथा: दिवस तिसरा",
         "focus": "50% 55%"
@@ -1138,7 +1138,7 @@ export const GALLERY = [
         "thumb": "/assets/media/chitrasangraha/datta-jayanti/video-04-poster.webp",
         "width": 720,
         "height": 1280,
-        "album": "datta-jayanti",
+        "album": "datta-janmotsav",
         "date": "2026-12-19",
         "label": "श्री स्वामी समर्थ चरित्र कथा: दिवस तिसरा",
         "focus": "50% 100%"
@@ -1149,7 +1149,7 @@ export const GALLERY = [
         "thumb": "/assets/media/chitrasangraha/datta-jayanti/photo-023-thumb.webp",
         "width": 899,
         "height": 1599,
-        "album": "datta-jayanti",
+        "album": "datta-janmotsav",
         "date": "2026-12-20",
         "label": "श्री स्वामी समर्थ चरित्र कथा: दिवस चौथा",
         "focus": "50% 45%"
@@ -1160,7 +1160,7 @@ export const GALLERY = [
         "thumb": "/assets/media/chitrasangraha/datta-jayanti/photo-024-thumb.webp",
         "width": 899,
         "height": 1599,
-        "album": "datta-jayanti",
+        "album": "datta-janmotsav",
         "date": "2026-12-20",
         "label": "श्री स्वामी समर्थ चरित्र कथा: दिवस चौथा",
         "focus": "50% 40%"
@@ -1171,7 +1171,7 @@ export const GALLERY = [
         "thumb": "/assets/media/chitrasangraha/datta-jayanti/photo-025-thumb.webp",
         "width": 899,
         "height": 1599,
-        "album": "datta-jayanti",
+        "album": "datta-janmotsav",
         "date": "2026-12-20",
         "label": "श्री स्वामी समर्थ चरित्र कथा: दिवस चौथा",
         "focus": "50% 50%"
@@ -1182,7 +1182,7 @@ export const GALLERY = [
         "thumb": "/assets/media/chitrasangraha/datta-jayanti/photo-026-thumb.webp",
         "width": 899,
         "height": 1599,
-        "album": "datta-jayanti",
+        "album": "datta-janmotsav",
         "date": "2026-12-20",
         "label": "श्री स्वामी समर्थ चरित्र कथा: दिवस चौथा",
         "focus": "50% 50%"
@@ -1193,7 +1193,7 @@ export const GALLERY = [
         "thumb": "/assets/media/chitrasangraha/datta-jayanti/photo-027-thumb.webp",
         "width": 899,
         "height": 1599,
-        "album": "datta-jayanti",
+        "album": "datta-janmotsav",
         "date": "2026-12-20",
         "label": "श्री स्वामी समर्थ चरित्र कथा: दिवस चौथा",
         "focus": "50% 45%"
@@ -1204,7 +1204,7 @@ export const GALLERY = [
         "thumb": "/assets/media/chitrasangraha/datta-jayanti/photo-028-thumb.webp",
         "width": 899,
         "height": 1599,
-        "album": "datta-jayanti",
+        "album": "datta-janmotsav",
         "date": "2026-12-20",
         "label": "श्री स्वामी समर्थ चरित्र कथा: दिवस चौथा",
         "focus": "50% 50%"
@@ -1215,7 +1215,7 @@ export const GALLERY = [
         "thumb": "/assets/media/chitrasangraha/datta-jayanti/video-05-poster.webp",
         "width": 478,
         "height": 850,
-        "album": "datta-jayanti",
+        "album": "datta-janmotsav",
         "date": "2026-12-20",
         "label": "श्री स्वामी समर्थ चरित्र कथा: दिवस चौथा",
         "focus": "50% 50%"
@@ -1226,7 +1226,7 @@ export const GALLERY = [
         "thumb": "/assets/media/chitrasangraha/datta-jayanti/photo-029-thumb.webp",
         "width": 900,
         "height": 1600,
-        "album": "datta-jayanti",
+        "album": "datta-janmotsav",
         "date": "2026-12-21",
         "label": "सौ. प्रतिक्षाताई करडुळे यांच्या आई-वडिलांचा सन्मान",
         "focus": "50% 80%"
@@ -1237,7 +1237,7 @@ export const GALLERY = [
         "thumb": "/assets/media/chitrasangraha/datta-jayanti/photo-030-thumb.webp",
         "width": 899,
         "height": 1599,
-        "album": "datta-jayanti",
+        "album": "datta-janmotsav",
         "date": "2026-12-21",
         "label": "श्री स्वामी समर्थ चरित्र कथा: दिवस पाचवा",
         "focus": "50% 65%"
@@ -1248,7 +1248,7 @@ export const GALLERY = [
         "thumb": "/assets/media/chitrasangraha/datta-jayanti/photo-031-thumb.webp",
         "width": 899,
         "height": 1599,
-        "album": "datta-jayanti",
+        "album": "datta-janmotsav",
         "date": "2026-12-21",
         "label": "श्री स्वामी समर्थ चरित्र कथा: दिवस पाचवा",
         "focus": "50% 87%"
@@ -1259,7 +1259,7 @@ export const GALLERY = [
         "thumb": "/assets/media/chitrasangraha/datta-jayanti/photo-032-thumb.webp",
         "width": 899,
         "height": 1599,
-        "album": "datta-jayanti",
+        "album": "datta-janmotsav",
         "date": "2026-12-21",
         "label": "श्री स्वामी समर्थ चरित्र कथा: दिवस पाचवा",
         "focus": "50% 35%"
@@ -1270,7 +1270,7 @@ export const GALLERY = [
         "thumb": "/assets/media/chitrasangraha/datta-jayanti/photo-033-thumb.webp",
         "width": 899,
         "height": 1599,
-        "album": "datta-jayanti",
+        "album": "datta-janmotsav",
         "date": "2026-12-21",
         "label": "श्री स्वामी समर्थ चरित्र कथा: दिवस पाचवा",
         "focus": "50% 30%"
@@ -1281,7 +1281,7 @@ export const GALLERY = [
         "thumb": "/assets/media/chitrasangraha/datta-jayanti/photo-034-thumb.webp",
         "width": 899,
         "height": 1599,
-        "album": "datta-jayanti",
+        "album": "datta-janmotsav",
         "date": "2026-12-21",
         "label": "श्री स्वामी समर्थ चरित्र कथा: दिवस पाचवा",
         "focus": "50% 55%"
@@ -1292,7 +1292,7 @@ export const GALLERY = [
         "thumb": "/assets/media/chitrasangraha/datta-jayanti/video-06-poster.webp",
         "width": 478,
         "height": 850,
-        "album": "datta-jayanti",
+        "album": "datta-janmotsav",
         "date": "2026-12-21",
         "label": "श्री स्वामी समर्थ चरित्र कथा: दिवस पाचवा",
         "focus": "50% 90%"
@@ -1303,7 +1303,7 @@ export const GALLERY = [
         "thumb": "/assets/media/chitrasangraha/datta-jayanti/photo-035-thumb.webp",
         "width": 1080,
         "height": 1161,
-        "album": "datta-jayanti",
+        "album": "datta-janmotsav",
         "date": "2026-12-22",
         "label": "श्री. संग्रामभैय्या जगताप साहेब यांचा सन्मान"
     },
@@ -1313,7 +1313,7 @@ export const GALLERY = [
         "thumb": "/assets/media/chitrasangraha/datta-jayanti/photo-036-thumb.webp",
         "width": 1600,
         "height": 1200,
-        "album": "datta-jayanti",
+        "album": "datta-janmotsav",
         "date": "2026-12-22",
         "label": "सौ. धनश्रीताई सुजयजी विखे पाटील यांचा सन्मान"
     },
@@ -1323,7 +1323,7 @@ export const GALLERY = [
         "thumb": "/assets/media/chitrasangraha/datta-jayanti/video-07-poster.webp",
         "width": 478,
         "height": 850,
-        "album": "datta-jayanti",
+        "album": "datta-janmotsav",
         "date": "2026-12-22",
         "label": "श्री स्वामी समर्थ चरित्र कथा: दिवस सहावा",
         "focus": "50% 50%"
@@ -1334,7 +1334,7 @@ export const GALLERY = [
         "thumb": "/assets/media/chitrasangraha/datta-jayanti/photo-037-thumb.webp",
         "width": 960,
         "height": 1280,
-        "album": "datta-jayanti",
+        "album": "datta-janmotsav",
         "date": "2026-12-23",
         "label": "श्री दत्तप्रभू जन्मोत्सवाची पूजा सजावट"
     },
@@ -1344,7 +1344,7 @@ export const GALLERY = [
         "thumb": "/assets/media/chitrasangraha/datta-jayanti/photo-038-thumb.webp",
         "width": 960,
         "height": 1280,
-        "album": "datta-jayanti",
+        "album": "datta-janmotsav",
         "date": "2026-12-23",
         "label": "श्री स्वामी समर्थ चरित्र कथा: दिवस सातवा"
     },
@@ -1354,7 +1354,7 @@ export const GALLERY = [
         "thumb": "/assets/media/chitrasangraha/datta-jayanti/photo-039-thumb.webp",
         "width": 1200,
         "height": 1600,
-        "album": "datta-jayanti",
+        "album": "datta-janmotsav",
         "date": "2026-12-23",
         "label": "श्री. संभाजी कदम यांचा सन्मान"
     },
@@ -1364,7 +1364,7 @@ export const GALLERY = [
         "thumb": "/assets/media/chitrasangraha/datta-jayanti/photo-040-thumb.webp",
         "width": 1200,
         "height": 1600,
-        "album": "datta-jayanti",
+        "album": "datta-janmotsav",
         "date": "2026-12-23",
         "label": "सौ. सुप्रियाताई जाधव यांना आशीर्वाद"
     },
@@ -1374,7 +1374,7 @@ export const GALLERY = [
         "thumb": "/assets/media/chitrasangraha/datta-jayanti/photo-041-thumb.webp",
         "width": 1200,
         "height": 1600,
-        "album": "datta-jayanti",
+        "album": "datta-janmotsav",
         "date": "2026-12-23",
         "label": "अँड. धनंजयजी जाधव व सौ. सुप्रियाताई जाधव यांचा सन्मान"
     },
@@ -1384,7 +1384,7 @@ export const GALLERY = [
         "thumb": "/assets/media/chitrasangraha/datta-jayanti/video-08-poster.webp",
         "width": 478,
         "height": 850,
-        "album": "datta-jayanti",
+        "album": "datta-janmotsav",
         "date": "2026-12-23",
         "label": "श्री स्वामी समर्थ चरित्र कथा व श्री दत्तप्रभू जन्मोत्सव: दिवस सातवा"
     },
