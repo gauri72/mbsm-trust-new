@@ -9,63 +9,60 @@ section.projects {
   --tab-gap: var(--space-4);              /* between two tabs, with the line in the middle */
 }
 
-/* ---- Filter: tabs like the home page's stats — a gold icon and a white name, with a thin gold line
-   between two tabs; the chosen one is a gold plate ---- */
+/* ---- Filter: the same white and gold pills used for each Chitrasangraha event day ---- */
 section.projects .filters {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
-  gap: var(--tab-gap);
-  margin-bottom: var(--home-gap);
+  gap: var(--space-2);
+  max-width: 960px;
+  margin: 0 auto var(--home-gap);
 }
 
 section.projects .filter {
-  position: relative;
-  display: flex;
-  flex-direction: column;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: var(--space-3) var(--space-4) var(--space-2);
-  border: 0;
-  border-radius: 12px;
-  background-color: transparent;
-  color: var(--c-white);
+  gap: var(--space-1);
+  min-height: 44px;
+  padding: 0 var(--space-4);
+  border: var(--line-width) solid var(--c-white);
+  border-radius: 999px;
+  background: var(--c-white);
+  color: var(--c-maroon);
   font-family: var(--font);
+  font-size: var(--text-md);
+  line-height: 1.3;
+  white-space: nowrap;
   cursor: pointer;
-  transition: background-color 200ms ease, color 200ms ease;
-}
-
-section.projects .filter + .filter::before {
-  content: "";
-  position: absolute;
-  top: var(--space-2);
-  bottom: var(--space-2);
-  left: calc((var(--tab-gap) + var(--line-width)) / -2);
-  width: var(--line-width);
-  background-color: var(--c-gold);
+  transition: background-color 200ms ease, border-color 200ms ease, color 200ms ease;
 }
 
 section.projects .filterIcon {
-  color: var(--c-gold);
-  font-size: var(--text-lg);
+  color: var(--c-maroon);
+  font-size: var(--text-sm);
   line-height: 1;
 }
 
 section.projects .filterLabel {
-  position: relative;
-  top: 0.15em;                            /* the font sits high in its line: even space above and below */
-  margin-top: var(--space-2);
-  font-size: var(--text-md);
+  font-size: inherit;
   font-weight: 400;
   line-height: 1.3;
 }
 
 section.projects .filter.active {
-  background-color: var(--c-gold);
+  border-color: var(--c-gold);
+  background: var(--c-gold);
   color: var(--c-black);
 }
 
 section.projects .filter.active .filterIcon {
   color: var(--c-maroon);
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+  section.projects .filters { flex-wrap: nowrap; max-width: none; gap: 6px; }
+  section.projects .filter { flex: 1 1 0; min-width: 0; padding-inline: 6px; font-size: var(--text-sm); }
 }
 
 section.projects .filter:focus-visible,
@@ -74,38 +71,51 @@ section.projects .more:focus-visible {
   outline-offset: 2px;
 }
 
-/* a tablet: the five tabs still stand in one row */
-@media (min-width: 768px) and (max-width: 991px) {
-  section.projects {
-    --tab-gap: var(--space-3);
+/* On phones the pills wrap into a balanced two-column grid. */
+@media (max-width: 767px) {
+  section.projects .filters {
+    display: flex;
+    flex-wrap: wrap;
+    width: min(100%, 520px);
+    gap: var(--space-2);
+    margin-right: auto;
+    margin-left: auto;
   }
 
   section.projects .filter {
-    padding-right: var(--space-2);
-    padding-left: var(--space-2);
+    flex: 1 1 calc(50% - var(--space-2));
+    min-width: calc(50% - var(--space-2));
+    min-height: 46px;
+    padding: 7px 10px;
+    white-space: normal;
+    text-align: center;
+  }
+
+  section.projects .filter:last-child:nth-child(odd) {
+    margin-inline: 25%;
+  }
+
+  section.projects .filterIcon {
+    flex: 0 0 auto;
   }
 }
 
-/* a phone: "all" across the top, then the causes two by two, all the same height */
-@media (max-width: 767px) {
+@media (max-width: 359px) {
   section.projects .filters {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    grid-auto-rows: 1fr;
-    gap: var(--space-2);
+    width: 100%;
   }
 
   section.projects .filter {
-    padding: var(--space-2) var(--space-2) var(--space-1);
-    border: var(--line-width) solid var(--c-gold);
+    flex-basis: calc(50% - var(--space-2));
+    min-width: calc(50% - var(--space-2));
+    gap: 5px;
+    padding-right: 5px;
+    padding-left: 5px;
+    font-size: var(--text-sm);
   }
 
-  section.projects .filter:first-child {
-    grid-column: 1 / -1;
-  }
-
-  section.projects .filter + .filter::before {
-    content: none;
+  section.projects .filter:last-child:nth-child(odd) {
+    margin-inline: 25%;
   }
 }
 
@@ -146,8 +156,9 @@ section.projects .more {
 
 /* ---- Hover: mouse / trackpad only (the cards' own hover: see CauseCard) ---- */
 @media (hover: hover) {
-  section.projects .filter:hover {          /* as the chosen one: gold, as the header's menu */
-    background-color: var(--c-gold);
+  section.projects .filter:not(.active):hover {
+    border-color: var(--c-gold);
+    background: var(--c-gold);
     color: var(--c-black);
   }
 

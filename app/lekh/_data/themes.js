@@ -16,6 +16,7 @@ export const THEMES = [
 ]
 
 export const THEME_OF = {
+    77: "guru",
     1: "math", 2: "math", 3: "math", 4: "math", 5: "karma", 6: "ahankar", 7: "shanti", 8: "shanti", 9: "shanti", 10: "ahankar",
     11: "shanti", 12: "math", 13: "guru", 14: "shanti", 15: "shankar", 16: "guru", 17: "shankar", 18: "shanti", 19: "ahankar", 20: "math",
     21: "karma", 22: "karma", 23: "shankar", 24: "karma", 25: "karma", 26: "karma", 27: "ahankar", 28: "ahankar", 29: "shanti", 30: "shanti",

@@ -372,10 +372,23 @@ section.album .filter.active i {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
+    flex-wrap: nowrap;
   }
 
   section.album .filter {
     padding: 0 var(--space-4);
+  }
+}
+
+@media (max-width: 767px) {
+  section.album .filters {
+    justify-content: center;
+  }
+
+  section.album .filter:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    min-width: 50%;
   }
 }
 
